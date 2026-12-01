@@ -1,0 +1,1711 @@
+2026-12-01 00:00:00.010 | DEBUG    | stock_bot.live.runner:_send_cost_report:612 - claude_code 백엔드 — API 비용 리포트 생략
+2026-12-01 00:00:00.015 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-01 → 거래일 (출처: exchange_calendars)
+2026-12-01 00:00:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 16 → 1 (제외 15건) [122870]
+2026-12-01 00:00:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 122870
+2026-12-01 00:00:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 122870 new=0/1 (모두 중복)
+2026-12-01 00:00:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [035900]
+2026-12-01 00:00:00.339 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 035900
+2026-12-01 00:00:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 035900 new=0/1 (모두 중복)
+2026-12-01 00:05:01.579 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: bot 로그 2026-11-30 추출 161KB
+2026-12-01 00:05:12.872 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: web 로그 2026-11-30 추출 5641KB
+2026-12-01 00:05:13.113 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: leader 로그 2026-11-30 추출 32KB
+2026-12-01 00:05:13.259 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: swing 로그 2026-11-30 추출 52KB
+2026-12-01 00:05:29.443 | DEBUG    | stock_bot.live.backup:_export_swing:252 - backup: 스윙 2026-11-30 증분 6개 172KB
+2026-12-01 00:05:34.327 | DEBUG    | stock_bot.live.backup:_git_push:377 - backup: origin 정렬됨(behind=0) → reset 생략, 바로 push
+2026-12-01 00:05:40.732 | INFO     | stock_bot.live.backup:run_backup:458 - backup 완료: trades=180 reviews=142 news=1 log=5888KB swing=6f/172KB → git push
+2026-12-01 01:00:00.161 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 16 → 1 (제외 15건) [122870]
+2026-12-01 01:00:00.164 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 122870
+2026-12-01 01:00:00.169 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 122870 new=0/1 (모두 중복)
+2026-12-01 01:00:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [035900]
+2026-12-01 01:00:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 035900
+2026-12-01 01:00:00.309 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 035900 new=0/1 (모두 중복)
+2026-12-01 02:00:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 16 → 1 (제외 15건) [122870]
+2026-12-01 02:00:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 122870
+2026-12-01 02:00:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 122870 new=0/1 (모두 중복)
+2026-12-01 02:00:00.327 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [035900]
+2026-12-01 02:00:00.328 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 035900
+2026-12-01 02:00:00.334 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 035900 new=0/1 (모두 중복)
+2026-12-01 03:11:06.149 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-01 03:11:06.154 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-01 03:11:08.256 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-01 03:11:08.262 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-01 03:11:08.265 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-01 03:11:08.267 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-01 03:11:08.269 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-01 03:11:40.365 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-01 → 거래일 (출처: exchange_calendars)
+2026-12-01 03:11:40.596 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 16 → 1 (제외 15건) [122870]
+2026-12-01 03:11:40.597 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 122870
+2026-12-01 03:11:40.613 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 122870 new=0/1 (모두 중복)
+2026-12-01 03:11:40.778 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [035900]
+2026-12-01 03:11:40.779 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 035900
+2026-12-01 03:11:40.789 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 035900 new=0/1 (모두 중복)
+2026-12-01 03:42:45.443 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[스톡봇]: trade_symbols: 122870,035900 → 053800,263860
+2026-12-01 04:00:01.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 40 → 22 (제외 18건) [053800]
+2026-12-01 04:00:01.169 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 22 news items for 053800
+2026-12-01 04:00:21.184 | INFO     | stock_bot.live.runner:_news_tick:891 - news 053800 new=22/22 critical=0 llm_batch=1
+2026-12-01 04:00:22.012 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 22 → 5 (제외 17건) [263860]
+2026-12-01 04:00:22.013 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 5 news items for 263860
+2026-12-01 04:00:29.207 | INFO     | stock_bot.live.runner:_news_tick:891 - news 263860 new=4/5 critical=0 llm_batch=1
+2026-12-01 05:00:00.169 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [053800]
+2026-12-01 05:00:00.170 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 05:00:00.175 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 05:00:00.298 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 05:00:00.303 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 06:00:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [053800]
+2026-12-01 06:00:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 06:00:00.185 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 06:00:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 06:00:00.302 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 07:00:00.363 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [053800]
+2026-12-01 07:00:00.366 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 07:00:00.372 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 07:00:00.484 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 07:00:00.490 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 08:00:00.162 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [053800]
+2026-12-01 08:00:00.163 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 08:00:00.168 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 08:00:00.275 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 08:00:00.280 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:00:00.387 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [053800]
+2026-12-01 09:00:00.391 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:00:00.397 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:00:00.518 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:00:00.523 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:00:03.397 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.7 (기준 30/74) ─홀드 (+0.000)
+    BB 174,898~178,342원 현재 178,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 90%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:00:05.039 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,800원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.9 (기준 30/74) ─홀드 (+0.000)
+    BB 47,505~48,550원 현재 47,800원 ─홀드 (+0.000)  ← 중간 [──●───────] 28%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:05:00.211 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 2 (제외 1건) [053800]
+2026-12-01 09:05:00.212 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 053800
+2026-12-01 09:05:01.869 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 187,300원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 81.6 (기준 30/74) ─홀드 (+0.000)
+    BB 170,931~184,459원 현재 187,300원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 121%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  193주  MA25대비 0.10x  [거래 저조 (≤0.7x)]  ← 필터 활성 중 (봉 부족 135/26)
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:05:03.468 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.26 B1/S0 | 현재가 48,800원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 66.6 (기준 30/74) ─홀드 (+0.000)
+    BB 47,439~48,851원 현재 48,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 96%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  12,206주  MA25대비 0.90x  [거래 보통]  ← 필터 활성 중 (봉 부족 135/26)
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:05:28.686 | INFO     | stock_bot.live.runner:_news_tick:891 - news 053800 new=1/2 critical=0 llm_batch=1
+2026-12-01 09:05:28.898 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:05:28.906 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:10:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:10:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:10:00.314 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:10:00.320 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:10:02.719 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 187,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 81.8 (기준 30/74) ─홀드 (+0.000)
+    BB 170,337~186,333원 현재 187,500원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 107%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:10:03.522 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 49,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 71.5 (기준 30/74) ─홀드 (+0.000)
+    BB 47,430~49,010원 현재 49,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 99%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:15:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:15:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:15:00.295 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:15:00.300 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:15:01.711 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 184,200원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 67.2 (기준 30/74) ─홀드 (+0.000)
+    BB 170,899~186,281원 현재 184,200원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 86%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 1.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:15:03.969 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,850원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.7 (기준 30/74) ─홀드 (+0.000)
+    BB 47,448~48,877원 현재 47,850원 ─홀드 (+0.000)  ← 중간 [──●───────] 28%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 1.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:20:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:20:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:20:00.299 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:20:00.304 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:20:01.592 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 180,300원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 171,388~185,832원 현재 180,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 0.64x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:20:02.734 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,400원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 33.3 (기준 30/74) ─홀드 (+0.000)
+    BB 46,722~49,318원 현재 46,400원 ─홀드 (+0.000)  ← 하단근접 [●──────────] -12%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 1.02x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:25:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:25:00.199 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:25:00.307 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:25:00.312 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:25:03.114 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 180,200원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 171,714~185,946원 현재 180,200원 ─홀드 (+0.000)  ← 중간 [─────●────] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 0.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:25:04.661 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,400원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.4 (기준 30/74) ─홀드 (+0.000)
+    BB 46,901~49,189원 현재 47,400원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 22%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 1.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:30:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:30:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:30:00.313 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:30:00.318 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:30:05.080 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 177,800원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.8 (기준 30/74) ─홀드 (+0.000)
+    BB 171,836~185,794원 현재 177,800원 ─홀드 (+0.000)  ← 중간 [────●─────] 43%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.91x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:30:11.096 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,850원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 40.6 (기준 30/74) ─홀드 (+0.000)
+    BB 46,646~49,289원 현재 46,850원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 8%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.59x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:35:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 053800
+2026-12-01 09:35:00.209 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/2 (모두 중복)
+2026-12-01 09:35:00.320 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:35:00.325 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:35:03.991 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 174,900원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.8 (기준 30/74) ─홀드 (+0.000)
+    BB 171,322~185,898원 현재 174,900원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 1.02x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:35:05.605 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,100원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 36.1 (기준 30/74) ─홀드 (+0.000)
+    BB 46,111~49,549원 현재 46,100원 ─홀드 (+0.000)  ← 하단근접 [●─────────] -0%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 0.65x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:40:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 09:40:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:40:00.208 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:40:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:40:00.327 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:40:04.562 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 175,900원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.2 (기준 30/74) ─홀드 (+0.000)
+    BB 171,358~185,882원 현재 175,900원 ─홀드 (+0.000)  ← 중간 [───●──────] 31%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 0.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:40:09.450 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.16 B1/S0 | 현재가 45,800원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 33.4 (기준 30/74) ─홀드 (+0.000)
+    BB 45,733~49,687원 현재 45,800원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 0.62x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:45:00.130 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 09:45:00.132 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:45:00.147 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:45:00.296 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:45:00.303 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:45:04.747 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 177,400원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.7 (기준 30/74) ─홀드 (+0.000)
+    BB 171,612~185,868원 현재 177,400원 ─홀드 (+0.000)  ← 중간 [────●─────] 41%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:45:06.692 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,050원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 35.9 (기준 30/74) ─홀드 (+0.000)
+    BB 45,562~49,683원 현재 46,050원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 12%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 0.40x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:50:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 09:50:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:50:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:50:00.328 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:50:00.334 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:50:03.933 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 177,100원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.1 (기준 30/74) ─홀드 (+0.000)
+    BB 171,604~185,866원 현재 177,100원 ─홀드 (+0.000)  ← 중간 [───●──────] 39%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.43x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:50:05.998 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,500원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 32.8 (기준 30/74) ─홀드 (+0.000)
+    BB 45,138~49,812원 현재 45,500원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 8%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.50x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 09:55:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 09:55:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 09:55:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 09:55:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 09:55:00.345 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 09:55:03.724 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.07 B0/S0 | 현재가 177,700원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.6 (기준 30/74) ─홀드 (+0.000)
+    BB 171,683~185,877원 현재 177,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.067 (3건)
+2026-12-01 09:55:05.648 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.21 B1/S0 | 현재가 45,250원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 32.9 (기준 30/74) ─홀드 (+0.000)
+    BB 44,704~49,926원 현재 45,250원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (2건)
+2026-12-01 10:00:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 10:00:00.211 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:00:00.233 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:00:00.380 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:00:00.388 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:00:05.124 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,100원 | 손절 -4.00%(ATR)
+    VWAP 177,276원 +0.46% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.4 (기준 30/74) ─홀드 (+0.000)
+    BB 171,821~185,899원 현재 178,100원 ─홀드 (+0.000)  ← 중간 [────●─────] 45%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.45x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:00:08.469 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,950원 | 손절 -4.00%(ATR)
+    VWAP 45,556원 +0.86% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 39.8 (기준 30/74) ─홀드 (+0.000)
+    BB 44,673~49,817원 현재 45,950원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.61x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:05:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 10:05:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:05:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:05:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:05:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:05:03.429 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,800원 | 손절 -4.00%(ATR)
+    VWAP 177,509원 +0.73% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.0 (기준 30/74) ─홀드 (+0.000)
+    BB 172,069~185,961원 현재 178,800원 ─홀드 (+0.000)  ← 중간 [────●─────] 48%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:05:05.157 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,750원 | 손절 -4.00%(ATR)
+    VWAP 45,562원 +0.41% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 38.5 (기준 30/74) ─홀드 (+0.000)
+    BB 44,472~49,783원 현재 45,750원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 24%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:10:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 10:10:01.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:10:01.322 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:10:01.443 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:10:01.449 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:10:05.721 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,500원 | 손절 -4.00%(ATR)
+    VWAP 177,938원 +1.44% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 172,310~186,210원 현재 180,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.59x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:10:09.491 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,050원 | 손절 -4.00%(ATR)
+    VWAP 45,606원 +0.97% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.5 (기준 30/74) ─홀드 (+0.000)
+    BB 44,408~49,657원 현재 46,050원 ─홀드 (+0.000)  ← 중간 [───●──────] 31%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:15:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 10:15:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:15:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:15:00.340 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:15:00.346 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:15:05.053 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,900원 | 손절 -4.00%(ATR)
+    VWAP 178,128원 +0.99% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.2 (기준 30/74) ─홀드 (+0.000)
+    BB 172,494~186,236원 현재 179,900원 ─홀드 (+0.000)  ← 중간 [─────●────] 54%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:15:08.118 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,050원 | 손절 -4.00%(ATR)
+    VWAP 45,644원 +0.89% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.5 (기준 30/74) ─홀드 (+0.000)
+    BB 44,329~49,516원 현재 46,050원 ─홀드 (+0.000)  ← 중간 [───●──────] 33%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:20:01.255 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-01 10:20:01.257 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:20:01.272 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:20:01.395 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:20:01.406 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:20:06.674 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,700원 | 손절 -4.00%(ATR)
+    VWAP 178,220원 +0.27% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.2 (기준 30/74) ─홀드 (+0.000)
+    BB 172,528~186,192원 현재 178,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 45%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:20:11.229 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,450원 | 손절 -4.00%(ATR)
+    VWAP 45,645원 -0.43% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.3 (기준 30/74) ─홀드 (+0.000)
+    BB 44,113~49,387원 현재 45,450원 ─홀드 (+0.000)  ← 중간 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:25:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:25:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:25:00.210 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:25:00.350 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:25:00.356 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:25:02.997 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,600원 | 손절 -4.00%(ATR)
+    VWAP 178,240원 +0.20% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.9 (기준 30/74) ─홀드 (+0.000)
+    BB 172,600~186,200원 현재 178,600원 ─홀드 (+0.000)  ← 중간 [────●─────] 44%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:25:05.132 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,350원 | 손절 -4.00%(ATR)
+    VWAP 45,636원 -0.63% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.0 (기준 30/74) ─홀드 (+0.000)
+    BB 44,011~49,159원 현재 45,350원 ─홀드 (+0.000)  ← 중간 [──●───────] 26%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:30:00.178 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:30:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:30:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:30:00.323 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:30:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:30:04.787 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,500원 | 손절 -4.00%(ATR)
+    VWAP 178,266원 +0.13% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.6 (기준 30/74) ─홀드 (+0.000)
+    BB 172,705~186,205원 현재 178,500원 ─홀드 (+0.000)  ← 중간 [────●─────] 43%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:30:06.702 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,425원 | 손절 -4.00%(ATR)
+    VWAP 45,633원 -0.46% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.5 (기준 30/74) ─홀드 (+0.000)
+    BB 43,981~48,887원 현재 45,425원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.15x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:35:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:35:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:35:00.191 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:35:00.299 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:35:00.306 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:35:04.539 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,200원 | 손절 -4.00%(ATR)
+    VWAP 178,249원 -0.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.0 (기준 30/74) ─홀드 (+0.000)
+    BB 172,779~186,191원 현재 178,200원 ─홀드 (+0.000)  ← 중간 [────●─────] 40%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:35:09.179 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,650원 | 손절 -4.00%(ATR)
+    VWAP 45,630원 +0.04% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 40.0 (기준 30/74) ─홀드 (+0.000)
+    BB 44,031~48,584원 현재 45,650원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:40:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:40:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:40:00.189 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:40:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:40:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:40:03.241 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,100원 | 손절 -4.00%(ATR)
+    VWAP 178,242원 -0.08% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.6 (기준 30/74) ─홀드 (+0.000)
+    BB 173,410~184,610원 현재 178,100원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 0.18x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:40:05.367 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 45,800원 | 손절 -4.00%(ATR)
+    VWAP 45,633원 +0.37% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.7 (기준 30/74) ─홀드 (+0.000)
+    BB 44,265~48,045원 현재 45,800원 ─홀드 (+0.000)  ← 중간 [────●─────] 41%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 0.14x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:45:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:45:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:45:00.202 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:45:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:45:00.316 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:45:04.739 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,800원 | 손절 -4.00%(ATR)
+    VWAP 178,256원 +0.31% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.4 (기준 30/74) ─홀드 (+0.000)
+    BB 174,747~182,503원 현재 178,800원 ─홀드 (+0.000)  ← 중간 [─────●────] 52%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 0.16x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:45:06.722 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,050원 | 손절 -4.00%(ATR)
+    VWAP 45,790원 +2.75% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.3 (기준 30/74) ─홀드 (+0.000)
+    BB 44,631~47,609원 현재 47,050원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 1.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:50:00.215 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:50:00.216 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:50:00.231 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:50:00.354 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:50:00.360 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:50:02.994 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,800원 | 손절 -4.00%(ATR)
+    VWAP 178,280원 +0.85% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.2 (기준 30/74) ─홀드 (+0.000)
+    BB 175,479~181,361원 현재 179,800원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:50:05.019 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,100원 | 손절 -4.00%(ATR)
+    VWAP 45,853원 +2.72% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.8 (기준 30/74) ─홀드 (+0.000)
+    BB 44,747~47,418원 현재 47,100원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 88%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 10:55:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 10:55:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 10:55:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 10:55:00.331 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 10:55:00.338 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 10:55:03.285 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,300원 | 손절 -4.00%(ATR)
+    VWAP 178,337원 +0.54% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.9 (기준 30/74) ─홀드 (+0.000)
+    BB 175,541~181,159원 현재 179,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 0.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 10:55:05.136 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 45,903원 +3.04% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.1 (기준 30/74) ─홀드 (+0.000)
+    BB 44,670~47,605원 현재 47,300원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 90%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:00:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:00:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:00:00.191 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:00:00.312 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:00:00.319 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:00:04.849 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,600원 | 손절 -4.00%(ATR)
+    VWAP 178,360원 +0.70% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.7 (기준 30/74) ─홀드 (+0.000)
+    BB 175,583~181,057원 현재 179,600원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 0.18x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:00:06.939 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,400원 | 손절 -4.00%(ATR)
+    VWAP 45,999원 +3.05% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.9 (기준 30/74) ─홀드 (+0.000)
+    BB 44,639~47,661원 현재 47,400원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 91%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:05:00.162 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:05:00.163 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:05:00.176 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:05:00.290 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:05:00.295 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:05:15.101 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,000원 | 손절 -4.00%(ATR)
+    VWAP 178,407원 +0.89% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.9 (기준 30/74) ─홀드 (+0.000)
+    BB 175,576~181,314원 현재 180,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:05:25.043 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,075원 | 손절 -4.00%(ATR)
+    VWAP 46,034원 +2.26% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.9 (기준 30/74) ─홀드 (+0.000)
+    BB 44,673~47,594원 현재 47,075원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 82%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:10:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:10:00.204 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:10:00.220 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:10:00.342 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:10:00.350 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:10:03.025 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,100원 | 손절 -4.00%(ATR)
+    VWAP 178,513원 +1.45% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 58.1 (기준 30/74) ─홀드 (+0.000)
+    BB 176,018~181,572원 현재 181,100원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 92%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.43x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:10:04.778 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,250원 | 손절 -4.00%(ATR)
+    VWAP 46,052원 +2.60% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.4 (기준 30/74) ─홀드 (+0.000)
+    BB 44,645~47,760원 현재 47,250원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.17x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:15:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:15:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:15:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:15:00.370 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:15:00.376 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:15:12.655 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,400원 | 손절 -4.00%(ATR)
+    VWAP 178,564원 +1.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.5 (기준 30/74) ─홀드 (+0.000)
+    BB 176,783~181,267원 현재 180,400원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:15:18.486 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,450원 | 손절 -4.00%(ATR)
+    VWAP 46,076원 +2.98% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 44,622~47,953원 현재 47,450원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 85%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:20:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:20:00.204 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:20:00.218 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:20:00.340 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:20:00.347 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:20:02.975 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,400원 | 손절 -4.00%(ATR)
+    VWAP 178,597원 +1.01% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.6 (기준 30/74) ─홀드 (+0.000)
+    BB 176,983~181,377원 현재 180,400원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 78%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:20:05.051 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,400원 | 손절 -4.00%(ATR)
+    VWAP 46,099원 +2.82% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.3 (기준 30/74) ─홀드 (+0.000)
+    BB 44,626~48,079원 현재 47,400원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 80%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:25:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:25:00.194 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:25:00.209 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:25:00.331 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:25:00.338 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:25:11.807 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,400원 | 손절 -4.00%(ATR)
+    VWAP 178,646원 +0.42% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.9 (기준 30/74) ─홀드 (+0.000)
+    BB 177,359~181,141원 현재 179,400원 ─홀드 (+0.000)  ← 중간 [─────●────] 54%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:25:20.057 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,200원 | 손절 -4.00%(ATR)
+    VWAP 46,125원 +2.33% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.4 (기준 30/74) ─홀드 (+0.000)
+    BB 44,728~48,112원 현재 47,200원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.37x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:30:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:30:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:30:00.208 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:30:00.330 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:30:00.336 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:30:03.728 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,400원 | 손절 -4.00%(ATR)
+    VWAP 178,662원 +0.41% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 177,597~181,103원 현재 179,400원 ─홀드 (+0.000)  ← 중간 [─────●────] 51%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:30:06.758 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,100원 | 손절 -4.00%(ATR)
+    VWAP 46,141원 +2.08% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 44,950~48,090원 현재 47,100원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:35:00.220 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 2 (제외 3건) [053800]
+2026-12-01 11:35:00.221 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 053800
+2026-12-01 11:35:00.249 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/2 (모두 중복)
+2026-12-01 11:35:00.383 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:35:00.389 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:35:12.196 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,500원 | 손절 -4.00%(ATR)
+    VWAP 178,689원 +0.45% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.3 (기준 30/74) ─홀드 (+0.000)
+    BB 177,746~181,044원 현재 179,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 53%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.65x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:35:19.855 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,950원 | 손절 -4.00%(ATR)
+    VWAP 46,153원 +1.73% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.2 (기준 30/74) ─홀드 (+0.000)
+    BB 45,022~48,108원 현재 46,950원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:40:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:40:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:40:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:40:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:40:00.342 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:40:03.400 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,900원 | 손절 -4.00%(ATR)
+    VWAP 178,702원 +0.11% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.0 (기준 30/74) ─홀드 (+0.000)
+    BB 177,692~181,028원 현재 178,900원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.77x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:40:05.434 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,900원 | 손절 -4.00%(ATR)
+    VWAP 46,173원 +1.57% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.8 (기준 30/74) ─홀드 (+0.000)
+    BB 45,120~48,110원 현재 46,900원 ─홀드 (+0.000)  ← 중간 [─────●────] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:45:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:45:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:45:00.195 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:45:00.348 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:45:00.354 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:45:09.172 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,200원 | 손절 -4.00%(ATR)
+    VWAP 178,707원 +0.28% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.2 (기준 30/74) ─홀드 (+0.000)
+    BB 177,741~180,879원 현재 179,200원 ─홀드 (+0.000)  ← 중간 [────●─────] 46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:45:14.103 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,000원 | 손절 -4.00%(ATR)
+    VWAP 46,179원 +1.78% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.7 (기준 30/74) ─홀드 (+0.000)
+    BB 45,191~48,154원 현재 47,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:50:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:50:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:50:00.192 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:50:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:50:00.310 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:50:03.988 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,000원 | 손절 -4.00%(ATR)
+    VWAP 178,709원 +0.16% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.4 (기준 30/74) ─홀드 (+0.000)
+    BB 177,697~180,808원 현재 179,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:50:06.563 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 46,900원 | 손절 -4.00%(ATR)
+    VWAP 46,185원 +1.55% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.8 (기준 30/74) ─홀드 (+0.000)
+    BB 45,256~48,154원 현재 46,900원 ─홀드 (+0.000)  ← 중간 [─────●────] 57%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 11:55:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 11:55:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 11:55:00.202 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 11:55:00.308 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 11:55:00.313 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 11:55:07.583 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 178,900원 | 손절 -4.00%(ATR)
+    VWAP 178,716원 +0.10% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.1 (기준 30/74) ─홀드 (+0.000)
+    BB 177,727~180,808원 현재 178,900원 ─홀드 (+0.000)  ← 중간 [───●──────] 38%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.88x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 11:55:13.331 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 46,202원 +2.38% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.5 (기준 30/74) ─홀드 (+0.000)
+    BB 45,456~48,169원 현재 47,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.50x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:00:00.279 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:00:00.280 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:00:00.296 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:00:00.435 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:00:00.441 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:00:07.775 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,300원 | 손절 -4.00%(ATR)
+    VWAP 178,722원 +0.32% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.5 (기준 30/74) ─홀드 (+0.000)
+    BB 177,831~180,824원 현재 179,300원 ─홀드 (+0.000)  ← 중간 [────●─────] 49%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:00:14.493 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,350원 | 손절 -4.00%(ATR)
+    VWAP 46,223원 +2.44% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.8 (기준 30/74) ─홀드 (+0.000)
+    BB 45,724~48,111원 현재 47,350원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.54x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:05:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:05:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:05:00.216 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:05:00.335 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:05:00.341 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:05:05.655 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,300원 | 손절 -4.00%(ATR)
+    VWAP 178,728원 +0.32% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.6 (기준 30/74) ─홀드 (+0.000)
+    BB 177,915~180,830원 현재 179,300원 ─홀드 (+0.000)  ← 중간 [────●─────] 48%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:05:09.476 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,350원 | 손절 -4.00%(ATR)
+    VWAP 46,236원 +2.41% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.8 (기준 30/74) ─홀드 (+0.000)
+    BB 46,045~47,985원 현재 47,350원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:10:00.167 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:10:00.168 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:10:00.183 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:10:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:10:00.303 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:10:12.734 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 179,400원 | 손절 -3.88%(ATR)
+    VWAP 178,734원 +0.37% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,135~180,750원 현재 179,400원 ─홀드 (+0.000)  ← 중간 [────●─────] 48%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:10:21.216 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 46,242원 +2.29% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.3 (기준 30/74) ─홀드 (+0.000)
+    BB 46,366~47,817원 현재 47,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:15:00.216 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:15:00.218 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:15:00.233 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:15:00.351 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:15:00.357 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:15:10.543 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,100원 | 손절 -3.90%(ATR)
+    VWAP 178,804원 +1.28% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 58.8 (기준 30/74) ─홀드 (+0.000)
+    BB 178,233~181,112원 현재 181,100원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 100%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:15:19.065 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.36 B1/S0 | 현재가 47,950원 | 손절 -4.00%(ATR)
+    VWAP 46,313원 +3.53% ─홀드 (+0.000)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 58.5 (기준 30/74) ─홀드 (+0.000)
+    BB 46,594~47,874원 현재 47,950원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 106%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.76x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-01 12:20:00.148 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:20:00.150 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:20:00.165 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:20:00.312 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:20:00.318 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:20:02.874 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,900원 | 손절 -3.84%(ATR)
+    VWAP 178,835원 +1.15% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 57.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,262~181,233원 현재 180,900원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.99x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:20:04.733 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,700원 | 손절 -4.00%(ATR)
+    VWAP 46,369원 +2.87% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.8 (기준 30/74) ─홀드 (+0.000)
+    BB 46,622~47,906원 현재 47,700원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:25:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:25:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:25:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:25:00.354 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:25:00.360 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:25:11.976 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,200원 | 손절 -3.69%(ATR)
+    VWAP 178,894원 +1.29% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 59.2 (기준 30/74) ─홀드 (+0.000)
+    BB 178,234~181,501원 현재 181,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 91%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:25:19.733 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,950원 | 손절 -4.00%(ATR)
+    VWAP 46,420원 +3.30% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.9 (기준 30/74) ─홀드 (+0.000)
+    BB 46,560~48,097원 현재 47,950원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 90%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:30:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:30:00.194 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:30:00.208 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:30:00.349 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:30:00.355 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:30:04.982 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,500원 | 손절 -3.67%(ATR)
+    VWAP 178,917원 +0.88% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.4 (기준 30/74) ─홀드 (+0.000)
+    BB 178,331~181,484원 현재 180,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:30:07.300 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,900원 | 손절 -4.00%(ATR)
+    VWAP 46,441원 +3.14% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.8 (기준 30/74) ─홀드 (+0.000)
+    BB 46,562~48,140원 현재 47,900원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 85%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.81x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:35:00.178 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:35:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:35:00.194 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:35:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:35:00.327 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:35:09.301 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,900원 | 손절 -3.44%(ATR)
+    VWAP 178,941원 +1.09% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 57.2 (기준 30/74) ─홀드 (+0.000)
+    BB 178,362~181,653원 현재 180,900원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.68x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:35:17.003 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,700원 | 손절 -4.00%(ATR)
+    VWAP 46,462원 +2.67% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 46,577~48,110원 현재 47,700원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:40:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:40:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:40:00.206 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:40:00.329 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:40:00.335 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:40:03.948 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 180,500원 | 손절 -3.37%(ATR)
+    VWAP 178,960원 +0.86% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 178,387~181,618원 현재 180,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:40:11.992 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,550원 | 손절 -4.00%(ATR)
+    VWAP 46,470원 +2.32% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.5 (기준 30/74) ─홀드 (+0.000)
+    BB 46,629~48,104원 현재 47,550원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:45:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:45:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:45:00.195 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:45:00.332 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:45:00.338 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:45:17.329 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,200원 | 손절 -3.35%(ATR)
+    VWAP 179,011원 +1.22% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 57.8 (기준 30/74) ─홀드 (+0.000)
+    BB 178,324~181,801원 현재 181,200원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:45:27.013 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,650원 | 손절 -4.00%(ATR)
+    VWAP 46,483원 +2.51% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.3 (기준 30/74) ─홀드 (+0.000)
+    BB 46,643~48,150원 현재 47,650원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.49x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:50:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:50:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:50:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:50:00.320 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:50:00.326 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:50:05.768 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.36 B1/S0 | 현재가 182,200원 | 손절 -3.41%(ATR)
+    VWAP 179,149원 +1.70% ─홀드 (+0.000)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 61.5 (기준 30/74) ─홀드 (+0.000)
+    BB 178,030~182,375원 현재 182,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 96%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.36x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:50:13.139 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,550원 | 손절 -4.00%(ATR)
+    VWAP 46,492원 +2.28% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.2 (기준 30/74) ─홀드 (+0.000)
+    BB 46,647~48,160원 현재 47,550원 ─홀드 (+0.000)  ← 중간 [─────●────] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.41x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 12:55:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 12:55:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 12:55:00.213 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 12:55:00.341 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 12:55:00.347 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 12:55:12.427 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 183,000원 | 손절 -3.35%(ATR)
+    VWAP 179,291원 +2.07% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.6 (기준 30/74) ─홀드 (+0.000)
+    BB 177,719~183,026원 현재 183,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 100%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.04x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 12:55:19.468 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,450원 | 손절 -4.00%(ATR)
+    VWAP 46,509원 +2.02% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.1 (기준 30/74) ─홀드 (+0.000)
+    BB 46,647~48,155원 현재 47,450원 ─홀드 (+0.000)  ← 중간 [─────●────] 53%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.12x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:00:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:00:00.207 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:00:00.222 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:00:00.348 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:00:00.354 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:00:12.444 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,200원 | 손절 -3.51%(ATR)
+    VWAP 179,368원 +1.02% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.4 (기준 30/74) ─홀드 (+0.000)
+    BB 177,964~182,761원 현재 181,200원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.74x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:00:25.370 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,600원 | 손절 -4.00%(ATR)
+    VWAP 46,514원 +2.33% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.6 (기준 30/74) ─홀드 (+0.000)
+    BB 46,685~48,183원 현재 47,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:05:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:05:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:05:00.195 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:05:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:05:00.309 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:05:03.089 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,300원 | 손절 -3.39%(ATR)
+    VWAP 179,395원 +1.06% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.5 (기준 30/74) ─홀드 (+0.000)
+    BB 178,064~182,871원 현재 181,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.74x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:05:05.191 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,350원 | 손절 -4.00%(ATR)
+    VWAP 46,525원 +1.77% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.8 (기준 30/74) ─홀드 (+0.000)
+    BB 46,708~48,169원 현재 47,350원 ─홀드 (+0.000)  ← 중간 [────●─────] 44%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.77x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:10:00.155 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:10:00.155 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:10:00.168 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:10:00.276 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:10:00.283 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:10:03.221 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 181,000원 | 손절 -3.27%(ATR)
+    VWAP 179,419원 +0.88% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.1 (기준 30/74) ─홀드 (+0.000)
+    BB 178,222~182,873원 현재 181,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.68x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:10:05.985 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 46,528원 +1.66% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.2 (기준 30/74) ─홀드 (+0.000)
+    BB 46,753~48,150원 현재 47,300원 ─홀드 (+0.000)  ← 중간 [───●──────] 39%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:15:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:15:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:15:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:15:00.330 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:15:00.335 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:15:13.845 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 182,000원 | 손절 -3.27%(ATR)
+    VWAP 179,442원 +1.43% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,404~183,091원 현재 182,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:15:22.548 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,500원 | 손절 -4.00%(ATR)
+    VWAP 46,533원 +2.08% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.6 (기준 30/74) ─홀드 (+0.000)
+    BB 46,868~48,114원 현재 47,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 51%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:20:00.165 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:20:00.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:20:00.178 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:20:00.307 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:20:00.312 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:20:03.155 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 182,600원 | 손절 -3.23%(ATR)
+    VWAP 179,479원 +1.74% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,520~183,365원 현재 182,600원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.81x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:20:05.313 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 46,537원 +1.64% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.1 (기준 30/74) ─홀드 (+0.000)
+    BB 46,885~48,097원 현재 47,300원 ─홀드 (+0.000)  ← 중간 [───●──────] 34%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:25:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:25:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:25:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:25:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:25:00.315 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:25:12.374 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 182,600원 | 손절 -3.16%(ATR)
+    VWAP 179,578원 +1.68% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,782~183,473원 현재 182,600원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:25:20.648 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,450원 | 손절 -4.00%(ATR)
+    VWAP 46,543원 +1.95% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.1 (기준 30/74) ─홀드 (+0.000)
+    BB 47,018~48,034원 현재 47,450원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:30:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:30:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:30:00.185 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:30:00.302 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:30:00.307 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:30:07.638 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 183,800원 | 손절 -3.17%(ATR)
+    VWAP 179,730원 +2.26% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,811~184,034원 현재 183,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 96%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.36x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:30:13.775 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,550원 | 손절 -3.86%(ATR)
+    VWAP 46,549원 +2.15% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.2 (기준 30/74) ─홀드 (+0.000)
+    BB 47,059~48,028원 현재 47,550원 ─홀드 (+0.000)  ← 중간 [─────●────] 51%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.65x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:35:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:35:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:35:00.190 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:35:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:35:00.309 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:35:03.388 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 184,900원 | 손절 -3.16%(ATR)
+    VWAP 179,969원 +2.74% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,686~184,819원 현재 184,900원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 101%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.80x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:35:06.207 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,700원 | 손절 -3.83%(ATR)
+    VWAP 46,559원 +2.45% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.7 (기준 30/74) ─홀드 (+0.000)
+    BB 47,078~48,055원 현재 47,700원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.55x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:40:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:40:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:40:00.200 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:40:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:40:00.315 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:40:06.740 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 185,000원 | 손절 -3.20%(ATR)
+    VWAP 180,224원 +2.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 67.2 (기준 30/74) ─홀드 (+0.000)
+    BB 178,859~185,226원 현재 185,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 96%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.85x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:40:09.504 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,100원 | 손절 -3.91%(ATR)
+    VWAP 46,624원 +3.16% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.1 (기준 30/74) ─홀드 (+0.000)
+    BB 47,054~48,188원 현재 48,100원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 92%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.45x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:45:00.149 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:45:00.150 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:45:00.163 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:45:00.280 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:45:00.285 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:45:14.382 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 184,500원 | 손절 -3.24%(ATR)
+    VWAP 180,331원 +2.31% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.3 (기준 30/74) ─홀드 (+0.000)
+    BB 179,234~185,291원 현재 184,500원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:45:23.543 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,950원 | 손절 -3.92%(ATR)
+    VWAP 46,643원 +2.80% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.1 (기준 30/74) ─홀드 (+0.000)
+    BB 47,119~48,181원 현재 47,950원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 78%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.11x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:50:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:50:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:50:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:50:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:50:00.326 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:50:05.148 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 184,600원 | 손절 -3.26%(ATR)
+    VWAP 180,453원 +2.30% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.2 (기준 30/74) ─홀드 (+0.000)
+    BB 179,300~185,615원 현재 184,600원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:50:09.306 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,850원 | 손절 -3.71%(ATR)
+    VWAP 46,652원 +2.57% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 47,134~48,141원 현재 47,850원 ─홀드 (+0.000)  ← 중간 [───────●──] 71%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 13:55:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 13:55:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 13:55:00.148 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 13:55:00.255 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 13:55:00.261 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 13:55:04.060 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 185,200원 | 손절 -3.32%(ATR)
+    VWAP 180,592원 +2.55% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.0 (기준 30/74) ─홀드 (+0.000)
+    BB 179,315~186,100원 현재 185,200원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 13:55:06.311 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,750원 | 손절 -3.71%(ATR)
+    VWAP 46,666원 +2.32% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.4 (기준 30/74) ─홀드 (+0.000)
+    BB 47,138~48,117원 현재 47,750원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.99x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:00:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:00:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:00:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:00:00.301 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:00:00.306 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:00:17.710 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 183,900원 | 손절 -3.34%(ATR)
+    VWAP 180,651원 +1.80% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.2 (기준 30/74) ─홀드 (+0.000)
+    BB 179,558~186,027원 현재 183,900원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:00:31.198 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,550원 | 손절 -3.71%(ATR)
+    VWAP 46,678원 +1.87% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 47,162~48,023원 현재 47,550원 ─홀드 (+0.000)  ← 중간 [────●─────] 45%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.85x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:05:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:05:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:05:00.200 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:05:00.332 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:05:00.337 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:05:09.852 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 184,200원 | 손절 -3.21%(ATR)
+    VWAP 180,717원 +1.93% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 60.8 (기준 30/74) ─홀드 (+0.000)
+    BB 179,806~186,149원 현재 184,200원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.17x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:05:16.642 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,700원 | 손절 -3.69%(ATR)
+    VWAP 46,685원 +2.17% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.4 (기준 30/74) ─홀드 (+0.000)
+    BB 47,161~48,009원 현재 47,700원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.72x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:10:00.168 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:10:00.169 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:10:00.183 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:10:00.314 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:10:00.320 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:10:17.960 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 184,500원 | 손절 -3.19%(ATR)
+    VWAP 180,796원 +2.05% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 61.6 (기준 30/74) ─홀드 (+0.000)
+    BB 180,066~186,279원 현재 184,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 71%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.13x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:10:28.633 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,950원 | 손절 -3.76%(ATR)
+    VWAP 46,715원 +2.64% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.2 (기준 30/74) ─홀드 (+0.000)
+    BB 47,144~48,096원 현재 47,950원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 85%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.01x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:15:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:15:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:15:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:15:00.307 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:15:00.312 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:15:08.622 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 185,200원 | 손절 -3.15%(ATR)
+    VWAP 180,870원 +2.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.8 (기준 30/74) ─홀드 (+0.000)
+    BB 180,416~186,459원 현재 185,200원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.93x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:15:10.925 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,850원 | 손절 -3.60%(ATR)
+    VWAP 46,725원 +2.41% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 47,153~48,112원 현재 47,850원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:20:00.163 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:20:00.164 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:20:00.176 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:20:00.290 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:20:00.295 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:20:11.101 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 186,000원 | 손절 -3.20%(ATR)
+    VWAP 181,101원 +2.70% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.4 (기준 30/74) ─홀드 (+0.000)
+    BB 180,576~186,829원 현재 186,000원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:20:20.937 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,850원 | 손절 -3.59%(ATR)
+    VWAP 46,737원 +2.38% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 47,152~48,128원 현재 47,850원 ─홀드 (+0.000)  ← 중간 [───────●──] 71%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.88x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:25:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:25:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:25:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:25:00.300 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:25:00.305 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:25:14.079 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 189,000원 | 손절 -4.00%(ATR)
+    VWAP 182,257원 +3.70% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 73.5 (기준 30/74) ─홀드 (+0.000)
+    BB 179,859~188,476원 현재 189,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 106%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 6.72x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:25:19.271 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,200원 | 손절 -3.80%(ATR)
+    VWAP 46,789원 +3.02% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.0 (기준 30/74) ─홀드 (+0.000)
+    BB 47,112~48,238원 현재 48,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 97%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:30:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:30:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:30:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:30:00.299 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:30:00.304 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:30:08.546 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 191,000원 | 손절 -4.00%(ATR)
+    VWAP 183,263원 +4.22% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 77.0 (기준 30/74) ─홀드 (+0.000)
+    BB 179,014~190,321원 현재 191,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 106%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.99x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:30:15.846 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,450원 | 손절 -3.83%(ATR)
+    VWAP 46,841원 +3.44% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 61.6 (기준 30/74) ─홀드 (+0.000)
+    BB 47,041~48,434원 현재 48,450원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 101%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.56x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:35:00.131 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:35:00.132 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:35:00.146 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:35:00.271 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:35:00.277 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:35:05.396 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 193,800원 | 손절 -4.00%(ATR)
+    VWAP 184,341원 +5.13% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 79.9 (기준 30/74) ─홀드 (+0.000)
+    BB 178,077~192,818원 현재 193,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 107%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.45x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:35:12.260 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 49,050원 | 손절 -4.00%(ATR)
+    VWAP 47,031원 +4.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 65.6 (기준 30/74) ─홀드 (+0.000)
+    BB 46,782~48,913원 현재 49,050원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 106%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 6.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:40:00.117 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:40:00.118 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:40:00.131 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:40:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:40:00.307 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:40:12.210 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 192,800원 | 손절 -4.00%(ATR)
+    VWAP 185,439원 +3.97% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 74.3 (기준 30/74) ─홀드 (+0.000)
+    BB 178,418~193,477원 현재 192,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 96%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:40:22.248 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,450원 | 손절 -4.00%(ATR)
+    VWAP 47,139원 +2.78% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.7 (기준 30/74) ─홀드 (+0.000)
+    BB 46,900~48,855원 현재 48,450원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.03x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:45:00.121 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:45:00.122 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:45:00.135 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:45:00.253 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:45:00.258 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:45:05.172 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 193,300원 | 손절 -4.00%(ATR)
+    VWAP 185,883원 +3.99% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 75.0 (기준 30/74) ─홀드 (+0.000)
+    BB 178,683~194,482원 현재 193,300원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 93%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.28x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:45:07.503 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,750원 | 손절 -4.00%(ATR)
+    VWAP 47,186원 +3.32% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 60.6 (기준 30/74) ─홀드 (+0.000)
+    BB 46,915~49,000원 현재 48,750원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 88%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.96x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:50:00.160 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:50:00.161 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:50:00.174 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:50:00.276 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:50:00.281 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:50:03.833 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 191,000원 | 손절 -4.00%(ATR)
+    VWAP 186,097원 +2.63% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.3 (기준 30/74) ─홀드 (+0.000)
+    BB 179,425~194,400원 현재 191,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:50:06.111 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,300원 | 손절 -4.00%(ATR)
+    VWAP 47,217원 +2.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 47,012~48,948원 현재 48,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.64x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 14:55:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 14:55:00.137 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 14:55:00.150 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 14:55:00.250 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 14:55:00.255 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 14:55:05.508 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 188,300원 | 손절 -4.00%(ATR)
+    VWAP 186,271원 +1.09% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.3 (기준 30/74) ─홀드 (+0.000)
+    BB 180,055~194,070원 현재 188,300원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.06x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 14:55:08.709 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 48,000원 | 손절 -4.00%(ATR)
+    VWAP 47,235원 +1.62% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.2 (기준 30/74) ─홀드 (+0.000)
+    BB 47,109~48,901원 현재 48,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 50%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.28x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:00:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:00:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:00:00.189 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:00:00.302 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:00:00.307 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:00:09.719 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 186,200원 | 손절 -4.00%(ATR)
+    VWAP 186,295원 -0.05% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.7 (기준 30/74) ─홀드 (+0.000)
+    BB 180,429~193,841원 현재 186,200원 ─홀드 (+0.000)  ← 중간 [────●─────] 43%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.36x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:00:18.847 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,800원 | 손절 -4.00%(ATR)
+    VWAP 47,244원 +1.18% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.1 (기준 30/74) ─홀드 (+0.000)
+    BB 47,169~48,871원 현재 47,800원 ─홀드 (+0.000)  ← 중간 [───●──────] 37%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.95x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:05:00.130 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:05:00.131 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:05:00.143 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:05:00.262 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:05:00.267 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:05:11.092 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.39 B1/S0 | 현재가 184,800원 | 손절 -4.00%(ATR)
+    VWAP 186,261원 -0.78% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.5 (기준 30/74) ─홀드 (+0.000)
+    BB 180,426~193,804원 현재 184,800원 ─홀드 (+0.000)  ← 중간 [───●──────] 33%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.43x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:05:20.545 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,450원 | 손절 -4.00%(ATR)
+    VWAP 47,249원 +0.43% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 46.8 (기준 30/74) ─홀드 (+0.000)
+    BB 47,109~48,891원 현재 47,450원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 19%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.06x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:10:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:10:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:10:00.203 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:10:00.312 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:10:00.317 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:10:15.322 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.29 B1/S0 | 현재가 184,600원 | 손절 -4.00%(ATR)
+    VWAP 186,203원 -0.86% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.1 (기준 30/74) ─홀드 (+0.000)
+    BB 180,338~193,822원 현재 184,600원 ─홀드 (+0.000)  ← 중간 [───●──────] 32%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.03x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:10:26.441 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,400원 | 손절 -4.00%(ATR)
+    VWAP 47,250원 +0.32% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 46.4 (기준 30/74) ─홀드 (+0.000)
+    BB 47,025~48,925원 현재 47,400원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 20%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.91x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:15:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:15:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:15:00.199 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:15:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:15:00.315 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:15:20.263 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 184,100원 | 손절 -4.00%(ATR)
+    VWAP 186,180원 -1.12% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.8 (기준 30/74) ─홀드 (+0.000)
+    BB 180,156~193,864원 현재 184,100원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.43x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:15:34.220 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,300원 | 손절 -4.00%(ATR)
+    VWAP 47,250원 +0.10% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.4 (기준 30/74) ─홀드 (+0.000)
+    BB 46,924~48,941원 현재 47,300원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 19%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.50x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:20:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:20:00.178 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:20:00.190 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:20:00.324 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:20:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:20:04.513 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 184,100원 | 손절 -4.00%(ATR)
+    VWAP 186,155원 -1.10% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.1 (기준 30/74) ─홀드 (+0.000)
+    BB 180,043~193,897원 현재 184,100원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:20:06.864 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,200원 | 손절 -4.00%(ATR)
+    VWAP 47,250원 -0.11% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 44.4 (기준 30/74) ─홀드 (+0.000)
+    BB 46,818~48,962원 현재 47,200원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 18%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:25:00.163 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:25:00.164 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:25:00.177 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:25:00.283 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:25:00.288 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:25:02.797 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 184,100원 | 손절 -4.00%(ATR)
+    VWAP 186,155원 -1.10% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.1 (기준 30/74) ─홀드 (+0.000)
+    BB 179,896~193,934원 현재 184,100원 ─홀드 (+0.000)  ← 중간 [──●───────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:25:04.699 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,200원 | 손절 -4.00%(ATR)
+    VWAP 47,250원 -0.11% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 44.4 (기준 30/74) ─홀드 (+0.000)
+    BB 46,741~48,974원 현재 47,200원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 21%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:30:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-01 15:30:00.203 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 15:30:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 15:30:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 15:30:00.327 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 15:30:05.961 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 184,100원 | 손절 -4.00%(ATR)
+    VWAP 186,155원 -1.10% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.2 (기준 30/74) ─홀드 (+0.000)
+    BB 179,688~193,972원 현재 184,100원 ─홀드 (+0.000)  ← 중간 [───●──────] 31%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-01 15:30:08.927 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 263860 지니언스 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 47,200원 | 손절 -3.91%(ATR)
+    VWAP 47,250원 -0.11% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 44.5 (기준 30/74) ─홀드 (+0.000)
+    BB 46,676~48,984원 현재 47,200원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 23%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-01 15:35:00.213 | INFO     | stock_bot.live.review:run_daily_review:553 - daily review 2026-12-01 — 0건
+2026-12-01 16:00:00.229 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 16:00:00.235 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 16:00:00.254 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 16:00:00.385 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 16:00:00.390 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 17:00:00.228 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 17:00:00.230 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 17:00:00.243 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 17:00:00.364 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 17:00:00.369 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 18:00:00.220 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 18:00:00.221 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 18:00:00.235 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 18:00:00.357 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 18:00:00.358 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 18:00:00.363 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 19:00:01.057 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 19:00:01.067 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 19:00:01.091 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 19:00:01.243 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 19:00:01.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 19:00:01.250 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 20:00:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 20:00:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 20:00:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 20:00:00.323 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 20:00:00.324 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 20:00:00.330 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 21:00:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 5 → 1 (제외 4건) [053800]
+2026-12-01 21:00:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 21:00:20.667 | INFO     | stock_bot.live.runner:_news_tick:891 - news 053800 new=1/1 critical=0 llm_batch=1
+2026-12-01 21:00:20.947 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 21:00:20.948 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 21:00:20.957 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 22:00:00.267 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 22:00:00.274 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 22:00:00.389 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 22:00:00.390 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 22:00:00.396 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-01 23:00:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-01 23:00:00.180 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-01 23:00:00.331 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-01 23:00:00.332 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-01 23:00:00.337 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)

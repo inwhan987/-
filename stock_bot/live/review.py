@@ -207,6 +207,10 @@ def _today_trades(date_str: str) -> list[dict]:
             # 평가하려다 "앙상블 데이터가 없어 평가 불가"만 반복했다.
             if r.strategy in _LEADER_STRATEGIES:
                 continue
+            # 2026-12-03: 스윙봇 체결(strategy="swing_<전략>", swing/ledger.py)도 같은 trade_log 에
+            # 남는데 여기서 안 걸러 스윙 매매를 '앙상블 5-전략 봇' 관점으로 평가하고 있었다.
+            if str(r.strategy or "").startswith("swing_"):
+                continue
             try:
                 broker_resp = json.loads(r.broker_response) if r.broker_response else {}
             except Exception:
@@ -551,6 +555,13 @@ def run_daily_review(date: str | None = None) -> int | None:
 
     trades = _today_trades(date_str)
     logger.info("daily review {} — {}건", date_str, len(trades))
+
+    # 2026-12-03: 스톡봇 매매가 꺼져 있으면(STOCK_TRADE_ENABLED=false) 체결 0건은 당연한데,
+    # 무체결 리뷰가 매일 "손실 회피/놓친 기회"를 LLM 으로 해석해 디스코드에 올리고 있었다.
+    # 평가할 매매가 없으니 LLM 호출·기록·알림 모두 생략한다(대장주 리뷰는 leader_review 별도).
+    if not trades and not getattr(_settings, "stock_trade_enabled", True):
+        logger.info("daily review skip — 스톡봇 매매 꺼짐(STOCK_TRADE_ENABLED=false)·체결 0건")
+        return None
 
     if not trades:
         try:

@@ -797,6 +797,10 @@ class LeaderTrader:
         # 여기서 바스켓+보유 종목 차트를 계속 떨궈 차트 탭이 얼지 않게 한다(표시 전용).
         if holding_codes or not slots_open:
             self._refresh_charts()
+        elif positions:
+            # 슬롯이 남고 보유가 없는 구간(1번째 청산 ~ 2번째 진입 전)엔 _scan_entries 가
+            # 오늘 매매한 종목을 건너뛰어 그 종목 차트가 청산 시각에 멈췄다 → 따로 떨군다.
+            self._refresh_charts(only={_bare(c) for c in positions})
 
         # 보유 포지션은 슬롯 여유와 무관하게 항상 관리(청산 판정) — 슬롯이 남아있으면
         # 이 포지션은 그대로 두고 아래에서 섹터 전환·신규 진입 스캔을 계속한다.
@@ -838,7 +842,7 @@ class LeaderTrader:
         self._scan_entries(now)
 
     # ── 차트 스냅샷 유지 ─────────────────────────────────────────────
-    def _refresh_charts(self) -> None:
+    def _refresh_charts(self, only: set[str] | None = None) -> None:
         """스캔이 안 도는 구간(보유/완료, 그리고 마감임박 관망)에서도 바스켓·보유
         종목 분봉 스냅샷을 계속 기록한다.
 
@@ -846,11 +850,13 @@ class LeaderTrader:
         watching 에서는 _check_signal 이 이미 스냅샷을 떨구므로 호출하지 않는다.
         """
         iv = settings.leader_interval_min
-        codes = {_bare(m["code"]) for m in self._basket}  # 전체 감시섹터 바스켓 통합됨
-        codes |= self._chart_only_codes()  # §4-4 축출 섹터도 차트 유지
-        for code, p in self._state.get("positions", {}).items():
-            if p.get("status") == "holding":
-                codes.add(_bare(code))
+        if only is not None:
+            codes = set(only)
+        else:
+            codes = {_bare(m["code"]) for m in self._basket}  # 전체 감시섹터 바스켓 통합됨
+            codes |= self._chart_only_codes()  # §4-4 축출 섹터도 차트 유지
+            # 보유 + 오늘 청산(익절·손절)한 종목 — 재선별로 바스켓에서 빠져도 장 마감까지 계속 갱신
+            codes |= {_bare(c) for c in self._state.get("positions", {})}
         for code in codes:
             try:
                 bars = self.broker.get_minute_ohlcv_today(code, interval_min=iv)

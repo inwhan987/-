@@ -91,8 +91,8 @@ _SYSTEM = """\
 ## 대장주 전략 요약
 - 매일 09:30 선별: 자격필터 → 섹터 점수화 → 상위 섹터의 1~3등 종목을 감시
   바스켓에 편입 (장중 재선별로 섹터 순위를 갱신)
-- 진입: 감시종목 분봉의 VWAP 눌림 / 스윙저점 눌림 + **회복확인** (눌린 것을 산다)
-- 청산: 고정 익절 / 스윙저점 기준 손절 / 마감 청산
+- 진입: 1등 섹터 바스켓만, 3분봉 VWAP 터치 후 되받음(vwap_touch, 폴백 없음)
+- 청산: 고정 익절 / 터치봉 저가 기준 손절 / 마감 청산
 - 하루 체결 0~2건이 정상이다. 체결 0건은 그 자체로 실패가 아니다.
 - **파라미터의 현재값은 팩트시트 '0. 현재 설정'에 그대로 실려 있다. 제안할 때는
   반드시 그 값을 현재값으로 인용하고, 거기 없는 손잡이는 지어내지 마라.**
@@ -103,6 +103,10 @@ _SYSTEM = """\
   체결이 0이어도 '감시 N종목 중 눌림 M회, 회복확인 실패 K회'가 진짜 데이터다.
 - MFE(최대 유리 이동)/MAE(최대 불리 이동)를 먼저 보라. 실현 수익이 작아도
   MFE 가 컸다면 청산 문제, MFE 도 작았다면 진입(종목 선정) 문제다.
+- 3단계 MFE/MAE 는 **보유 중**(진입~청산) 값이다. 청산 후 움직임은 '청산 후' 줄에
+  따로 있다 — 둘을 섞지 마라. 손절 후 반등(휩쏘)과 익절 후 추가상승은 다른 문제다.
+- 9단계(진입 품질 진단)는 최근 60일 실체결을 진입시각·추격폭·순위별로 나눈 표다.
+  구간 차이는 반기별로 같은 방향일 때만 근거로 써라. 한쪽 반기만 그러면 '관찰'이다.
 - 4단계 반사실은 **막힌 신호를 그 시각에 샀다고 가정한 익절/손절 선도달**
   집계다. 사유별·눌림구간별 승률을 보고 답하라: 승률이 높은 구간이 남아
   있으면 그 사유의 임계 파라미터(0단계에 현재값이 있다)가 과보수적이다.
@@ -343,6 +347,15 @@ def _hms_to_sec(hms: str) -> int:
         return -1
 
 
+def _norm_kind(kind: str) -> str:
+    """반사실 사유 키 정규화. '한방급등컷 — 선별 전 5분봉 몸통 +10.' 처럼 숫자가
+    붙은 채 저장되면 같은 컷이 값마다 따로 줄이 돼 누적표(4-1)가 쪼개진다."""
+    k = (kind or "").strip()
+    if "한방급등컷" in k:
+        return "한방급등컷"
+    return k.split(" — ")[0].strip() or "기타"
+
+
 def _skip_events(log_lines: list[str]) -> list[dict]:
     """미진입·보류·신호스킵 로그를 (시각·종목·사유·눌림폭) 로 구조화.
 
@@ -374,8 +387,10 @@ def _skip_events(log_lines: list[str]) -> list[dict]:
             kind = "장대양봉컷"
         elif "기울기컷" in reason:
             kind = "기울기컷"
+        elif "한방급등컷" in reason:
+            kind = "한방급등컷"
         else:
-            kind = reason.split("(")[0].strip()[:24] or "기타"
+            kind = _norm_kind(reason.split("(")[0].strip()[:24])
         mp = _RE_PULL.search(reason)
         out.append({
             "sec": int(mt.group(1)) * 3600 + int(mt.group(2)) * 60 + int(mt.group(3)),
@@ -487,6 +502,8 @@ def _leader_trades(date: str, since: str | None = None) -> list[dict]:
                 "reason": r.reason or "",
                 # 매수 details.rank = 섹터 바스켓 안 순위(leader_trader._top3_of)
                 "rank": det.get("rank") if isinstance(det, dict) else None,
+                # 매수: ref·stop·tp·pre_high / 매도: net_pct·exit_reason·mfe_pct·mae_pct
+                "det": det if isinstance(det, dict) else {},
             })
         return out
 
@@ -513,6 +530,7 @@ def _round_trips(trades: list[dict]) -> list[dict]:
             "exit_reason": t["reason"][:80], "strategy": b["strategy"],
             "entry_reason": (b.get("reason") or "")[:90],
             "rank": b.get("rank"),
+            "buy_det": b.get("det") or {}, "sell_det": t.get("det") or {},
         })
     # 미청산(오버나이트)은 정상이 아니다 — 묻히지 않게 그대로 남긴다.
     for sym, b in pend.items():
@@ -523,6 +541,7 @@ def _round_trips(trades: list[dict]) -> list[dict]:
             "exit_reason": "미청산", "strategy": b["strategy"],
             "entry_reason": (b.get("reason") or "")[:90],
             "rank": b.get("rank"),
+            "buy_det": b.get("det") or {}, "sell_det": {},
         })
     return rts
 
@@ -546,6 +565,57 @@ def _hi_lo_after(bars: list[dict], hhmmss: str | None) -> tuple[float, float]:
         if l:
             lo = l if not lo else min(lo, l)
     return hi, lo
+
+
+def _hi_lo_between(bars: list[dict], start: str | None, end: str | None,
+                   iv_min: int = 3) -> tuple[float, float]:
+    """보유 구간(진입~청산) 봉들의 (고가, 저가). 봉 time 은 시작시각이다.
+
+    진입봉은 진입 시각이 속한 봉부터, 청산봉은 청산 시각이 속한 봉까지 넣는다
+    (봉 단위 근사 — 진입 전 봉 내부 가격이 조금 섞일 수 있다).
+    예전엔 진입 이후 '장 끝까지'를 봐서 2분 보유 종목의 MAE 에 청산 뒤 급락이
+    들어갔다(엑스게이트: 보유 중 최저가 아닌 청산 후 19,050 이 MAE −4.04%).
+    """
+    def _sec(x: str | None) -> int:
+        s = (x or "").replace(":", "")[:6]
+        try:
+            return int(s[:2]) * 3600 + int(s[2:4]) * 60 + int(s[4:6] or 0)
+        except Exception:
+            return -1
+    s0, s1 = _sec(start), _sec(end)
+    if s0 >= 0:
+        s0 -= s0 % (iv_min * 60)
+    hi = lo = 0.0
+    for b in bars:
+        bs = _sec(str(b.get("time") or ""))
+        if bs < 0 or (s0 >= 0 and bs < s0) or (s1 >= 0 and bs > s1):
+            continue
+        try:
+            h = float(b.get("high") or 0)
+            l = float(b.get("low") or 0)
+        except Exception:
+            continue
+        if h:
+            hi = max(hi, h)
+        if l:
+            lo = l if not lo else min(lo, l)
+    return hi, lo
+
+
+def _rt_mfe_mae(_bars, rt: dict) -> tuple[float, float, str]:
+    """보유 중 MFE/MAE(%). 매도 details 의 실측값(5초 틱 고저) 우선, 없으면 봉 근사."""
+    sd = rt.get("sell_det") or {}
+    try:
+        if sd.get("mfe_pct") is not None and sd.get("mae_pct") is not None:
+            return float(sd["mfe_pct"]), float(sd["mae_pct"]), "실측"
+    except Exception:
+        pass
+    e = rt.get("entry") or 0
+    end = None if rt.get("exit_ts") == "미청산" else rt.get("exit_ts")
+    hi, lo = _hi_lo_between(_bars(rt["symbol"]), rt.get("entry_ts"), end)
+    if not (e and hi and lo):
+        return 0.0, 0.0, ""
+    return (hi - e) / e * 100, (lo - e) / e * 100, "봉근사"
 
 
 def _make_bar_fetcher(broker):
@@ -581,17 +651,29 @@ def _stage_bars(_bars, round_trips: list[dict], watched: list[dict],
     for rt in round_trips:
         entered.add(rt["symbol"])
         e = rt["entry"] or 0
-        hi, lo = _hi_lo_after(_bars(rt["symbol"]), rt["entry_ts"])
-        mfe = (hi - e) / e * 100 if (e and hi) else 0.0
-        mae = (lo - e) / e * 100 if (e and lo) else 0.0
+        mfe, mae, src = _rt_mfe_mae(_bars, rt)
+        hi = bool(src)
         e_sec, x_sec = _hms_to_sec(rt["entry_ts"]), _hms_to_sec(rt["exit_ts"])
         held = (f" · 보유 {int((x_sec - e_sec) / 60)}분"
                 if e_sec >= 0 and x_sec >= e_sec else "")
         fills.append(
             f"- {_disp(rt['symbol'])} {rt['entry_ts']}→{rt['exit_ts']}{held} "
             f"진입 {e:,.0f} 청산 {rt['exit']:,.0f} · net {rt['net_pct']:+.2f}% "
-            f"· MFE {mfe:+.2f}% / MAE {mae:+.2f}% · {rt['exit_reason']}"
+            f"· 보유중 MFE {mfe:+.2f}% / MAE {mae:+.2f}%"
+            f"{f'({src})' if src else ''} · {rt['exit_reason']}"
         )
+        bd = rt.get("buy_det") or {}
+        try:
+            ref, stop = float(bd.get("ref") or 0), float(bd.get("stop") or 0)
+        except Exception:
+            ref = stop = 0.0
+        q = []
+        if ref and e:
+            q.append(f"참조저점(터치봉 저가) {ref:,.0f} 대비 체결 {(e / ref - 1) * 100:+.2f}%")
+        if stop and rt.get("exit") and "손절" in rt["exit_reason"]:
+            q.append(f"손절선 {stop:,.0f} 대비 청산 {(rt['exit'] / stop - 1) * 100:+.2f}%(슬리피지)")
+        if q:
+            fills.append("    ↳ 체결품질: " + " · ".join(q))
         # (A) 왜 샀나 — 섹터·바스켓 순위·선별 시 등락·점수·진입 신호.
         meta = _entry_meta(date, rt["symbol"]) if date else {}
         why = []
@@ -631,9 +713,33 @@ def _stage_bars(_bars, round_trips: list[dict], watched: list[dict],
                     pieces.append(f"종가 {eod:,.0f} ({(eod - xp) / xp * 100:+.2f}%)")
                 fills.append("    ↳ 청산 후: " + " · ".join(pieces))
                 # 청산 판단을 한 줄로 채점한다. 기준은 '그대로 들고 종가까지'.
+                # 청산 사유별로 질문이 다르다 — 손절 뒤 반등은 '일찍 팔았다'가 아니라
+                # 휩쏘(손절선 위치 문제), 익절 뒤 추가상승만 '익절선이 낮다'다.
                 hold = (eod - xp) / xp * 100 if eod else 0.0
-                if a_hi and (a_hi - xp) / xp * 100 >= 2.0 and hold > 0.5:
-                    fills.append("        = 너무 일찍 팔았다(익절선이 낮거나 트레일이 없다)")
+                up = (a_hi - xp) / xp * 100 if a_hi else 0.0
+                er = rt["exit_reason"]
+                ent = rt.get("entry") or 0
+                tp_px = 0.0
+                try:
+                    tp_px = float((rt.get("buy_det") or {}).get("tp") or 0)
+                except Exception:
+                    pass
+                if not tp_px and ent:
+                    tp_px = ent * (1 + float(getattr(_settings, "leader_tp_pct", 2.0)) / 100)
+                if "손절" in er:
+                    if tp_px and a_hi >= tp_px:
+                        fills.append("        = 손절 후 익절선까지 반등(휩쏘) — 손절선이 노이즈 안에 있었다")
+                    elif ent and eod and eod > ent:
+                        fills.append("        = 손절 후 진입가 위로 회복해 마감(휩쏘)")
+                    elif eod and hold < -1.0:
+                        fills.append("        = 손절이 옳았다(들고 있었으면 더 나빴다)")
+                    else:
+                        fills.append("        = 손절 후 횡보 — 손절 판단은 중립")
+                elif "익절" in er:
+                    if up >= 2.0 and hold > 0.5:
+                        fills.append("        = 익절 후 추가상승 — 익절선이 낮거나 트레일이 없다")
+                    elif eod and hold < -1.0:
+                        fills.append("        = 익절이 옳았다(들고 있었으면 더 나빴다)")
                 elif eod and hold < -1.0:
                     fills.append("        = 청산이 옳았다(들고 있었으면 더 나빴다)")
 
@@ -694,7 +800,7 @@ def _past_cf(date: str, days: int = 20) -> dict[str, list[int]]:
         if not m:
             continue
         for kind, w, l, u in _RE_CF_TALLY.findall(m.group(0)):
-            a = acc.setdefault(kind, [0, 0, 0])
+            a = acc.setdefault(_norm_kind(kind), [0, 0, 0])
             a[0] += int(w)
             a[1] += int(l)
             a[2] += int(u)
@@ -1105,7 +1211,7 @@ def _stage_dropped(_bars, date: str, interval_min: int,
     for r in sorted(rows, key=lambda x: -x["mfe"])[:max_rows]:
         rk = f"{r['rank']}위 " if r.get("rank") is not None else ""
         out.append(
-            f"    · {_disp(r['code'], r['name'])} ({r['sector']} {rk}점수 {r['score']:.0f})"
+            f"    · {_disp(r['code'], r['name'])} ({r['sector']} {rk}점수 {_disp_stock(r['score']):.0f})"
             f" · {r['cut']} → {r['res']} · 고점 {r['mfe']:+.2f}% / 종가 {r['eod']:+.2f}%"
         )
     if len(rows) > max_rows:
@@ -1297,6 +1403,121 @@ def _stage_rank(date: str, days: int = 60) -> list[str]:
                    f"{worse}/{both}일 |")
     out.append("  ※ 이 순위가 산 날 다른 순위도 같이 나빴으면 순위가 아니라 그날 장 탓이다."
                " '더 나빴던 날'이 절반을 뚜렷이 넘을 때만 순위 문제로 읽어라.")
+    return out
+
+
+def _stage_entry_quality(date: str, days: int = 60) -> list[str]:
+    """최근 N일 실체결을 진입 품질 축으로 쪼갠다 (DB 만 사용 — 분봉 불필요).
+
+    2026-12-02 실매매 73건 분석에서 손실은 청산이 아니라 진입 쪽에 몰려 있었다
+    (손절 33건 중 23건이 보유 중 MFE<1%). 그런데 하루치 리뷰엔 그게 안 보이고,
+    LLM 도 금요일에만 돌아 '왜 계속 손절당하나'를 매일 답할 데이터가 없었다.
+    축: 진입시각 · 추격폭(체결가 vs 터치봉 저가) · 바스켓 순위 · 손절 시 MFE · 슬리피지.
+    각 구간을 앞/뒤 반기로 나눠 같은 방향인지 같이 보여준다(우연 방지).
+    """
+    since = (datetime.strptime(date, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+    closed = [r for r in _round_trips(_leader_trades(date, since=since))
+              if r["exit_ts"] != "미청산"]
+    out = [f"## 9. 진입 품질 진단 (최근 {days}일 실체결 {len(closed)}건)"]
+    if not closed:
+        out.append("- 구간 내 왕복 없음")
+        return out
+    closed.sort(key=lambda r: (r.get("date", ""), r.get("entry_ts", "")))
+    half = len(closed) // 2
+    for i, r in enumerate(closed):
+        r["_half"] = 0 if i < half else 1
+    avg = lambda xs: sum(xs) / len(xs) if xs else 0.0
+
+    def _row(label: str, rs: list[dict]) -> str:
+        if not rs:
+            return f"| {label} | 0 | — | — | — | — |"
+        ns = [r["net_pct"] for r in rs]
+        wr = sum(1 for x in ns if x > 0) / len(ns) * 100
+        h = [[r["net_pct"] for r in rs if r["_half"] == k] for k in (0, 1)]
+        hs = " / ".join(f"{avg(x):+.2f}({len(x)})" if x else "—" for x in h)
+        return f"| {label} | {len(rs)} | {wr:.0f}% | {avg(ns):+.2f} | {sum(ns):+.1f} | {hs} |"
+
+    def _table(title: str, groups: list[tuple[str, list[dict]]]) -> None:
+        out.append("")
+        out.append(f"### {title}")
+        out.append("| 구간 | 건수 | 승률 | 평균 net% | 합계 | 앞반기 / 뒤반기 평균(건수) |")
+        out.append("|---|---|---|---|---|---|")
+        for lb, rs in groups:
+            out.append(_row(lb, rs))
+
+    def _hm(r: dict) -> int:
+        s = _hms_to_sec(r.get("entry_ts") or "")
+        return s // 60 if s >= 0 else -1
+
+    _table("9-1. 진입시각", [
+        ("09:30~09:59", [r for r in closed if 0 <= _hm(r) < 600]),
+        ("10:00~10:29", [r for r in closed if 600 <= _hm(r) < 630]),
+        ("10:30~11:59", [r for r in closed if 630 <= _hm(r) < 720]),
+        ("12:00~", [r for r in closed if _hm(r) >= 720]),
+    ])
+
+    def _chase(r: dict) -> float | None:
+        try:
+            ref = float((r.get("buy_det") or {}).get("ref") or 0)
+        except Exception:
+            return None
+        return (r["entry"] / ref - 1) * 100 if (ref and r.get("entry")) else None
+
+    ch = [(r, _chase(r)) for r in closed]
+    _table("9-2. 추격폭 (체결가 vs 터치봉 저가)", [
+        ("< 0.5%", [r for r, x in ch if x is not None and x < 0.5]),
+        ("0.5~1.0%", [r for r, x in ch if x is not None and 0.5 <= x < 1.0]),
+        ("≥ 1.0%", [r for r, x in ch if x is not None and x >= 1.0]),
+        ("기록 없음", [r for r, x in ch if x is None]),
+    ])
+    ranks = sorted({r.get("rank") for r in closed if r.get("rank") is not None},
+                   key=lambda x: (str(type(x)), x))
+    _table("9-3. 바스켓 순위 (같은 날 효과는 8단계 참조)",
+           [(f"{k}위", [r for r in closed if r.get("rank") == k]) for k in ranks])
+
+    stops = [r for r in closed if "손절" in r["exit_reason"]]
+    wins = [r["net_pct"] for r in closed if r["net_pct"] > 0]
+    losses = [r["net_pct"] for r in closed if r["net_pct"] <= 0]
+    out.append("")
+    out.append("### 9-4. 손익 구조")
+    if wins and losses:
+        aw, al = avg(wins), avg(losses)
+        be = abs(al) / (aw + abs(al)) * 100
+        out.append(f"- 평균이익 {aw:+.2f}% ({len(wins)}건) · 평균손실 {al:+.2f}% ({len(losses)}건)"
+                   f" · 손익분기 승률 {be:.0f}% vs 실제 {len(wins) / len(closed) * 100:.0f}%")
+    if stops:
+        mf = []
+        for r in stops:
+            try:
+                v = (r.get("sell_det") or {}).get("mfe_pct")
+                if v is not None:
+                    mf.append(float(v))
+            except Exception:
+                pass
+        if mf:
+            n0 = sum(1 for x in mf if x < 0.3)
+            n1 = sum(1 for x in mf if x < 1.0)
+            out.append(f"- 손절 {len(stops)}건 중 MFE 기록 {len(mf)}건: 보유 중 +0.3% 미만 {n0}건"
+                       f" · +1% 미만 {n1}건 (작을수록 진입 직후 바로 밀린 것 = 진입 문제)")
+        sl = []
+        for r in stops:
+            try:
+                st = float((r.get("buy_det") or {}).get("stop") or 0)
+            except Exception:
+                st = 0.0
+            if st and r.get("exit"):
+                sl.append((r["exit"] / st - 1) * 100)
+        if sl:
+            sl.sort()
+            out.append(f"- 손절 슬리피지(청산가 vs 손절선): 중앙 {sl[len(sl) // 2]:+.2f}%"
+                       f" · 최악 {sl[0]:+.2f}% ({len(sl)}건)")
+        hold = [(_hms_to_sec(r["exit_ts"]) - _hms_to_sec(r["entry_ts"])) / 60
+                for r in stops if _hms_to_sec(r["exit_ts"]) >= _hms_to_sec(r["entry_ts"]) >= 0]
+        if hold:
+            hold.sort()
+            out.append(f"- 손절까지 보유 중앙 {hold[len(hold) // 2]:.0f}분")
+    out.append("  ※ 구간별 차이는 앞/뒤 반기가 같은 방향일 때만 근거다. 진입 필터는 과거"
+               " 재현 실패 이력이 많다(기각 목록 참조) — 이 표만으로 컷을 제안하지 마라.")
     return out
 
 
@@ -1567,6 +1788,10 @@ def run_leader_review(date: str | None = None, broker=None) -> int | None:
             sections += [""] + _stage_rank(date_str)
         except Exception as exc:
             logger.warning("leader_review 순위별체결단계 실패: {}", exc)
+    try:
+        sections += [""] + _stage_entry_quality(date_str)
+    except Exception as exc:
+        logger.warning("leader_review 진입품질단계 실패: {}", exc)
     facts = "\n".join(sections).strip()
 
     result: dict = {}

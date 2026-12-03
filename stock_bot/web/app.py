@@ -129,6 +129,34 @@ SIZINGS = ("fixed", "fraction", "atr")
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 
+# 웹에서 저장한 키 기록 — 파이 update.sh 는 매분 .env.overrides 를 origin/main 으로 덮어쓰는데,
+# 예전엔 웹 저장값이 git 에 없어서 1분 안에 되돌아갔다(2026-12-03 08:54 대장주 매매 OFF →
+# 08:55 ON 복귀). 여기 적어 둔 키는 update.sh 가 origin 위에 다시 얹는다. 단 이후 PC 에서
+# 같은 키를 git 으로 바꿔 푸시하면 그쪽이 더 새 값이라 update.sh 가 이 기록에서 지운다.
+WEB_OVERRIDES_PATH = ENV_PATH.parent / "data" / "coord" / "web_overrides.env"
+
+
+def _record_web_overrides(updates: dict[str, str | None]) -> None:
+    try:
+        cur: dict[str, str] = {}
+        if WEB_OVERRIDES_PATH.exists():
+            for raw in WEB_OVERRIDES_PATH.read_text(encoding="utf-8").splitlines():
+                if "=" in raw and not raw.lstrip().startswith("#"):
+                    k, v = raw.split("=", 1)
+                    cur[k.strip()] = v
+        for k, v in updates.items():
+            if k in ("SYMBOLS", "SCREENER_SECTOR"):
+                continue  # 스크리너 로컬 키는 update.sh 가 따로 보존
+            if v is None:
+                cur.pop(k, None)
+            else:
+                cur[k] = str(v).replace("\n", " ").replace("\r", " ").strip()
+        WEB_OVERRIDES_PATH.parent.mkdir(parents=True, exist_ok=True)
+        WEB_OVERRIDES_PATH.write_text("".join(f"{k}={v}\n" for k, v in cur.items()), encoding="utf-8")
+    except Exception as exc:  # 기록 실패가 저장 자체를 막지 않게
+        logger.warning("웹 저장 키 기록 실패(무시): {}", exc)
+
+
 def _update_override_key(key: str, value: str | None) -> None:
     """.env.overrides 에서 특정 키를 설정(value) 또는 제거(value=None).
 
@@ -148,6 +176,7 @@ def _update_override_key(key: str, value: str | None) -> None:
     if value is not None:
         lines.append(f"{key}={value}")
     override_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _record_web_overrides({key: value})
 
 
 def _update_env_file(updates: dict[str, str]) -> None:
@@ -949,6 +978,7 @@ def create_app() -> FastAPI:
             new_text, n = _re.subn(pattern, rf"\g<1>{val}", text, flags=_re.MULTILINE)
             text = new_text if n > 0 else text.rstrip() + f"\n{key}={val}\n"
         override_path.write_text(text, encoding="utf-8")
+        _record_web_overrides(dict(safe))
         if "TRADE_DRY_RUN" in safe:
             settings.trade_dry_run = safe["TRADE_DRY_RUN"].lower() == "true"
         if "SYMBOLS" in safe:
@@ -975,7 +1005,7 @@ def create_app() -> FastAPI:
                     setattr(settings, _attr, float(safe[_k]))
                 except (TypeError, ValueError):
                     pass
-        logger.info("파라미터 웹 UI 저장 (로컬): {}", list(safe.keys()))
+        logger.info("파라미터 웹 UI 저장 (로컬·git 동기화에서 보존): {}", list(safe.keys()))
 
         return JSONResponse({"ok": True, "saved": list(safe.keys())})
 

@@ -72,10 +72,54 @@ _apply_local_keys() {   # $1 = origin 내용이 담긴 임시 파일
   done
 }
 
+# 웹 저장 키 — 웹(파라미터 탭)에서 저장한 값은 stock-web 이 data/coord/web_overrides.env 에 남긴다.
+#   예전엔 아래 동기화가 이것까지 origin 값으로 덮어 웹 저장이 1분 안에 되돌아갔다
+#   (2026-12-03 08:54 대장주 매매 OFF 저장 → 08:55 ON 복귀). 이제 origin 위에 웹 값을 다시 얹는다.
+#   단, 직전 동기화 이후 origin 에서 그 키 값이 바뀌었으면(PC 에서 새로 push) git 이 더 새 값이므로
+#   웹 기록에서 그 키를 지운다. 비교 기준은 직전 origin 스냅샷(overrides_origin_last.env).
+_WEB_OVR="data/coord/web_overrides.env"
+_ORIG_LAST="data/coord/overrides_origin_last.env"
+_prune_web_keys() {   # $1 = 새 origin 내용(로컬 키 끼우기 전)
+  [ -s "$_WEB_OVR" ] && [ -s "$_ORIG_LAST" ] || return 0
+  local out="${_WEB_OVR}.p.$$"
+  if awk 'FNR==1 { f++ }
+    f==1 { i=index($0,"="); if (i>1 && $0 !~ /^#/) last[substr($0,1,i-1)]=substr($0,i+1); next }
+    f==2 { i=index($0,"="); if (i>1 && $0 !~ /^#/) now[substr($0,1,i-1)]=substr($0,i+1); next }
+    { i=index($0,"="); if (i<2) next; k=substr($0,1,i-1)
+      if ((k in last) != (k in now)) next
+      if ((k in now) && last[k] != now[k]) next
+      print }' "$_ORIG_LAST" "$1" "$_WEB_OVR" > "$out" 2>/dev/null; then
+    if ! cmp -s "$out" "$_WEB_OVR"; then
+      echo "[update] origin 에서 바뀐 키는 웹 저장 기록에서 해제"
+      cat "$out" > "$_WEB_OVR"
+    fi
+  fi
+  rm -f "$out"
+}
+_apply_web_keys() {   # $1 = origin 내용이 담긴 임시 파일
+  [ -s "$_WEB_OVR" ] || return 0
+  local line k
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    k="${line%%=*}"
+    [ -n "$k" ] && [ "$k" != "$line" ] || continue
+    case "$k" in *[!A-Za-z0-9_]*) continue ;; esac
+    if grep -q "^${k}=" "$1"; then
+      LINE="$line" awk -v k="$k" 'index($0, k "=") == 1 { print ENVIRON["LINE"]; next } { print }' "$1" > "$1.k" && cat "$1.k" > "$1"
+      rm -f "$1.k"
+    else
+      printf '%s\n' "$line" >> "$1"
+    fi
+  done < "$_WEB_OVR"
+}
 _sync_overrides() {
   local tmp="${_OVR}.tmp.$$"
   if git cat-file -p origin/main:"$_OVR" > "$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+    mkdir -p data/coord
+    _prune_web_keys "$tmp" || true
+    cp "$tmp" "$_ORIG_LAST" 2>/dev/null || true
     _apply_local_keys "$tmp"
+    _apply_web_keys "$tmp" || true
     if ! cmp -s "$tmp" "$_OVR"; then
       cat "$tmp" > "$_OVR"
     fi

@@ -44,11 +44,14 @@ def snapshot(top_n: int = 10) -> dict:
             items = []
             for it in (s.json() or {}).get("items") or []:
                 k = it.get("krx") or {}
+                n = it.get("nxt") or {}
                 chg, val = _f(k.get("changeRate")), _f(k.get("tradingValue"))
                 if chg is None:
                     continue
                 items.append({"code": it.get("itemCode"), "name": it.get("itemName"),
-                              "chg": chg, "value_eok": round((val or 0) / 1e8)})
+                              "chg": chg, "px": _f(k.get("currentPrice")),
+                              "nxt_chg": _f(n.get("changeRate")),
+                              "value_eok": round((val or 0) / 1e8)})
             by_chg = sorted(items, key=lambda x: x["chg"], reverse=True)
             row["top_chg"] = by_chg[:3]
             row["top_value"] = max(items, key=lambda x: x["value_eok"]) if items else None

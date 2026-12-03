@@ -271,6 +271,31 @@ def run_leader() -> None:
     )
     logger.info("leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)")
 
+    # ── 공개 테마순위 스냅샷: 매 영업일 09:02~15:32, 30분 간격 (2026-12-03) ──
+    # 관측 전용(매매·선별 비간섭). 네이버 공개 테마순위 상위 10개와 테마별 등락·대금
+    # 1위를 data/leader_picks/날짜_public.jsonl 에 남겨, 우리 선별이 외부에서 보는
+    # 주도 테마·대장과 시각별로 맞는지 나중에 대조한다.
+    def _leader_public_theme_log():
+        now = datetime.now(tz=_KST)
+        if not _is_trading_day(now):
+            return
+        try:
+            from stock_bot.live.public_theme_log import record
+            path = record(_ROOT, now)
+            logger.info("public theme snapshot [{:%H:%M}] → {}", now, path.name)
+        except Exception as e:
+            logger.warning("public theme snapshot 실패(무시): {}", e)
+
+    scheduler.add_job(
+        _leader_public_theme_log,
+        CronTrigger(day_of_week="mon-fri", hour="9-15", minute="2,32"),
+        id="leader_public_theme_log",
+        max_instances=1,
+        coalesce=True,
+        misfire_grace_time=300,
+    )
+    logger.info("public theme snapshot scheduled: mon-fri 09:02~15:32 every 30min (관측 전용)")
+
     # ── 부팅 직후 캐시 백필 1회 (2026-08-19) ─────────────────────────────
     # 재시작·초기화(볼륨 리셋, 캐시 파일 삭제) 후에는 avgval/업종 디스크 캐시가
     # 비어 있어 선별이 콜드 경로(210초)를 타고, 02:00 크론은 다음 날에나 온다.

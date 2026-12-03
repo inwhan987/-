@@ -1,0 +1,368 @@
+2026-12-03 01:28:41.213 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-03 01:28:42.309 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=True, budget=50,000,000)
+2026-12-03 01:28:42.357 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-03 01:28:42.361 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-03 01:28:42.364 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-03 01:28:42.367 | INFO     | stock_bot.live.leader_runner:run_leader:332 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-03 01:28:42.368 | INFO     | stock_bot.live.leader_runner:run_leader:339 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-03 01:29:27.310 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-03 → 거래일 (출처: exchange_calendars)
+2026-12-03 01:29:56.060 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:28] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 68일 · KRX-only (요청 20일 · top 100)
+    · 20261202 덮어씀: 코스피 11.56→16.90조 · 코스닥 3.54→4.74조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+    · 20261127: 코스피 12.25조 · 코스닥 4.98조
+  · … 이전 64일 생략
+2026-12-03 01:29:56.093 | INFO     | stock_bot.live.leader_runner:run_leader:474 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-03 01:29:56.097 | INFO     | stock_bot.live.leader_runner:run_leader:647 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-03 01:29:56.103 | INFO     | stock_bot.live.leader_runner:run_leader:671 - leader trade scheduled: mon-fri 9-15 every minute (enabled=True)
+2026-12-03 01:29:56.105 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-03 01:29:56.108 | INFO     | stock_bot.live.leader_runner:run_leader:733 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-03 01:29:56.231 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:314 - leader 캐시 부팅 백필 시작: avgval(오늘자) 0건 · 업종 1402건 → avgval+업종 실행
+2026-12-03 01:58:59.380 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: trade_symbols: 150900,042510 → 041510,035900
+2026-12-03 02:10:33.820 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:179 - leader avgval prefetch [01:29] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1223종목 (전체 시총 캐시 2562) — 전수 프리페치 대상
+  [prefetch_avgval] 완료: 유니버스 1223 · 오늘자캐시 0 제외 · 대상 1223 · 성공 1208 · 실패 15 · 소요 2429초
+  [prefetch_sectors] 대상 1223종목 · 기존캐시 hit 1223 · 조회 0
+  [prefetch_sectors] 전부 캐시 hit — 종료
+2026-12-03 02:11:20.484 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:179 - leader avgval prefetch [02:00] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1223종목 (전체 시총 캐시 2562) — 전수 프리페치 대상
+  [prefetch_avgval] 오늘자 캐시 hit 890 — 재계산 스킵
+  [prefetch_avgval] 완료: 유니버스 1223 · 오늘자캐시 890 제외 · 대상 333 · 성공 318 · 실패 15 · 소요 665초
+  [prefetch_sectors] 대상 1223종목 · 기존캐시 hit 1223 · 조회 0
+  [prefetch_sectors] 전부 캐시 hit — 종료
+2026-12-03 08:30:31.273 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 68일 · KRX-only (요청 20일 · top 100)
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+    · 20261127: 코스피 12.25조 · 코스닥 4.98조
+    · 20261126: 코스피 11.96조 · 코스닥 3.84조
+  · … 이전 63일 생략
+2026-12-03 08:54:16.982 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: leader_trade_enabled: True → False
+2026-12-03 08:55:04.029 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: leader_trade_enabled: False → True
+2026-12-03 09:06:04.613 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:234 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 238 · 성공 235 · 실패 0 · 기존히트 0 · 소요 53초
+2026-12-03 09:31:07.799 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:407 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 12.8s · 디스크캐시 로드 0.1s (avgval 1384 · trend 184 · theme 235 · sector 1402)
+  [시총 주입] 캐시 2562종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [356680 엑스게이트] 종합점수 100.0점 (raw 0.689)  (상대순위)
+     거래대금 0.68×50%  |  등락률 0.35×11%  |  회전율 0.85×17%  |  급증배수 0.77×22%
+  [006340 대원전선] 종합점수 100.0점 (raw 0.715)  (상대순위)
+     거래대금 0.72×50%  |  등락률 0.13×11%  |  회전율 0.70×17%  |  급증배수 1.00×22%
+  [217590 티엠씨] 종합점수 60.5점 (raw 0.393)  (상대순위)
+     거래대금 0.20×50%  |  등락률 0.16×11%  |  회전율 0.32×17%  |  급증배수 1.00×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 25
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.257 (pick 0.128/0.500) → raw 51억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 31,493억 / 완결20일avg166,277억×frac0.08=13,137억 = raw2.397→1.500 | KOSDAQ kosdaq 오늘 14,014억 / 완결20일avg41,428억×frac0.08=3,273억 = raw4.282→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총8 → 거래대금82 → 등락85 → 평소대비0
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **엑스게이트** (356680)  +13.8%  거래대금 1409억  평소대비 13.7x
+　　　섹터: 양자암호/양자컴퓨팅 · 섹터점수 100.0점 · 종목점수 100.0점 (상승 4종목)
+`2위` **대원전선** (006340)  +8.3%  거래대금 1689억  평소대비 29.8x
+　　　섹터: 전력설비 · 섹터점수 100.0점 · 종목점수 100.0점 (상승 5종목)
+`3위` **티엠씨** (217590)  +8.9%  거래대금 220억  평소대비 40.2x
+　　　섹터: 광통신(광케이블/광섬유 등) · 섹터점수 50.0점 · 종목점수 60.5점 (상승 3종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 양자암호/양자컴퓨팅**
+　　✅ 엑스게이트(356680) +13.8% · 거래대금1,409억 · 평소×13.7 [점수:100.0점]
+　　✅ 아이씨티케이(456010) +9.4% · 거래대금657억 · 평소×14.6 [점수:80.7점]
+　　❌ 드림시큐리티(203650) +5.6% · 거래대금241억 · 평소×9.0 — 60%룰 미달(점수 47.2점 (기준 63.6점))
+
+**🔥 핫섹터**
+• 양자암호/양자컴퓨팅  상승 4종목  Top3평균 +12.1%  Top3거래대금 2183억
+　　엑스게이트(+13.8%), 케이씨에스(+13.0%), 아이씨티케이(+9.4%), 드림시큐리티(+5.6%)
+• 전력설비  상승 5종목  Top3평균 +8.6%  Top3거래대금 2423억
+　　대한전선(+10.4%), 대원전선(+8.3%), LS(+7.1%), LS ELECTRIC(+6.9%), HD현대일렉트릭(+6.1%)
+• 광통신(광케이블/광섬유 등)  상승 3종목  Top3평균 +7.8%  Top3거래대금 576억
+　　티엠씨(+8.9%), RFHIC(+7.5%), LS(+7.1%)
+  [단계별 소요] 합계 17.5s = 랭킹수집 0.9s · 시총주입 0.0s · 테마목록 0.4s · 자격판정 0.1s · 업종라벨 2.8s · 테마집계 6.4s · 선정 0.0s · 출력·저장 6.8s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 67.8s · 정시~완료 67.8s
+2026-12-03 09:31:07.849 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-03 바스켓 엑스게이트(356680), 아이씨티케이(456010) [섹터 양자암호/양자컴퓨팅] (선별 09:30, 60%룰 종목점수 기준 63.6점 / raw 0.414)
+2026-12-03 09:31:14.568 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 356680 엑스게이트 선별 전 5분봉 최대 몸통 +4.4%
+2026-12-03 09:31:19.672 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 456010 아이씨티케이 선별 전 5분봉 최대 몸통 +16.0%
+2026-12-03 09:31:19.675 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 456010 아이씨티케이 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +16.0% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-03 09:31:44.331 | INFO     | stock_bot.live.leader_flow_probe:snapshot:132 - flow_probe: 2026-12-03 1등 섹터 양자암호/양자컴퓨팅 3종목 기록 (24초) — 엑스게이트 체결강도 120.87 잔량비 3.618 프로그램 3735162150.0 외국계 85726.0 · 아이씨티케이 체결강도 106.67 잔량비 0.56 프로그램 1639619050.0 외국계 71305.0 · 드림시큐리티 체결강도 108.88 잔량비 4.402 프로그램 935753195.0 외국계 195867.0
+2026-12-03 09:33:01.072 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 356680 엑스게이트 관망(vwap) — 확정봉 0930 · VWAP 22,258 · 저가 22,550 — 아직 VWAP 미터치
+2026-12-03 09:36:01.109 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 356680 엑스게이트 관망(vwap) — 확정봉 0933 · VWAP 22,264 · 저가 22,500 — 아직 VWAP 미터치
+2026-12-03 09:39:01.464 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1330 - leader_trader: 356680 엑스게이트 vwap_probe — 확정봉 0936 · VWAP 22,272 · 기울기(5봉) +0.78% · 전고점대비 -4.7% · 종가 22,400
+2026-12-03 09:39:01.467 | INFO     | stock_bot.live.leader_trader:_scan_entries:932 - leader_trader: 356680 엑스게이트 미진입 — VWAP 되받음 확정, 장대양봉컷 (봉폭 1.8% > 1.5%) — 다음 봉 재평가
+2026-12-03 09:40:49.421 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [09:40] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0) · 2위 양자암호/양자컴퓨팅(100.0) · 3위 스마트팩토리(스마트공장)(54.9)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 09:42:01.132 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1330 - leader_trader: 356680 엑스게이트 vwap_probe — 확정봉 0939 · VWAP 22,274 · 기울기(5봉) +0.46% · 전고점대비 -4.5% · 종가 22,450
+2026-12-03 09:42:05.308 | INFO     | stock_bot.broker.kis:place_order:712 - order: buy 356680 445 -> 모의투자 매수주문이 완료 되었습니다.
+2026-12-03 09:42:11.188 | INFO     | stock_bot.live.leader_trader:_enter:1740 - leader_trader: 진입 356680 엑스게이트 x445 @ 22,496 (stop 21,916 / tp 22,946)
+2026-12-03 09:45:48.259 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 스마트팩토리(스마트공장)(56.9 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 09:50:47.031 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [09:50] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 광통신(광케이블/광섬유 등)(75.5 신규)
+    섹터 이탈: 스마트팩토리(스마트공장)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 RFHIC — 기록 전용(전환 매수 OFF)
+2026-12-03 09:55:09.087 | INFO     | stock_bot.broker.kis:place_order:712 - order: sell 356680 445 -> 모의투자 매도주문이 완료 되었습니다.
+2026-12-03 09:55:13.272 | INFO     | stock_bot.live.leader_trader:_manage_position:2475 - leader_trader: 청산 356680 엑스게이트 [+2%익절] @ 22,909 net +1.62% · MFE +2.02% / MAE -0.65%
+2026-12-03 09:55:42.453 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [09:55] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 광통신(광케이블/광섬유 등)(76.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 RFHIC — 기록 전용(전환 매수 OFF)
+2026-12-03 10:01:43.160 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:00] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 광통신(광케이블/광섬유 등)(76.4 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 RFHIC — 기록 전용(전환 매수 OFF)
+2026-12-03 10:05:44.653 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:05] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 광통신(광케이블/광섬유 등)(76.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 RFHIC — 기록 전용(전환 매수 OFF)
+2026-12-03 10:10:42.578 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:10] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 광통신(광케이블/광섬유 등)(75.2 ↑1) · 3위 스마트팩토리(스마트공장)(71.3 신규)
+    섹터 이탈: 양자암호/양자컴퓨팅
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 RFHIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:15:42.053 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:15] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 신규) · 3위 스마트팩토리(스마트공장)(74.7 -)
+    섹터 이탈: 광통신(광케이블/광섬유 등)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:20:42.120 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:20] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 스마트팩토리(스마트공장)(75.7 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:25:46.458 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:25] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 스마트팩토리(스마트공장)(77.4 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:30:42.382 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:30] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(100.0 -) · 3위 스마트팩토리(스마트공장)(80.3 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:35:44.403 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:35] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(98.9 -) · 3위 스마트팩토리(스마트공장)(82.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:40:41.960 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:40] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(82.5 ↑1) · 3위 전기차(73.1 신규)
+    섹터 이탈: 양자암호/양자컴퓨팅
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:45:43.205 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(98.3 신규) · 3위 스마트팩토리(스마트공장)(83.7 ↓1)
+    섹터 이탈: 전기차
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:50:42.377 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(97.9 -) · 3위 스마트팩토리(스마트공장)(84.5 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 10:55:46.729 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 양자암호/양자컴퓨팅(97.3 -) · 3위 스마트팩토리(스마트공장)(85.7 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 아이씨티케이 · 3등 드림시큐리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:00:42.451 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(86.1 ↑1) · 3위 전기차(74.4 신규)
+    섹터 이탈: 양자암호/양자컴퓨팅
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:05:42.043 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(87.9 -) · 3위 전기차(74.6 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:10:43.677 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(88.2 -) · 3위 전기차(74.8 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:15:41.880 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(88.8 -) · 3위 전기차(75.3 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 KBI메탈(신규) | 빠짐: LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:20:46.151 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(97.1 신규) · 2위 스마트팩토리(스마트공장)(88.4 -)
+    섹터 이탈: 전력설비, 전기차
+      원자력발전: 1등 대한전선 · 2등 LS ELECTRIC · 3등 두산에너빌리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:25:42.010 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 신규) · 2위 스마트팩토리(스마트공장)(88.9 -) · 3위 전기차(75.7 신규)
+    섹터 이탈: 원자력발전
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      전기차: 1등 성호전자 · 2등 엘앤에프 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:30:42.154 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(89.4 -) · 3위 수자원(양적/질적 개선)(74.6 신규)
+    섹터 이탈: 전기차
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:35:42.951 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(99.8 신규) · 2위 스마트팩토리(스마트공장)(89.3 -)
+    섹터 이탈: 전력설비, 수자원(양적/질적 개선)
+      원자력발전: 1등 대한전선 · 2등 LS ELECTRIC · 3등 두산에너빌리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:40:41.961 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 신규) · 2위 스마트팩토리(스마트공장)(89.3 -) · 3위 수자원(양적/질적 개선)(75.8 신규)
+    섹터 이탈: 원자력발전
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:45:42.718 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(89.4 -) · 3위 수자원(양적/질적 개선)(76.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:50:44.649 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(89.2 -) · 3위 수자원(양적/질적 개선)(75.9 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 11:55:52.793 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(89.8 -) · 3위 수자원(양적/질적 개선)(76.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:00:48.969 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(89.6 -) · 3위 수자원(양적/질적 개선)(76.3 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:05:44.598 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.4 -) · 3위 수자원(양적/질적 개선)(76.5 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:10:52.667 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.3 -) · 3위 수자원(양적/질적 개선)(76.5 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:15:55.080 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.1 -) · 3위 수자원(양적/질적 개선)(77.4 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:19:03.703 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: leader_trade_enabled: True → False
+2026-12-03 12:20:00.672 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-03 12:20:01.742 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-03 12:20:01.745 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-03 12:20:01.748 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-03 12:20:01.751 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-03 12:20:01.753 | INFO     | stock_bot.live.leader_runner:run_leader:332 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-03 12:20:01.755 | INFO     | stock_bot.live.leader_runner:run_leader:339 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-03 12:20:49.704 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-03 → 거래일 (출처: exchange_calendars)
+2026-12-03 12:21:13.962 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [12:20] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 69일 · KRX-only (요청 20일 · top 100)
+    · 20261203: 코스피 8.64조 · 코스닥 3.02조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+    · 20261127: 코스피 12.25조 · 코스닥 4.98조
+  · … 이전 64일 생략
+2026-12-03 12:21:13.977 | INFO     | stock_bot.live.leader_runner:run_leader:474 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-03 12:21:13.980 | INFO     | stock_bot.live.leader_runner:run_leader:647 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-03 12:21:13.983 | INFO     | stock_bot.live.leader_runner:run_leader:671 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-03 12:21:13.985 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-03 12:21:13.987 | INFO     | stock_bot.live.leader_runner:run_leader:733 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-03 12:21:14.028 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:290 - leader 캐시 부팅 백필 스킵: 장중
+2026-12-03 12:22:44.686 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:22] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0) · 2위 스마트팩토리(스마트공장)(90.3)
+      원자력발전: 1등 대한전선 · 2등 LS ELECTRIC · 3등 두산에너빌리티
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:27:43.209 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:27] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 신규) · 2위 스마트팩토리(스마트공장)(90.5 -) · 3위 광통신(광케이블/광섬유 등)(82.3 신규)
+    섹터 이탈: 원자력발전
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 대한광통신 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:32:41.660 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:32] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.3 -) · 3위 광통신(광케이블/광섬유 등)(82.6 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      광통신(광케이블/광섬유 등): 1등 성호전자 · 2등 티엠씨 · 3등 대한광통신 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:37:41.409 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:37] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.4 -) · 3위 수자원(양적/질적 개선)(80.2 신규)
+    섹터 이탈: 광통신(광케이블/광섬유 등)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:42:41.884 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:42] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.5 -) · 3위 수자원(양적/질적 개선)(80.7 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:47:41.412 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:47] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.7 -) · 3위 수자원(양적/질적 개선)(81.0 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 두산에너빌리티 · 3등 GS건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:52:41.872 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:52] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.9 -) · 3위 수자원(양적/질적 개선)(69.1 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 GS건설(3등→2등) · 3등 대우건설(신규) | 빠짐: 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-03 12:57:41.680 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:628 - leader reval [12:57] 순위계산 완료(exit=0)
+    섹터: 1위 전력설비(100.0 -) · 2위 스마트팩토리(스마트공장)(90.8 -) · 3위 수자원(양적/질적 개선)(68.8 -)
+      전력설비: 1등 대원전선 · 2등 대한전선 · 3등 LS ELECTRIC
+      스마트팩토리(스마트공장): 1등 LS ELECTRIC · 2등 LG씨엔에스 · 3등 고영
+      수자원(양적/질적 개선): 1등 삼성E&A · 2등 GS건설 · 3등 대우건설 — 기록 전용(전환 매수 OFF)
+2026-12-03 15:30:00.171 | INFO     | stock_bot.broker.kis:_ensure_token:137 - KIS access token issued (env=paper, cached)
+2026-12-03 15:40:03.317 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:164 - flow_probe: 2026-12-03 추정가집계 3/3종목
+2026-12-03 15:43:21.692 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=147 왕복=1 llm=True (미리뷰 체결 4건 누적(≥1))
+2026-12-03 19:18:06.609 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-03 19:18:08.545 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-03 19:18:08.550 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-03 19:18:08.555 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-03 19:18:08.558 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-03 19:18:08.562 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-03 19:18:08.566 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-03 19:18:08.567 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-03 19:19:20.132 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-03 19:19:21.572 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-03 19:19:21.587 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-03 19:19:21.592 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-03 19:19:21.597 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-03 19:19:21.601 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-03 19:19:21.605 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-03 19:19:21.607 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-03 19:20:08.677 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-03 → 거래일 (출처: exchange_calendars)
+2026-12-03 19:20:35.395 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [19:19] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 69일 · KRX-only (요청 20일 · top 100)
+    · 20261203: 코스피 10.04조 · 코스닥 3.23조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+    · 20261127: 코스피 12.25조 · 코스닥 4.98조
+  · … 이전 64일 생략
+2026-12-03 19:20:35.404 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-03 19:20:35.406 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-03 19:20:35.409 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-03 19:20:35.411 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-03 19:20:35.413 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-03 19:20:35.466 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 1207건 · 업종 1402건
+2026-12-03 19:32:04.769 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [19:32] → 2026-12-03_public.jsonl

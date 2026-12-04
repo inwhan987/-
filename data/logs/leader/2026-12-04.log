@@ -1,0 +1,230 @@
+2026-12-04 02:00:00.007 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-04 → 거래일 (출처: exchange_calendars)
+2026-12-04 02:41:13.307 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:179 - leader avgval prefetch [02:00] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1247종목 (전체 시총 캐시 2562) — 전수 프리페치 대상
+  [prefetch_avgval] 완료: 유니버스 1247 · 오늘자캐시 0 제외 · 대상 1247 · 성공 1232 · 실패 15 · 소요 2463초
+  [prefetch_sectors] 대상 1247종목 · 기존캐시 hit 1245 · 조회 2
+  [prefetch_sectors] 완료: 유니버스 1247 · 기존캐시 1245 제외 · 조회 2 · 성공 2 · 실패 0 · 업종그룹 79 · 소요 0초
+2026-12-04 08:00:53.724 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: trade_symbols: 041510,035900 → 150900,263860
+2026-12-04 08:30:24.920 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 69일 · KRX-only (요청 20일 · top 100)
+    · 20261203 덮어씀: 코스피 10.04→17.75조 · 코스닥 3.23→5.19조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-04 09:02:04.696 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [09:02] → 2026-12-04_public.jsonl
+2026-12-04 09:06:06.965 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:234 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 258 · 성공 255 · 실패 0 · 기존히트 0 · 소요 57초
+2026-12-04 09:31:00.032 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-04 바스켓 지니언스(263860), 드림시큐리티(203650), 아이씨티케이(456010) [섹터 보안주(정보)] (선별 09:30, 60%룰 종목점수 기준 70.3점 / raw 0.457)
+2026-12-04 09:31:00.646 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:434 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 12.5s · 디스크캐시 로드 0.1s (avgval 1386 · trend 187 · theme 255 · sector 1404)
+  [시총 주입] 캐시 2562종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [263860 지니언스] 종합점수 100.0점 (raw 0.762)  (상대순위)
+     거래대금 0.72×50%  |  등락률 0.57×11%  |  회전율 1.00×17%  |  급증배수 0.77×22%
+  [489790 한화비전] 종합점수 25.8점 (raw 0.168)  (상대순위)
+     거래대금 0.00×50%  |  등락률 0.22×11%  |  회전율 0.01×17%  |  급증배수 0.63×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 26
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.257 (pick 0.128/0.500) → raw 51억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 41,317억 / 완결20일avg164,174억×frac0.08=12,965억 = raw3.187→1.500 | KOSDAQ kosdaq 오늘 22,185억 / 완결20일avg42,197억×frac0.08=3,332억 = raw6.658→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총11 → 거래대금58 → 등락104 → 평소대비1
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **지니언스** (263860)  +19.3%  거래대금 1687억  평소대비 13.6x
+　　　섹터: 보안주(정보) · 섹터점수 100.0점 · 종목점수 100.0점 (상승 12종목)
+`2위` **한화비전** (489790)  +10.6%  거래대금 89억  평소대비 8.6x
+　　　섹터: 반도체 장비 · 섹터점수 32.1점 · 종목점수 25.8점 (상승 5종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 보안주(정보)**
+　　⚖️ 지니언스(263860) +19.3% · 거래대금1,687억 · 평소×13.7 — 스톡봇과 겹침(점유락: 먼저 잡는 봇)
+　　✅ 드림시큐리티(203650) +10.0% · 거래대금1,135억 · 평소×20.2 [점수:100.0점]
+　　✅ 아이씨티케이(456010) +8.3% · 거래대금1,234억 · 평소×14.5 [점수:98.3점]
+
+**🔥 핫섹터**
+• 보안주(정보)  상승 12종목  Top3평균 +23.3%  Top3거래대금 2846억
+　　엑스게이트(+30.0%), 파수AI(+20.8%), 지니언스(+19.3%), 한컴위드(+12.9%), 라온시큐어(+10.5%), 드림시큐리티(+10.0%), 아이씨티케이(+8.3%), 한국정보인증(+7.4%), 샌즈랩(+7.3%), 에스피소프트(+7.2%)
+• 반도체 장비  상승 5종목  Top3평균 +9.6%  Top3거래대금 300억
+　　한화비전(+10.6%), 브이엠(+9.7%), 케이씨텍(+8.6%), 엑시콘(+8.0%), 인텍플러스(+5.8%)
+  [단계별 소요] 합계 11.4s = 랭킹수집 0.7s · 시총주입 0.0s · 테마목록 0.4s · 자격판정 0.2s · 업종라벨 3.0s · 테마집계 2.1s · 선정 0.0s · 출력·저장 5.0s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 60.6s · 정시~완료 60.6s
+2026-12-04 09:31:02.114 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 263860 지니언스 선별 전 5분봉 최대 몸통 +8.7%
+2026-12-04 09:31:02.118 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 263860 지니언스 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +8.7% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-04 09:31:05.100 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 203650 드림시큐리티 선별 전 5분봉 최대 몸통 +10.0%
+2026-12-04 09:31:05.103 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 203650 드림시큐리티 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +10.0% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-04 09:31:08.099 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 456010 아이씨티케이 선별 전 5분봉 최대 몸통 +9.9%
+2026-12-04 09:31:08.102 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 456010 아이씨티케이 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +9.9% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-04 09:31:50.412 | INFO     | stock_bot.live.leader_flow_probe:snapshot:132 - flow_probe: 2026-12-04 1등 섹터 보안주(정보) 3종목 기록 (42초) — 지니언스 체결강도 100.98 잔량비 5.2 프로그램 344175450.0 외국계 10123.0 · 드림시큐리티 체결강도 87.45 잔량비 3.687 프로그램 -1759763654.0 외국계 -89167.0 · 아이씨티케이 체결강도 86.75 잔량비 8.872 프로그램 -6198036100.0 외국계 0.0
+2026-12-04 09:32:04.312 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [09:32] → 2026-12-04_public.jsonl
+2026-12-04 09:40:49.017 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [09:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0) · 2위 반도체 장비(45.2)
+      보안주(정보): 1등 지니언스 · 2등 엑스게이트 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 09:45:46.717 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(49.1 -)
+      보안주(정보): 1등 엑스게이트(2등→1등) · 2등 지니언스(1등→2등) · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 09:50:41.545 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [09:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(49.9 -)
+      보안주(정보): 1등 지니언스(2등→1등) · 2등 드림시큐리티(신규) · 3등 한컴위드 | 빠짐: 엑스게이트
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 09:55:41.443 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [09:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(51.4 -)
+      보안주(정보): 1등 지니언스 · 2등 드림시큐리티 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 한화비전(신규) · 3등 브이엠(2등→3등) | 빠짐: 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:01:29.854 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(52.7 -)
+      보안주(정보): 1등 엑스게이트(신규) · 2등 지니언스(1등→2등) · 3등 한컴위드 | 빠짐: 드림시큐리티
+      반도체 장비: 1등 엑시콘 · 2등 한화비전 · 3등 테스(신규) | 빠짐: 브이엠 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:02:04.373 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [10:02] → 2026-12-04_public.jsonl
+2026-12-04 10:05:46.738 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(54.5 -)
+      보안주(정보): 1등 지니언스(2등→1등) · 2등 한컴위드(3등→2등) · 3등 파수AI(신규) | 빠짐: 엑스게이트
+      반도체 장비: 1등 엑시콘 · 2등 한화비전 · 3등 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:10:42.210 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(54.8 -)
+      보안주(정보): 1등 엑스게이트(신규) · 2등 지니언스(1등→2등) · 3등 한컴위드(2등→3등) | 빠짐: 파수AI
+      반도체 장비: 1등 엑시콘 · 2등 한화비전 · 3등 브이엠(신규) | 빠짐: 테스 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:15:42.020 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(56.2 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 한화비전 · 3등 브이엠 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:20:44.303 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(61.4 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠(3등→2등) · 3등 한화비전(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-04 10:25:44.880 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:25] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(63.1 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 한화비전 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:30:43.889 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:30] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+    섹터 이탈: 반도체 장비
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:32:04.325 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [10:32] → 2026-12-04_public.jsonl
+2026-12-04 10:35:43.935 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:35] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:40:42.312 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:45:43.249 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:50:43.206 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 10:55:45.213 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:00:43.375 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.5 신규)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:02:04.233 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [11:02] → 2026-12-04_public.jsonl
+2026-12-04 11:05:43.391 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(85.8 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:10:43.120 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.7 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:15:44.650 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.5 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:20:41.864 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(85.8 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:25:41.903 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(85.8 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 엑시콘 · 2등 브이엠 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:30:47.314 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.6 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 브이엠(2등→1등) · 2등 엑시콘(1등→2등) · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:32:04.458 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [11:32] → 2026-12-04_public.jsonl
+2026-12-04 11:35:43.876 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.3 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 브이엠 · 2등 엑시콘 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:40:41.604 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.4 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 브이엠 · 2등 엑시콘 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:45:43.100 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 반도체 장비(86.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드
+      반도체 장비: 1등 브이엠 · 2등 엑시콘 · 3등 네오셈 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:50:42.524 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+    섹터 이탈: 반도체 장비
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 11:55:42.475 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:00:42.186 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 한컴위드(3등→2등) · 3등 파수AI(신규) | 빠짐: 지니언스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:02:04.224 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [12:02] → 2026-12-04_public.jsonl
+2026-12-04 12:05:41.636 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스(신규) · 3등 한컴위드(2등→3등) | 빠짐: 파수AI — 기록 전용(전환 매수 OFF)
+2026-12-04 12:10:41.562 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:15:42.561 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:20:41.856 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 엑스게이트 · 2등 지니언스 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:25:41.838 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:25] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 신규)
+    섹터 이탈: 보안주(정보)
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 한컴위드 · 3등 케이씨에스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:30:41.618 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:30] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 한컴위드 · 3등 케이씨에스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:32:04.132 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [12:32] → 2026-12-04_public.jsonl
+2026-12-04 12:35:41.674 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:35] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 한컴위드 · 3등 케이씨에스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:40:41.689 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:40] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 엑스게이트 · 2등 한컴위드 · 3등 케이씨에스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:45:45.775 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:45] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 한컴위드(2등→1등) · 2등 드림시큐리티(신규) · 3등 케이씨에스 | 빠짐: 엑스게이트 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:50:45.796 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:50] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 아이씨티케이(신규) · 2등 한컴위드(1등→2등) · 3등 드림시큐리티(2등→3등) | 빠짐: 케이씨에스 — 기록 전용(전환 매수 OFF)
+2026-12-04 12:55:41.691 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [12:55] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 한컴위드(2등→1등) · 2등 드림시큐리티(3등→2등) · 3등 케이씨에스(신규) | 빠짐: 아이씨티케이 — 기록 전용(전환 매수 OFF)
+2026-12-04 13:00:41.903 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:655 - leader reval [13:00] 순위계산 완료(exit=0)
+    섹터: 1위 양자암호/양자컴퓨팅(100.0 -)
+      양자암호/양자컴퓨팅: 1등 엑스게이트(신규) · 2등 한컴위드(1등→2등) · 3등 케이씨에스 | 빠짐: 드림시큐리티 — 기록 전용(전환 매수 OFF)
+2026-12-04 13:02:04.261 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [13:02] → 2026-12-04_public.jsonl
+2026-12-04 13:32:04.345 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [13:32] → 2026-12-04_public.jsonl
+2026-12-04 14:02:04.425 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [14:02] → 2026-12-04_public.jsonl
+2026-12-04 14:32:04.202 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [14:32] → 2026-12-04_public.jsonl
+2026-12-04 15:02:04.443 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [15:02] → 2026-12-04_public.jsonl
+2026-12-04 15:30:00.164 | INFO     | stock_bot.broker.kis:_ensure_token:137 - KIS access token issued (env=paper, cached)
+2026-12-04 15:32:04.399 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [15:32] → 2026-12-04_public.jsonl
+2026-12-04 15:40:03.153 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:164 - flow_probe: 2026-12-04 추정가집계 3/3종목
+2026-12-04 15:43:04.582 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=148 왕복=0 llm=True (금요일 주간 해석)
+2026-12-04 16:02:04.531 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [16:02] → 2026-12-04_public.jsonl
+2026-12-04 16:32:04.490 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [16:32] → 2026-12-04_public.jsonl
+2026-12-04 17:02:04.341 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [17:02] → 2026-12-04_public.jsonl
+2026-12-04 17:32:04.464 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [17:32] → 2026-12-04_public.jsonl
+2026-12-04 18:02:04.548 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [18:02] → 2026-12-04_public.jsonl
+2026-12-04 18:32:05.705 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [18:32] → 2026-12-04_public.jsonl
+2026-12-04 19:02:04.518 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [19:02] → 2026-12-04_public.jsonl
+2026-12-04 19:32:04.460 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:287 - public theme snapshot [19:32] → 2026-12-04_public.jsonl

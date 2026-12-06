@@ -83,7 +83,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--top", type=int, default=10)
-    ap.add_argument("--workers", type=int, default=6, help="실전 채널일 때 동시 요청 수")
+    ap.add_argument("--workers", type=int, default=4, help="실전 채널일 때 동시 요청 수")
     a = ap.parse_args()
 
     from stock_bot.config.settings import settings
@@ -113,7 +113,7 @@ def main() -> None:
         w.writerow(["code", "hhmm", "o", "h", "l", "c", "vol", "acml_value"])
         ok = 0
 
-        def fetch(c: str, ymd: str = ymd, d: str = d) -> list:
+        def fetch(c: str, ymd: str = ymd, d: str = d) -> list | None:
             try:
                 j = b._get_with_retry(_PATH, "FHKST03010230", {
                     "FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": c, "FID_INPUT_HOUR_1": "110000",
@@ -121,12 +121,24 @@ def main() -> None:
                     label=f"min1 {c}", attempts=3).json()
             except Exception as exc:
                 print(f"  {d} {c} 실패: {type(exc).__name__}", flush=True)
-                return []
+                return None
             return [r for r in (j.get("output2") or []) if r.get("stck_bsop_date") == ymd]
 
-        # 실전 채널이면 동시 요청(응답 대기 시간이 병목, 한도 15/s 는 채널 게이트가 지킨다). 모의면 1개씩.
+        # 실전 채널이면 동시 요청(응답 대기 시간이 병목, 한도는 채널 게이트가 지킨다). 모의면 1개씩.
         with ThreadPoolExecutor(max_workers=workers) as ex:
             results = list(ex.map(fetch, codes))
+        # 실패한 종목은 잠깐 쉬고 1개씩 다시. 그래도 실패가 남으면 이 날은 저장하지 않는다
+        # (저장된 날은 다음 실행에서 건너뛰므로, 빠진 채로 저장하면 영영 안 채워진다).
+        bad = [i for i, r in enumerate(results) if r is None]
+        if bad:
+            time.sleep(5)
+            for i in bad:
+                results[i] = fetch(codes[i])
+            left = sum(r is None for r in results)
+            if left:
+                print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] {d} 실패 {left}종목 남음 — 저장 안 함(다음 실행에서 재시도)", flush=True)
+                done += len(codes)
+                continue
         for c, rows in zip(codes, results):
             for r in reversed(rows):
                 w.writerow([c, r.get("stck_cntg_hour", "")[:4], r.get("stck_oprc"), r.get("stck_hgpr"),

@@ -65,6 +65,8 @@ class RealQuoteChannel:
         self.app_key = app_key
         self._secret = app_secret
         self._rps = max(1.0, float(rps))
+        self._rps_max = self._rps  # 설정 상한. 유량 초과 응답을 받으면 _rps 를 낮췄다가 천천히 되돌린다
+        self._ok_streak = 0
         self._client = httpx.Client(base_url=_REAL_BASE, timeout=30.0)
         self._token: str | None = None
         self._token_expires_at = 0.0
@@ -173,14 +175,35 @@ class RealQuoteChannel:
             raise PermissionError("실전 시세 채널에 계좌번호 파라미터 금지")
         if tr_id[:1] in ("T", "V") and tr_id[1:4] in ("TTC", "TTT"):
             raise PermissionError(f"실전 시세 채널에 주문·계좌 TR 금지: {tr_id}")
-        self._throttle()
-        headers = {
-            "content-type": "application/json; charset=utf-8",
-            "authorization": f"Bearer {self._ensure_token()}",
-            "appkey": self.app_key, "appsecret": self._secret,
-            "tr_id": tr_id, "custtype": "P",
-        }
-        return self._client.get(path, headers=headers, params=params)
+        # 실전 키 초당 한도는 키·시기별로 달라 고정값을 믿지 않는다. KIS 는 한도 초과를
+        # HTTP 500 + msg_cd EGW00201 로 돌려준다 → 속도를 30% 낮추고 잠깐 쉰 뒤 실전으로 다시
+        # (모의 폴백으로 넘기지 않음). 연속 성공 50건마다 10%씩 설정 상한까지 회복.
+        for attempt in range(4):
+            self._throttle()
+            headers = {
+                "content-type": "application/json; charset=utf-8",
+                "authorization": f"Bearer {self._ensure_token()}",
+                "appkey": self.app_key, "appsecret": self._secret,
+                "tr_id": tr_id, "custtype": "P",
+            }
+            resp = self._client.get(path, headers=headers, params=params)
+            if resp.status_code >= 500 and "EGW00201" in resp.text[:300]:
+                with self._lock:
+                    old = self._rps
+                    self._rps = max(1.0, self._rps * 0.7)
+                    self._ok_streak = 0
+                if old != self._rps:
+                    logger.info("실전 시세 유량 초과(EGW00201) → {:.1f}/s 로 낮춤", self._rps)
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            if resp.status_code < 500:
+                with self._lock:
+                    self._ok_streak += 1
+                    if self._ok_streak >= 50 and self._rps < self._rps_max:
+                        self._rps = min(self._rps_max, self._rps * 1.1)
+                        self._ok_streak = 0
+            return resp
+        return resp
 
     def get_approval_key(self) -> str:
         """웹소켓 실시간 시세(H0STCNT0) 승인키 — 실전 서버. 승인키는 시세 수신 전용이라
@@ -519,6 +542,8 @@ class KISBroker:
             code = exc.response.status_code
             if code < 500 and code not in (401, 403, 429):
                 raise  # 요청 자체 문제(파라미터 등)는 모의로 보내도 같다
+            if "EGW00201" in exc.response.text[:300]:
+                raise  # 실전 유량 초과 — 채널이 이미 속도를 낮췄다. 모의(주문 몫)로 몰지 않는다
             err: Exception = exc
         except Exception as exc:  # 망·타임아웃·토큰 발급 실패 등
             err = exc

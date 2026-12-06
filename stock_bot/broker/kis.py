@@ -124,6 +124,18 @@ class RealQuoteChannel:
                     finally:
                         os.close(lock_fd)
 
+    def busy(self) -> bool:
+        """지금 호출하면 실전 게이트에서 기다려야 하나(혼잡). 락 없이 엿보기만 한다."""
+        gap = 1.0 / self._rps
+        try:
+            if self._gate_fd is not None:
+                raw = os.pread(self._gate_fd, 64, 0).strip()
+                last = float(raw) if raw else 0.0
+                return last + gap > time.time()
+        except (OSError, ValueError):
+            return False
+        return self._last_ts + gap > time.monotonic()
+
     def _throttle(self) -> None:
         gap = 1.0 / self._rps
         with self._lock:
@@ -382,6 +394,48 @@ class KISBroker:
                 self._throttle_busy = False
                 self._req_cond.notify_all()
 
+    def _try_paper_slot(self, min_idle: float = 2.0) -> bool:
+        """모의 키 게이트가 min_idle 초 이상 비어 있으면 그 자리를 잡고 True (기다리지 않음).
+
+        실전 채널이 붐빌 때 시세 조회를 모의 키로 나눠 보내는 용도. 주문·계좌 호출이
+        모의 1/s 를 쓰므로, 최근 min_idle 초 안에 누가 썼거나 같은 프로세스에서 대기 중이면 양보한다.
+        """
+        with self._req_cond:
+            if self._throttle_busy or self._priority_waiting > 0:
+                return False
+            self._throttle_busy = True
+        try:
+            fd = self._gate_fd
+            if fd is None:
+                if time.monotonic() - self._last_req_ts < min_idle:
+                    return False
+                self._last_req_ts = time.monotonic()
+                return True
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                return False  # 다른 프로세스가 게이트 사용 중
+            try:
+                raw = os.pread(fd, 64, 0).strip()
+                try:
+                    last = float(raw) if raw else 0.0
+                except ValueError:
+                    return False
+                now = time.time()
+                if now - last < min_idle:
+                    return False
+                payload = f"{now:.6f}".encode()
+                os.lseek(fd, 0, os.SEEK_SET)
+                os.write(fd, payload)
+                os.ftruncate(fd, len(payload))
+                return True
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            with self._req_cond:
+                self._throttle_busy = False
+                self._req_cond.notify_all()
+
     def _throttle_cross(self, min_interval: float) -> None:
         """공유 파일의 '마지막 호출 시각'을 flock 으로 상호배제하며 간격을 강제.
 
@@ -445,6 +499,15 @@ class KISBroker:
         if qc is None or time.monotonic() < _QC_DOWN_UNTIL:
             return self._get_loop(path, tr_id, params, label=label, attempts=attempts,
                                   priority=priority, qc=None)
+        # 나눠 쓰기: 실전 게이트가 붐비고 모의 게이트가 2초 이상 비어 있으면 이 요청은 모의 키로.
+        # 청산용 우선 조회(priority)는 항상 실전(빠른 쪽). 모의 쪽 실패 시 아래 실전 경로로 계속.
+        if not priority and qc.busy() and self._try_paper_slot():
+            try:
+                resp = self._client.get(path, headers=self._headers(tr_id), params=params)
+                resp.raise_for_status()
+                return resp
+            except Exception:
+                pass
         try:
             return self._get_loop(path, tr_id, params, label=label, attempts=min(attempts, 2),
                                   priority=priority, qc=qc)

@@ -501,7 +501,9 @@ class KISBroker:
                                   priority=priority, qc=None)
         # 나눠 쓰기: 실전 게이트가 붐비고 모의 게이트가 2초 이상 비어 있으면 이 요청은 모의 키로.
         # 청산용 우선 조회(priority)는 항상 실전(빠른 쪽). 모의 쪽 실패 시 아래 실전 경로로 계속.
-        if not priority and qc.busy() and self._try_paper_slot():
+        # (모의 도메인 클라이언트일 때만 — 스윙 DataBroker(real) 같은 하위 클래스는 제외)
+        if (not priority and "openapivts" in self.base_url and qc.busy()
+                and self._try_paper_slot()):
             try:
                 resp = self._client.get(path, headers=self._headers(tr_id), params=params)
                 resp.raise_for_status()

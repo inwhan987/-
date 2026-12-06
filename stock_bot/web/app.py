@@ -915,6 +915,7 @@ def create_app() -> FastAPI:
         "LEADER_EXIT_MODE", "LEADER_TRAIL_ACTIVATE_PCT", "LEADER_TRAIL_GAP_PCT",
         "LEADER_SPLIT_TP1_PCT", "LEADER_SPLIT_TP1_RATIO", "LEADER_SPLIT_TP2_PCT",
         "SCREENER_SECTOR_POS_RATIO_DOWN",
+        "KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE",
     }
 
     @app.post("/api/params")
@@ -969,6 +970,32 @@ def create_app() -> FastAPI:
             safe["INITIAL_CAPITAL_KRW"] = str(int(stock_cap + leader_cap))
         # A안: 예산(충전액) 저장 시 리셋 시점을 자동 기록.
         # 이후 잔여 = 충전액 − (이 시점 이후 사용액). "0되면 재충전" 흐름과 일치.
+        # 실전 시세 상한·모의 같이쓰기: 범위 검사 후 실행 중 설정 파일에도 써서 전 봇에 즉시 반영
+        if {"KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE"} & set(safe):
+            import json as _json
+            rt_path = ENV_PATH.parent / "data" / ".kis_quote_runtime.json"
+            try:
+                rt = _json.loads(rt_path.read_text(encoding="utf-8")) if rt_path.exists() else {}
+                if not isinstance(rt, dict):
+                    rt = {}
+            except (OSError, ValueError):
+                rt = {}
+            if "KIS_QUOTE_RPS" in safe:
+                try:
+                    _r = float(str(safe["KIS_QUOTE_RPS"]).strip())
+                except ValueError:
+                    return JSONResponse({"ok": False, "error": "KIS_QUOTE_RPS: 숫자여야 함"})
+                if not 1.0 <= _r <= 18.0:
+                    return JSONResponse({"ok": False, "error": "KIS_QUOTE_RPS: 1~18 사이 (KIS 실전 공식 한도 18/s)"})
+                safe["KIS_QUOTE_RPS"] = f"{_r:g}"
+                rt["rps"] = _r
+            if "KIS_PAPER_QUOTE_SHARE" in safe:
+                _b = str(safe["KIS_PAPER_QUOTE_SHARE"]).strip().lower() in ("1", "true", "yes", "on")
+                safe["KIS_PAPER_QUOTE_SHARE"] = "true" if _b else "false"
+                rt["paper_share"] = _b
+            tmp = rt_path.with_suffix(".tmp")
+            tmp.write_text(_json.dumps(rt), encoding="utf-8")
+            tmp.replace(rt_path)
         if "API_BUDGET_USD" in safe:
             import time as _t
             safe["API_BUDGET_RESET_AT"] = str(int(_t.time()))

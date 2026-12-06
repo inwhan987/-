@@ -45,7 +45,35 @@ class OrderRejectedError(RuntimeError):
 #     /trading/ 아래라 원천 차단). POST 메서드는 토큰 발급 외에 아예 없다.
 #   - 계좌번호(CANO/ACNT_PRDT_CD) 파라미터가 섞이면 즉시 예외.
 #   - 실전 계좌번호는 설정 어디에도 없다 → 설령 우회해도 주문 요청을 만들 수 없다.
-_QC_DOWN_UNTIL = 0.0  # 실전 시세 채널 장애 시 이 시각(monotonic)까지 모의로 조회
+_QC_DOWN_UNTIL = 0.0
+# 웹 파라미터 저장 시 web 이 쓰는 실행 중 설정 파일 {"rps": 실전 상한, "paper_share": bool}.
+# 모든 컨테이너가 몇 초 안에 읽어 재시작 없이 반영한다.
+QUOTE_RUNTIME_PATH = "/app/data/.kis_quote_runtime.json"
+_RT_CACHE: dict[str, Any] = {"mtime": None, "checked": 0.0, "val": {}}
+
+
+def quote_runtime() -> dict[str, Any]:
+    """웹에서 바꾼 실전 시세 상한·모의 같이쓰기 값(없으면 {}). 3초마다 파일 변경만 확인."""
+    now = time.monotonic()
+    if now - _RT_CACHE["checked"] < 3.0:
+        return _RT_CACHE["val"]
+    _RT_CACHE["checked"] = now
+    try:
+        m = os.stat(QUOTE_RUNTIME_PATH).st_mtime
+        if m != _RT_CACHE["mtime"]:
+            import json as _json
+            with open(QUOTE_RUNTIME_PATH, encoding="utf-8") as fp:
+                v = _json.load(fp)
+            _RT_CACHE["val"] = v if isinstance(v, dict) else {}
+            _RT_CACHE["mtime"] = m
+    except (OSError, ValueError):
+        _RT_CACHE["val"], _RT_CACHE["mtime"] = {}, None
+    return _RT_CACHE["val"]
+
+
+def paper_quote_share() -> bool:
+    v = quote_runtime().get("paper_share")
+    return bool(settings.kis_paper_quote_share if v is None else v)  # 실전 시세 채널 장애 시 이 시각(monotonic)까지 모의로 조회
 
 _QUOTE_PREFIXES = (
     "/uapi/domestic-stock/v1/quotations/",
@@ -136,8 +164,21 @@ class RealQuoteChannel:
                     finally:
                         os.close(lock_fd)
 
+    def _apply_cap(self) -> None:
+        """웹에서 바꾼 실전 상한(1~18/s)을 반영. 하한은 min(3, 상한)."""
+        try:
+            cap = float(quote_runtime().get("rps") or 0)
+        except (TypeError, ValueError):
+            cap = 0.0
+        if 1.0 <= cap <= 18.0 and cap != self._rps_max:
+            self._rps_max = cap
+            self._rps_min = min(3.0, cap)
+            self._rps = max(self._rps_min, min(cap, self._rps))
+            logger.info("실전 시세 상한 변경(웹) → {:.1f}/s", cap)
+
     def _shared_rps(self) -> float:
         """공유 파일의 현재 속도(없거나 깨지면 자기 값). 설정 상한을 넘지 않는다."""
+        self._apply_cap()
         if self._rps_path:
             try:
                 with open(self._rps_path) as fp:
@@ -472,12 +513,15 @@ class KISBroker:
                 self._throttle_busy = False
                 self._req_cond.notify_all()
 
-    def _try_paper_slot(self, min_idle: float = 2.0) -> bool:
+    def _try_paper_slot(self, min_idle: float | None = None) -> bool:
         """모의 키 게이트가 min_idle 초 이상 비어 있으면 그 자리를 잡고 True (기다리지 않음).
 
         실전 채널이 붐빌 때 시세 조회를 모의 키로 나눠 보내는 용도. 주문·계좌 호출이
         모의 1/s 를 쓰므로, 최근 min_idle 초 안에 누가 썼거나 같은 프로세스에서 대기 중이면 양보한다.
         """
+        if min_idle is None:
+            # 모의 한도(1/s) 간격이 비었으면 바로 쓴다 → 실전 + 모의 합산(신규 키 3+1, 이후 18+1).
+            min_idle = 1.0 / max(0.1, settings.kis_rate_limit) + 0.05
         with self._req_cond:
             if self._throttle_busy or self._priority_waiting > 0:
                 return False
@@ -580,8 +624,8 @@ class KISBroker:
         # 나눠 쓰기: 실전 게이트가 붐비고 모의 게이트가 2초 이상 비어 있으면 이 요청은 모의 키로.
         # 청산용 우선 조회(priority)는 항상 실전(빠른 쪽). 모의 쪽 실패 시 아래 실전 경로로 계속.
         # (모의 도메인 클라이언트일 때만 — 스윙 DataBroker(real) 같은 하위 클래스는 제외)
-        if (not priority and "openapivts" in self.base_url and qc.busy()
-                and self._try_paper_slot()):
+        if (not priority and "openapivts" in self.base_url and paper_quote_share()
+                and qc.busy() and self._try_paper_slot()):
             try:
                 resp = self._client.get(path, headers=self._headers(tr_id), params=params)
                 resp.raise_for_status()

@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     # 실전 시세 채널 초당 한도(공식 20). 모든 컨테이너 합산을 공유 게이트 파일로 조율.
     # KIS 공지: 실전 18/s(계좌 단위), 동시 호출은 100~150ms 간격 권장 → 10/s(100ms). 신규 키 3일 3/s 는 채널이 자동 감속.
     kis_quote_rps: float = Field(default=10.0)
+    # 실전 채널이 붐빌 때 모의 키 1/s 도 시세 조회에 같이 쓴다(주문은 같은 게이트에서 최대 1초 대기). 웹 파라미터로 즉시 변경.
+    kis_paper_quote_share: bool = Field(default=True)
 
     discord_webhook_url: str = Field(default="")
 

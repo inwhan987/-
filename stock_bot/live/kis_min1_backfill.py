@@ -6,13 +6,13 @@ KIS 일별분봉 FHKST03010230 은 모의에서 1년 전까지 받아진다(2026
 (11:00 기준 역순 120개 = 09:01~11:00). 종가는 data/swing/daily 일봉으로 따로 붙인다.
 
 결과: data/research/min1/YYYY-MM-DD.csv.gz (code,hhmm,o,h,l,c,vol,acml_value)
-이미 있는 날짜는 건너뛰므로 끊겨도 다시 돌리면 이어서 받는다. 평일 08:20~16:30 에는
-장중 매매·스윙과 호출 한도를 나누지 않도록 쉬었다가 16:30 이후 이어 받는다.
+이미 있는 날짜는 건너뛰므로 끊겨도 다시 돌리면 이어서 받는다. 평일 08:20~20:30 에는
+장중 매매·15:45 swing_nightly(모의 1건/s 로 ~3.5h)와 KIS 한도를 나누지 않도록 쉬었다가 이어 받는다.
 모의 한도 초당 1건(공유 게이트) → 1년·상위 10테마 약 3.7만 건 ≈ 10시간+.
 
-실행 (파이, 백그라운드):
-  docker compose exec -d -w /app leader-bot sh -c \\
-    "python -m stock_bot.live.kis_min1_backfill > /app/data/research/min1_backfill.log 2>&1"
+실행 (파이, 별도 일회용 컨테이너 — 커밋 푸시로 leader-bot 이 재시작돼도 안 끊김):
+  docker compose run -d --rm --name min1-backfill -w /app leader-bot sh -c \\
+    "python -m stock_bot.live.kis_min1_backfill >> /app/data/research/min1_backfill.log 2>&1"
 옵션: --days 365 --top 10
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ def _quiet_hours(now: datetime) -> bool:
     if now.weekday() >= 5:
         return False
     hm = now.hour * 100 + now.minute
-    return 820 <= hm <= 1630
+    return 820 <= hm <= 2030
 
 
 def _read_daily(path: Path) -> dict[str, tuple[float, float]]:
@@ -96,9 +96,10 @@ def main() -> None:
     done = 0
     for d, codes in jobs:
         if _quiet_hours(datetime.now(tz=_KST)):
-            print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중 시간대 — 16:30 까지 대기", flush=True)
+            print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중·nightly 시간대 — 20:30 까지 대기", flush=True)
             while _quiet_hours(datetime.now(tz=_KST)):
                 time.sleep(60)
+            print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 재개", flush=True)
         ymd = d.replace("-", "")
         buf = io.StringIO()
         w = csv.writer(buf)

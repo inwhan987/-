@@ -38,6 +38,179 @@ class OrderRejectedError(RuntimeError):
     """KIS 주문이 거부됨 (rt_cd != 0). 영업일 아님·증거금 부족 등."""
 
 
+# ── 실전 키 시세 전용 채널 (2026-12-07) ─────────────────────────────────
+# 사용자 결정: 조회·데이터 수집은 실전 키(한도 20/s), 주문·계좌는 모의 키만.
+# 이 채널은 '시세 GET' 외에는 아무것도 보낼 수 없게 만든다:
+#   - 허용 경로: 아래 접두사의 GET 뿐 (주문 order-cash, 계좌 inquire-balance 등은
+#     /trading/ 아래라 원천 차단). POST 메서드는 토큰 발급 외에 아예 없다.
+#   - 계좌번호(CANO/ACNT_PRDT_CD) 파라미터가 섞이면 즉시 예외.
+#   - 실전 계좌번호는 설정 어디에도 없다 → 설령 우회해도 주문 요청을 만들 수 없다.
+_QUOTE_PREFIXES = (
+    "/uapi/domestic-stock/v1/quotations/",
+    "/uapi/domestic-stock/v1/ranking/",
+)
+_REAL_BASE = "https://openapi.koreainvestment.com:9443"
+
+
+def _is_quote_path(path: str) -> bool:
+    return any(path.startswith(p) for p in _QUOTE_PREFIXES)
+
+
+class RealQuoteChannel:
+    """실전 키로 시세 GET 만 보내는 채널. 주문·계좌 호출 수단이 없다."""
+
+    def __init__(self, app_key: str, app_secret: str, rps: float) -> None:
+        self.app_key = app_key
+        self._secret = app_secret
+        self._rps = max(1.0, float(rps))
+        self._client = httpx.Client(base_url=_REAL_BASE, timeout=30.0)
+        self._token: str | None = None
+        self._token_expires_at = 0.0
+        self._lock = threading.Lock()
+        self._last_ts = 0.0
+        self._gate_fd: int | None = None
+        if fcntl is not None and os.path.isdir("/app/data"):
+            try:
+                self._gate_fd = os.open("/app/data/.kis_quote_rate_gate", os.O_RDWR | os.O_CREAT, 0o644)
+            except OSError:
+                self._gate_fd = None
+
+    # 토큰: swing collector DataBroker(real) 와 같은 캐시 파일을 공유 → 컨테이너마다
+    # 새로 발급받지 않는다(KIS 토큰 발급은 분당 1회 제한).
+    _TOKEN_PATH = TOKEN_CACHE_DIR / "data_real.json"
+
+    def _load_token(self) -> None:
+        try:
+            d = json.loads(self._TOKEN_PATH.read_text(encoding="utf-8"))
+            if d.get("app_key") == self.app_key and time.time() < float(d.get("expires_at", 0)) - 300:
+                self._token, self._token_expires_at = d["access_token"], float(d["expires_at"])
+        except Exception:
+            pass
+
+    def _ensure_token(self) -> str:
+        if self._token and time.time() < self._token_expires_at - 60:
+            return self._token
+        with self._lock:
+            self._load_token()
+            if self._token and time.time() < self._token_expires_at - 60:
+                return self._token
+            lock_fd = None
+            try:
+                if fcntl is not None:
+                    TOKEN_CACHE_DIR.mkdir(exist_ok=True)
+                    lock_fd = os.open(str(self._TOKEN_PATH) + ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+                    fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                    self._load_token()  # 다른 컨테이너가 방금 받았을 수 있다
+                    if self._token and time.time() < self._token_expires_at - 60:
+                        return self._token
+                resp = self._client.post("/oauth2/tokenP", json={
+                    "grant_type": "client_credentials", "appkey": self.app_key, "appsecret": self._secret})
+                resp.raise_for_status()
+                data = resp.json()
+                self._token = data["access_token"]
+                self._token_expires_at = time.time() + int(data.get("expires_in", 86400))
+                TOKEN_CACHE_DIR.mkdir(exist_ok=True)
+                self._TOKEN_PATH.write_text(json.dumps({
+                    "app_key": self.app_key, "access_token": self._token,
+                    "expires_at": self._token_expires_at}), encoding="utf-8")
+                logger.info("KIS 실전 시세 전용 토큰 발급 (주문 불가 채널)")
+                return self._token
+            finally:
+                if lock_fd is not None:
+                    try:
+                        fcntl.flock(lock_fd, fcntl.LOCK_UN)
+                    finally:
+                        os.close(lock_fd)
+
+    def _throttle(self) -> None:
+        gap = 1.0 / self._rps
+        with self._lock:
+            if self._gate_fd is not None:
+                try:
+                    fcntl.flock(self._gate_fd, fcntl.LOCK_EX)
+                    try:
+                        os.lseek(self._gate_fd, 0, os.SEEK_SET)
+                        raw = os.read(self._gate_fd, 64).strip()
+                        try:
+                            last = float(raw) if raw else 0.0
+                        except ValueError:
+                            last = 0.0
+                        wait = last + gap - time.time()
+                        if 0 < wait <= 2:
+                            time.sleep(wait)
+                        p = f"{time.time():.6f}".encode()
+                        os.lseek(self._gate_fd, 0, os.SEEK_SET)
+                        os.write(self._gate_fd, p)
+                        os.ftruncate(self._gate_fd, len(p))
+                        return
+                    finally:
+                        fcntl.flock(self._gate_fd, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+            wait = self._last_ts + gap - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last_ts = time.monotonic()
+
+    def get(self, path: str, tr_id: str, params: dict[str, Any]) -> httpx.Response:
+        if not _is_quote_path(path):
+            raise PermissionError(f"실전 시세 채널은 시세 조회만 허용: {path}")
+        if any(k.upper() in ("CANO", "ACNT_PRDT_CD") for k in params):
+            raise PermissionError("실전 시세 채널에 계좌번호 파라미터 금지")
+        if tr_id[:1] in ("T", "V") and tr_id[1:4] in ("TTC", "TTT"):
+            raise PermissionError(f"실전 시세 채널에 주문·계좌 TR 금지: {tr_id}")
+        self._throttle()
+        headers = {
+            "content-type": "application/json; charset=utf-8",
+            "authorization": f"Bearer {self._ensure_token()}",
+            "appkey": self.app_key, "appsecret": self._secret,
+            "tr_id": tr_id, "custtype": "P",
+        }
+        return self._client.get(path, headers=headers, params=params)
+
+    def reset_client(self) -> None:
+        try:
+            self._client.close()
+        except Exception:
+            pass
+        self._client = httpx.Client(base_url=_REAL_BASE, timeout=30.0)
+
+    def close(self) -> None:
+        try:
+            self._client.close()
+        except Exception:
+            pass
+        if self._gate_fd is not None:
+            try:
+                os.close(self._gate_fd)
+            except OSError:
+                pass
+            self._gate_fd = None
+
+
+_QUOTE_CHANNEL: RealQuoteChannel | None = None
+_QUOTE_CHANNEL_INIT = False
+_QUOTE_CHANNEL_LOCK = threading.Lock()
+
+
+def quote_channel() -> RealQuoteChannel | None:
+    """KIS_QUOTE_ENV=real 이고 키가 있으면 프로세스 공용 실전 시세 채널, 아니면 None(모의 사용)."""
+    global _QUOTE_CHANNEL, _QUOTE_CHANNEL_INIT
+    if _QUOTE_CHANNEL_INIT:
+        return _QUOTE_CHANNEL
+    with _QUOTE_CHANNEL_LOCK:
+        if not _QUOTE_CHANNEL_INIT:
+            if settings.kis_quote_env == "real":
+                k, s = settings.kis_data_app_key.strip(), settings.kis_data_app_secret.strip()
+                if k and s:
+                    _QUOTE_CHANNEL = RealQuoteChannel(k, s, settings.kis_quote_rps)
+                    logger.info("KIS 시세 조회: 실전 키 전용 채널 ({}/s) · 주문·계좌는 모의 키", settings.kis_quote_rps)
+                else:
+                    logger.warning("KIS_QUOTE_ENV=real 인데 KIS_DATA_APP_KEY/SECRET 이 없다 — 시세도 모의 키로 폴백")
+            _QUOTE_CHANNEL_INIT = True
+    return _QUOTE_CHANNEL
+
+
 class KISBroker:
     def __init__(self) -> None:
         self.base_url = settings.kis_base_url
@@ -254,10 +427,15 @@ class KISBroker:
         재시도마다 게이트(_throttle)를 다시 통과해 재시도 폭주도 억제한다.
         """
         last_exc: Exception | None = None
+        # 시세 경로면 실전 시세 전용 채널(설정 시)로. 주문·계좌 경로는 절대 안 간다.
+        qc = quote_channel() if _is_quote_path(path) else None
         for attempt in range(attempts):
             try:
-                self._throttle(priority=priority)
-                resp = self._client.get(path, headers=self._headers(tr_id), params=params)
+                if qc is not None:
+                    resp = qc.get(path, tr_id, params)
+                else:
+                    self._throttle(priority=priority)
+                    resp = self._client.get(path, headers=self._headers(tr_id), params=params)
                 resp.raise_for_status()
                 return resp
             except httpx.RemoteProtocolError as exc:
@@ -270,11 +448,14 @@ class KISBroker:
                     )
                     raise
                 # 중간 재시도는 대부분 곧 복구되므로 로그 미출력 (최종 실패에만 WARNING)
-                try:
-                    self._client.close()  # 미close 시 keep-alive 소켓 fd 누수 (Errno 24)
-                except Exception:
-                    pass
-                self._client = httpx.Client(base_url=self.base_url, timeout=30.0)
+                if qc is not None:
+                    qc.reset_client()
+                else:
+                    try:
+                        self._client.close()  # 미close 시 keep-alive 소켓 fd 누수 (Errno 24)
+                    except Exception:
+                        pass
+                    self._client = httpx.Client(base_url=self.base_url, timeout=30.0)
                 time.sleep(0.5)
             except httpx.TimeoutException as exc:
                 # 읽기/연결 타임아웃 (KIS 모의서버 간헐 지연) → 지수백오프 재시도.

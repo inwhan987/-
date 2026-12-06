@@ -33,6 +33,17 @@ class Settings(BaseSettings):
     # 없으면 프로세스 내부 게이트만). 두 컨테이너가 같은 호스트 경로를 봐야 한다.
     kis_gate_file: str = Field(default="")
 
+    # ── 시세 조회 전용 실전 키 (2026-12-07, 사용자 결정) ──
+    # KIS_QUOTE_ENV=real 이면 시세(quotations·ranking) GET 만 실전 서버로 보낸다.
+    # 주문·계좌는 언제나 위 kis_app_key(KIS_ENV=paper 모의)로만 간다. 실전 계좌번호는
+    # 어디에도 두지 않으므로(KIS 주문은 CANO 필수) 이 키로는 주문이 원천적으로 불가.
+    # 키 두 개는 .env 에만 둔다(.env.overrides 금지). 키가 없으면 경고 후 모의로 폴백.
+    kis_data_app_key: str = Field(default="")
+    kis_data_app_secret: str = Field(default="")
+    kis_quote_env: Literal["paper", "real"] = Field(default="paper")
+    # 실전 시세 채널 초당 한도(공식 20). 모든 컨테이너 합산을 공유 게이트 파일로 조율.
+    kis_quote_rps: float = Field(default=15.0)
+
     discord_webhook_url: str = Field(default="")
 
     # SYMBOLS(.env.overrides 스크리너 자동갱신) 과 TRADE_SYMBOLS(.env 기본값) 둘 다 허용

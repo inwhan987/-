@@ -94,9 +94,12 @@ def main() -> None:
     total = sum(len(cs) for _, cs in jobs)
     print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 남은 {len(jobs)}일 / 종목-일 {total}", flush=True)
     b = KISBroker()
+    from stock_bot.broker.kis import quote_channel
+    real_quotes = quote_channel() is not None  # 실전 시세 채널이면 모의 키 한도와 무관 → 쉬는 시간 불필요
+    print(f"시세 키: {'실전(시세 전용 채널)' if real_quotes else '모의'}", flush=True)
     done = 0
     for d, codes in jobs:
-        if _quiet_hours(datetime.now(tz=_KST)):
+        if not real_quotes and _quiet_hours(datetime.now(tz=_KST)):
             print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중·nightly·02시 prefetch 시간대 — 대기", flush=True)
             while _quiet_hours(datetime.now(tz=_KST)):
                 time.sleep(60)

@@ -1,0 +1,107 @@
+"""KIS 시세 TR 이 '시간대별(과거 시각) 데이터'를 주는지 모의계좌에서 확인하는 조회 전용 프로브.
+
+09:05 선별 + 1분 기록 설계 전에, 각 데이터를 시각별로 받을 수 있는지 / 지나간 시각을
+나중에 되살릴 수 있는지 / 모의 도메인에서 되는지를 실측한다. 주문·계좌 TR 은 쓰지 않는다.
+
+실행 (파이):
+    docker compose exec -w /app leader-bot python -m stock_bot.live.kis_ts_probe [YYYYMMDD]
+날짜를 안 주면 직전 평일. 결과는 화면 + data/leader_picks/<오늘>_kisprobe.json.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+_KST = ZoneInfo("Asia/Seoul")
+_ROOT = Path(__file__).resolve().parents[2]
+_Q = "/uapi/domestic-stock/v1/quotations/"
+_CODES = ["005930", "356680"]  # 대형주 1 + 코스닥 테마주 1
+_TIME_KEYS = ("stck_cntg_hour", "bsop_hour", "stck_bsop_date", "bsop_hour_gb", "xymd", "stck_hour")
+
+
+def _prev_weekday(now: datetime) -> str:
+    d = now - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d.strftime("%Y%m%d")
+
+
+def _summ(j: dict) -> dict:
+    out = {"rt_cd": j.get("rt_cd"), "msg": j.get("msg1")}
+    for k in ("output", "output1", "output2"):
+        v = j.get(k)
+        if isinstance(v, list):
+            rows = [r for r in v if any(str(x).strip() for x in r.values())]
+            o = {"rows": len(rows), "keys": list(v[0].keys())[:40] if v else []}
+            if rows:
+                o["first"], o["last"] = rows[0], rows[-1]
+                tk = next((t for t in _TIME_KEYS if t in rows[0]), None)
+                if tk:
+                    o["time_key"] = tk
+                    o["time_range"] = [rows[-1].get(tk), rows[0].get(tk)]
+            out[k] = o
+        elif isinstance(v, dict):
+            out[k] = {"keys": list(v.keys())[:40], "sample": {kk: v[kk] for kk in list(v)[:15]}}
+    return out
+
+
+def main() -> None:
+    from stock_bot.config.settings import settings
+    assert settings.is_paper, "모의(paper) 전용 프로브"
+    from stock_bot.broker.kis import KISBroker
+
+    now = datetime.now(tz=_KST)
+    day = sys.argv[1] if len(sys.argv) > 1 else _prev_weekday(now)
+    b = KISBroker()
+
+    def tests(code: str):
+        J = {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code}
+        return [
+            ("당일분봉 1m (09:30 기준 30개)", "inquire-time-itemchartprice", "FHKST03010200",
+             {"FID_ETC_CLS_CODE": "", **J, "FID_INPUT_HOUR_1": "093000", "FID_PW_DATA_INCU_YN": "N"}),
+            ("일별분봉 (지정일 09:30 기준)", "inquire-time-dailychartprice", "FHKST03010230",
+             {**J, "FID_INPUT_HOUR_1": "093000", "FID_INPUT_DATE_1": day,
+              "FID_PW_DATA_INCU_YN": "Y", "FID_FAKE_TICK_INCU_YN": ""}),
+            ("시간대별 체결 (09:10 기준)", "inquire-time-itemconclusion", "FHPST01060000",
+             {**J, "FID_INPUT_HOUR_1": "091000"}),
+            ("체결 최근틱(체결강도)", "inquire-ccnl", "FHKST01010300", J),
+            ("프로그램 종목별(장중 추이)", "program-trade-by-stock", "FHPPG04650101", J),
+            ("프로그램 종목별 일별", "program-trade-by-stock-daily", "FHPPG04650201",
+             {**J, "FID_INPUT_DATE_1": day}),
+            ("회원사(외국계 창구)", "inquire-member", "FHKST01010600", J),
+            ("투자자(일별)", "inquire-investor", "FHKST01010900", J),
+            ("외인기관 추정가집계", "investor-trend-estimate", "HHPTJ04160200", {"MKSC_SHRN_ISCD": code}),
+            ("호가 10단", "inquire-asking-price-exp-ccn", "FHKST01010200", J),
+            ("시간외 시간별체결(애프터)", "inquire-time-overtimeconclusion", "FHPST02310000",
+             {**J, "FID_HOUR_CLS_CODE": "1"}),
+            ("일자별 시세(매물대용 일봉)", "inquire-daily-price", "FHKST01010400",
+             {**J, "FID_PERIOD_DIV_CODE": "D", "FID_ORG_ADJ_PRC": "0"}),
+        ]
+
+    result: dict = {"run_at": now.strftime("%Y-%m-%d %H:%M:%S"), "day": day, "tests": {}}
+    for code in _CODES:
+        for name, path, tr, params in tests(code):
+            key = f"{code} {name}"
+            try:
+                j = b._get_with_retry(_Q + path, tr, params, label=f"probe {tr}", attempts=2).json()
+                s = _summ(j)
+            except Exception as exc:
+                s = {"error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+            result["tests"][key] = {"tr": tr, **s}
+            line = s.get("error") or f"rt_cd={s.get('rt_cd')} {s.get('msg')}"
+            rows = "; ".join(
+                f"{k} {v.get('rows')}행 {v.get('time_key', '')}{v.get('time_range', '')}"
+                for k, v in s.items() if isinstance(v, dict) and "rows" in v)
+            print(f"[{tr}] {key}: {line} | {rows}", flush=True)
+            time.sleep(1.0)
+    out = _ROOT / "data" / "leader_picks" / f"{now:%Y-%m-%d}_kisprobe.json"
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("saved", out)
+
+
+if __name__ == "__main__":
+    main()

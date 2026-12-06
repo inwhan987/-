@@ -65,9 +65,13 @@ class RealQuoteChannel:
         self.app_key = app_key
         self._secret = app_secret
         self._rps = max(1.0, float(rps))
-        self._rps_max = self._rps  # 설정 상한. 유량 초과 응답을 받으면 _rps 를 낮췄다가 천천히 되돌린다
-        self._ok_streak = 0
-        self._last_cut = 0.0       # 마지막 감속 시각 — 이미 보내 둔 요청들의 초과 응답이 한꺼번에 와도 1번만 깎는다
+        self._rps_max = self._rps  # 설정 상한
+        # 하한 3/s: KIS 신규 키 3일 제한값. 실측(12/07)상 초과 응답은 한도 아래서도 섞여 나온다
+        # (KIS "서버 분산 정책상 일부 미통과 → 즉시 재호출") → 초과 1건마다 깎으면 1/s 까지 무너진다.
+        self._rps_min = min(3.0, self._rps)
+        self._win_t0 = time.monotonic()   # 2초 창 단위로 초과 비율을 보고 속도 조정
+        self._win_ok = 0
+        self._win_over = 0
         self._stat_t0 = time.monotonic()
         self._stat_ok = 0
         self._stat_over = 0
@@ -139,13 +143,13 @@ class RealQuoteChannel:
                 with open(self._rps_path) as fp:
                     v = float(fp.read().strip() or 0)
                 if v >= 1.0:
-                    self._rps = min(self._rps_max, v)
+                    self._rps = max(self._rps_min, min(self._rps_max, v))
             except (OSError, ValueError):
                 pass
         return self._rps
 
     def _set_rps(self, v: float) -> None:
-        self._rps = max(1.0, min(self._rps_max, v))
+        self._rps = max(self._rps_min, min(self._rps_max, v))
         if self._rps_path:
             try:
                 tmp = f"{self._rps_path}.{os.getpid()}"
@@ -204,10 +208,10 @@ class RealQuoteChannel:
             raise PermissionError("실전 시세 채널에 계좌번호 파라미터 금지")
         if tr_id[:1] in ("T", "V") and tr_id[1:4] in ("TTC", "TTT"):
             raise PermissionError(f"실전 시세 채널에 주문·계좌 TR 금지: {tr_id}")
-        # 실전 키 초당 한도는 키·시기별로 달라 고정값을 믿지 않는다. KIS 는 한도 초과를
-        # HTTP 500 + msg_cd EGW00201 로 돌려준다 → 속도를 30% 낮추고 잠깐 쉰 뒤 실전으로 다시
-        # (모의 폴백으로 넘기지 않음). 연속 성공 50건마다 10%씩 설정 상한까지 회복.
-        for attempt in range(4):
+        # KIS 는 유량 초과를 HTTP 500 + EGW00201 로 돌려준다. 공지대로 곧바로 다시 부른다(0.1~0.5초).
+        # 속도는 2초 창마다: 초과가 성공보다 많으면 20% 감속(하한 3/s), 초과 10% 미만이면 10% 가속(설정 상한).
+        # 유량 초과는 모의 폴백으로 넘기지 않는다(호출측 _get_with_retry 참고).
+        for attempt in range(5):
             self._throttle()
             headers = {
                 "content-type": "application/json; charset=utf-8",
@@ -216,27 +220,14 @@ class RealQuoteChannel:
                 "tr_id": tr_id, "custtype": "P",
             }
             resp = self._client.get(path, headers=headers, params=params)
-            if resp.status_code >= 500 and "EGW00201" in resp.text[:300]:
-                cut = None
-                with self._lock:
-                    self._stat_over += 1
-                    self._ok_streak = 0
-                    now = time.monotonic()
-                    if now - self._last_cut >= 1.0 and self._rps > 1.0:
-                        self._last_cut = now
-                        self._set_rps(self._rps * 0.7)
-                        cut = self._rps
-                if cut is not None:
-                    logger.info("실전 시세 유량 초과(EGW00201) → {:.1f}/s 로 낮춤", cut)
-                time.sleep(0.5 * (attempt + 1))
+            over = resp.status_code >= 500 and "EGW00201" in resp.text[:300]
+            if over or resp.status_code < 500:
+                self._account(over)
+            if over:
+                time.sleep(0.1 * (attempt + 1))
                 continue
             if resp.status_code < 500:
                 with self._lock:
-                    self._stat_ok += 1
-                    self._ok_streak += 1
-                    if self._ok_streak >= 50 and self._rps < self._rps_max:
-                        self._set_rps(self._rps * 1.1)
-                        self._ok_streak = 0
                     el = time.monotonic() - self._stat_t0
                     if el >= 60:
                         logger.info("실전 시세 최근 {:.0f}초: 성공 {:.1f}건/s · 초과 {}건 · 설정 {:.1f}/s",
@@ -244,6 +235,30 @@ class RealQuoteChannel:
                         self._stat_t0, self._stat_ok, self._stat_over = time.monotonic(), 0, 0
             return resp
         return resp
+
+    def _account(self, over: bool) -> None:
+        """성공/초과 집계 + 2초 창 단위 속도 조정."""
+        msg = None
+        with self._lock:
+            if over:
+                self._stat_over += 1
+                self._win_over += 1
+            else:
+                self._stat_ok += 1
+                self._win_ok += 1
+            now = time.monotonic()
+            if now - self._win_t0 >= 2.0:
+                ok, ov = self._win_ok, self._win_over
+                old = self._rps
+                if ov > ok and self._rps > self._rps_min:
+                    self._set_rps(self._rps * 0.8)
+                elif ok and ov * 10 < ok and self._rps < self._rps_max:
+                    self._set_rps(self._rps * 1.1)
+                if self._rps < old:
+                    msg = f"실전 시세 초과 많음(2초 성공 {ok}·초과 {ov}) → {self._rps:.1f}/s 로 낮춤"
+                self._win_t0, self._win_ok, self._win_over = now, 0, 0
+        if msg:
+            logger.info(msg)
 
     def get_approval_key(self) -> str:
         """웹소켓 실시간 시세(H0STCNT0) 승인키 — 실전 서버. 승인키는 시세 수신 전용이라

@@ -168,6 +168,14 @@ class RealQuoteChannel:
         }
         return self._client.get(path, headers=headers, params=params)
 
+    def get_approval_key(self) -> str:
+        """웹소켓 실시간 시세(H0STCNT0) 승인키 — 실전 서버. 승인키는 시세 수신 전용이라
+        주문 수단이 아니다(주문은 REST order-cash 뿐이고 그 경로는 이 채널에서 막혀 있다)."""
+        resp = self._client.post("/oauth2/Approval", json={
+            "grant_type": "client_credentials", "appkey": self.app_key, "secretkey": self._secret})
+        resp.raise_for_status()
+        return resp.json()["approval_key"]
+
     def reset_client(self) -> None:
         try:
             self._client.close()
@@ -736,7 +744,14 @@ class KISBroker:
         return result
 
     def get_approval_key(self) -> str:
-        """WebSocket 실시간 접속용 승인키 발급."""
+        """WebSocket 실시간 접속용 승인키 발급.
+
+        실전 시세 채널이 켜져 있으면 실전 승인키(kis_ws.ws_url 도 같은 판단으로 실전 :21000).
+        웹소켓은 H0STCNT0 체결 시세만 구독한다 — 체결통보 등 계좌 TR 은 쓰지 않는다.
+        """
+        qc = quote_channel()
+        if qc is not None:
+            return qc.get_approval_key()
         resp = self._client.post(
             "/oauth2/Approval",
             json={

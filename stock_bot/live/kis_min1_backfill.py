@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 import io
 import json
@@ -82,6 +83,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--workers", type=int, default=6, help="실전 채널일 때 동시 요청 수")
     a = ap.parse_args()
 
     from stock_bot.config.settings import settings
@@ -96,7 +98,8 @@ def main() -> None:
     b = KISBroker()
     from stock_bot.broker.kis import quote_channel
     real_quotes = quote_channel() is not None  # 실전 시세 채널이면 모의 키 한도와 무관 → 쉬는 시간 불필요
-    print(f"시세 키: {'실전(시세 전용 채널)' if real_quotes else '모의'}", flush=True)
+    workers = max(1, a.workers) if real_quotes else 1
+    print(f"시세 키: {'실전(시세 전용 채널)' if real_quotes else '모의'} · 동시 {workers}", flush=True)
     done = 0
     for d, codes in jobs:
         if not real_quotes and _quiet_hours(datetime.now(tz=_KST)):
@@ -109,7 +112,8 @@ def main() -> None:
         w = csv.writer(buf)
         w.writerow(["code", "hhmm", "o", "h", "l", "c", "vol", "acml_value"])
         ok = 0
-        for c in codes:
+
+        def fetch(c: str, ymd: str = ymd, d: str = d) -> list:
             try:
                 j = b._get_with_retry(_PATH, "FHKST03010230", {
                     "FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": c, "FID_INPUT_HOUR_1": "110000",
@@ -117,8 +121,13 @@ def main() -> None:
                     label=f"min1 {c}", attempts=3).json()
             except Exception as exc:
                 print(f"  {d} {c} 실패: {type(exc).__name__}", flush=True)
-                continue
-            rows = [r for r in (j.get("output2") or []) if r.get("stck_bsop_date") == ymd]
+                return []
+            return [r for r in (j.get("output2") or []) if r.get("stck_bsop_date") == ymd]
+
+        # 실전 채널이면 동시 요청(응답 대기 시간이 병목, 한도 15/s 는 채널 게이트가 지킨다). 모의면 1개씩.
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            results = list(ex.map(fetch, codes))
+        for c, rows in zip(codes, results):
             for r in reversed(rows):
                 w.writerow([c, r.get("stck_cntg_hour", "")[:4], r.get("stck_oprc"), r.get("stck_hgpr"),
                             r.get("stck_lwpr"), r.get("stck_prpr"), r.get("cntg_vol"), r.get("acml_tr_pbmn")])

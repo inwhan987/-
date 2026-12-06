@@ -55,8 +55,9 @@ def _read_daily(path: Path) -> dict[str, tuple[float, float]]:
 
 def plan(days: int, top: int) -> list[tuple[str, list[str]]]:
     themes = json.loads((_ROOT / "data" / "leader_theme_cache.json").read_text(encoding="utf-8"))["themes"]
-    files = sorted(_DAILY.glob("*.csv.gz"))
     since = (datetime.now(tz=_KST) - timedelta(days=days)).strftime("%Y-%m-%d")
+    lead = (datetime.now(tz=_KST) - timedelta(days=days + 10)).strftime("%Y-%m-%d")
+    files = [f for f in sorted(_DAILY.glob("*.csv.gz")) if f.name[:10] >= lead]  # 전일 종가용 며칠 여유
     out = []
     prev = None
     for f in files:
@@ -87,6 +88,7 @@ def main() -> None:
     from stock_bot.broker.kis import KISBroker
 
     _OUT.mkdir(parents=True, exist_ok=True)
+    print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 일봉 읽어 대상 계산 중…", flush=True)
     jobs = [(d, cs) for d, cs in plan(a.days, a.top) if not (_OUT / f"{d}.csv.gz").exists()]
     total = sum(len(cs) for _, cs in jobs)
     print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 남은 {len(jobs)}일 / 종목-일 {total}", flush=True)

@@ -67,6 +67,12 @@ class RealQuoteChannel:
         self._rps = max(1.0, float(rps))
         self._rps_max = self._rps  # 설정 상한. 유량 초과 응답을 받으면 _rps 를 낮췄다가 천천히 되돌린다
         self._ok_streak = 0
+        self._last_cut = 0.0       # 마지막 감속 시각 — 이미 보내 둔 요청들의 초과 응답이 한꺼번에 와도 1번만 깎는다
+        self._stat_t0 = time.monotonic()
+        self._stat_ok = 0
+        self._stat_over = 0
+        # 감속된 속도를 같은 키를 쓰는 모든 컨테이너가 공유(한 봇만 느려지고 다른 봇이 한도를 채우는 것 방지)
+        self._rps_path = "/app/data/.kis_quote_rps" if os.path.isdir("/app/data") else None
         self._client = httpx.Client(base_url=_REAL_BASE, timeout=30.0)
         self._token: str | None = None
         self._token_expires_at = 0.0
@@ -126,6 +132,29 @@ class RealQuoteChannel:
                     finally:
                         os.close(lock_fd)
 
+    def _shared_rps(self) -> float:
+        """공유 파일의 현재 속도(없거나 깨지면 자기 값). 설정 상한을 넘지 않는다."""
+        if self._rps_path:
+            try:
+                with open(self._rps_path) as fp:
+                    v = float(fp.read().strip() or 0)
+                if v >= 1.0:
+                    self._rps = min(self._rps_max, v)
+            except (OSError, ValueError):
+                pass
+        return self._rps
+
+    def _set_rps(self, v: float) -> None:
+        self._rps = max(1.0, min(self._rps_max, v))
+        if self._rps_path:
+            try:
+                tmp = f"{self._rps_path}.{os.getpid()}"
+                with open(tmp, "w") as fp:
+                    fp.write(f"{self._rps:.3f}")
+                os.replace(tmp, self._rps_path)
+            except OSError:
+                pass
+
     def busy(self) -> bool:
         """지금 호출하면 실전 게이트에서 기다려야 하나(혼잡). 락 없이 엿보기만 한다."""
         gap = 1.0 / self._rps
@@ -139,7 +168,7 @@ class RealQuoteChannel:
         return self._last_ts + gap > time.monotonic()
 
     def _throttle(self) -> None:
-        gap = 1.0 / self._rps
+        gap = 1.0 / self._shared_rps()
         with self._lock:
             if self._gate_fd is not None:
                 try:
@@ -188,20 +217,31 @@ class RealQuoteChannel:
             }
             resp = self._client.get(path, headers=headers, params=params)
             if resp.status_code >= 500 and "EGW00201" in resp.text[:300]:
+                cut = None
                 with self._lock:
-                    old = self._rps
-                    self._rps = max(1.0, self._rps * 0.7)
+                    self._stat_over += 1
                     self._ok_streak = 0
-                if old != self._rps:
-                    logger.info("실전 시세 유량 초과(EGW00201) → {:.1f}/s 로 낮춤", self._rps)
+                    now = time.monotonic()
+                    if now - self._last_cut >= 1.0 and self._rps > 1.0:
+                        self._last_cut = now
+                        self._set_rps(self._rps * 0.7)
+                        cut = self._rps
+                if cut is not None:
+                    logger.info("실전 시세 유량 초과(EGW00201) → {:.1f}/s 로 낮춤", cut)
                 time.sleep(0.5 * (attempt + 1))
                 continue
             if resp.status_code < 500:
                 with self._lock:
+                    self._stat_ok += 1
                     self._ok_streak += 1
                     if self._ok_streak >= 50 and self._rps < self._rps_max:
-                        self._rps = min(self._rps_max, self._rps * 1.1)
+                        self._set_rps(self._rps * 1.1)
                         self._ok_streak = 0
+                    el = time.monotonic() - self._stat_t0
+                    if el >= 60:
+                        logger.info("실전 시세 최근 {:.0f}초: 성공 {:.1f}건/s · 초과 {}건 · 설정 {:.1f}/s",
+                                    el, self._stat_ok / el, self._stat_over, self._rps)
+                        self._stat_t0, self._stat_ok, self._stat_over = time.monotonic(), 0, 0
             return resp
         return resp
 

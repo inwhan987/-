@@ -103,5 +103,46 @@ def main() -> None:
     print("saved", out)
 
 
+def depth() -> None:
+    """2차: 일별분봉이 며칠 전까지 되는지 + 시간대별체결/일별분봉 필드 목록."""
+    from stock_bot.config.settings import settings
+    assert settings.is_paper, "모의(paper) 전용 프로브"
+    from stock_bot.broker.kis import KISBroker
+    b = KISBroker()
+    now = datetime.now(tz=_KST)
+    code = "356680"
+    J = {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code}
+    for back in (7, 30, 60, 90, 180, 365, 730):
+        d = now - timedelta(days=back)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+        ds = d.strftime("%Y%m%d")
+        try:
+            j = b._get_with_retry(_Q + "inquire-time-dailychartprice", "FHKST03010230",
+                                  {**J, "FID_INPUT_HOUR_1": "090500", "FID_INPUT_DATE_1": ds,
+                                   "FID_PW_DATA_INCU_YN": "Y", "FID_FAKE_TICK_INCU_YN": ""},
+                                  label="depth", attempts=2).json()
+            rows = [r for r in (j.get("output2") or []) if str(r.get("stck_bsop_date", "")).strip()]
+            dates = sorted({r.get("stck_bsop_date") for r in rows})
+            print(f"일별분봉 {back}일 전({ds}) 09:05 기준: rt={j.get('rt_cd')} {len(rows)}행 날짜{dates[:1]}~{dates[-1:]} "
+                  f"시각 {rows[-1].get('stck_cntg_hour') if rows else ''}~{rows[0].get('stck_cntg_hour') if rows else ''}", flush=True)
+            if back == 7 and rows:
+                print("  일별분봉 필드:", list(rows[0].keys()))
+                print("  첫 행:", rows[0])
+        except Exception as exc:
+            print(f"일별분봉 {back}일 전: {type(exc).__name__} {str(exc)[:120]}")
+        time.sleep(1.0)
+    j = b._get_with_retry(_Q + "inquire-time-itemconclusion", "FHPST01060000",
+                          {**J, "FID_INPUT_HOUR_1": "090500"}, label="tic", attempts=2).json()
+    o1, o2 = j.get("output1") or {}, j.get("output2") or []
+    print("시간대별체결 output1 필드:", list(o1.keys()) if isinstance(o1, dict) else o1)
+    if o2:
+        print("시간대별체결 output2 필드:", list(o2[0].keys()))
+        print("  첫 행:", o2[0])
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "depth":
+        depth()
+    else:
+        main()

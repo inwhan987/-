@@ -42,7 +42,8 @@ class Settings(BaseSettings):
     kis_data_app_secret: str = Field(default="")
     kis_quote_env: Literal["paper", "real"] = Field(default="paper")
     # 실전 시세 채널 초당 한도(공식 20). 모든 컨테이너 합산을 공유 게이트 파일로 조율.
-    kis_quote_rps: float = Field(default=15.0)
+    # KIS 공지: 실전 18/s(계좌 단위), 동시 호출은 100~150ms 간격 권장 → 10/s(100ms). 신규 키 3일 3/s 는 채널이 자동 감속.
+    kis_quote_rps: float = Field(default=10.0)
 
     discord_webhook_url: str = Field(default="")
 

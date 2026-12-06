@@ -41,8 +41,8 @@ def _quiet_hours(now: datetime, real: bool = False) -> bool:
         return False
     hm = now.hour * 100 + now.minute
     if real:
-        # 실전 시세 채널도 장중엔 쉰다: 같은 키 한도(신규 3일 3/s, 이후 18/s)를 장중 봇들에게 양보.
-        return 820 <= hm <= 1540
+        # 실전 시세 채널도 장중·02시 prefetch 때는 쉰다: 같은 키 한도(신규 3일 3/s, 이후 18/s)를 봇들에게 양보.
+        return 820 <= hm <= 1540 or 155 <= hm <= 300
     # 01:55~03:00 쉼: 02:00 대장주 거래대금5일·업종 prefetch(KIS 순차, 타임아웃 90분)를 늦추지 않게.
     return 820 <= hm <= 2030 or 155 <= hm <= 300
 

@@ -141,8 +141,52 @@ def depth() -> None:
         print("  첫 행:", o2[0])
 
 
+def verify() -> None:
+    """3차: 시간대별체결의 체결강도·호가가 '그 시각 값'인지 교차검증.
+
+    leader_flow_probe 가 장중에 실시간으로 찍어 둔 가장 최근 _flow.json(체결강도 cttr·시각
+    cttr_hour·가격)과, 장 끝난 뒤 시간대별체결 TR 로 같은 시각을 되짚은 값을 나란히 찍는다.
+    같으면 소급 가능, 다르면 TR 값은 '현재(마감) 값'이 섞인 것이다.
+    """
+    from stock_bot.config.settings import settings
+    assert settings.is_paper, "모의(paper) 전용 프로브"
+    from stock_bot.broker.kis import KISBroker
+    b = KISBroker()
+    fs = sorted((_ROOT / "data" / "leader_picks").glob("*_flow.json"))
+    if not fs:
+        print("flow 파일 없음"); return
+    f = json.loads(fs[-1].read_text(encoding="utf-8"))
+    print("기준 파일:", fs[-1].name, "(장중 실시간 기록)")
+    for s in f.get("stocks", []):
+        code, hh = s["code"], str(s.get("cttr_hour") or "").zfill(6)
+        if not hh.strip("0"):
+            continue
+        j = b._get_with_retry(_Q + "inquire-time-itemconclusion", "FHPST01060000",
+                              {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code, "FID_INPUT_HOUR_1": hh},
+                              label="verify", attempts=2).json()
+        rows = j.get("output2") or []
+        print(f"--- {s.get('name')} {code}: 실시간 기록 {hh} 체결강도 {s.get('cttr')} (선별가 {s.get('price')}, 매수/매도잔량비 {s.get('bid_ask_ratio')})")
+        for r in rows[:4] + rows[-2:]:
+            print(f"   TR {r.get('stck_cntg_hour')} 가 {r.get('stck_prpr')} 매도호가 {r.get('askp')} 매수호가 {r.get('bidp')} "
+                  f"체결강도 {r.get('tday_rltv')} 누적량 {r.get('acml_vol')}")
+        time.sleep(1.0)
+        # 같은 종목 프로그램·회원사·호가가 지금(마감 후) 무엇을 주는지 — 시각 필드 확인
+        for name, path, tr in (("프로그램", "program-trade-by-stock", "FHPPG04650101"),
+                               ("회원사", "inquire-member", "FHKST01010600"),
+                               ("호가", "inquire-asking-price-exp-ccn", "FHKST01010200")):
+            jj = b._get_with_retry(_Q + path, tr, {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code},
+                                   label="verify", attempts=2).json()
+            o = jj.get("output") or jj.get("output1") or {}
+            o = o[0] if isinstance(o, list) and o else o
+            keep = {k: v for k, v in (o or {}).items() if any(x in k for x in ("hour", "glob", "ntby", "rsqn", "acpt"))}
+            print(f"   [{name} 마감후 조회] {dict(list(keep.items())[:10])}")
+            time.sleep(1.0)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "depth":
         depth()
+    elif len(sys.argv) > 1 and sys.argv[1] == "verify":
+        verify()
     else:
         main()

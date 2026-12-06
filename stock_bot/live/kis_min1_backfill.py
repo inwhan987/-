@@ -36,10 +36,13 @@ _OUT = _ROOT / "data" / "research" / "min1"
 _PATH = "/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice"
 
 
-def _quiet_hours(now: datetime) -> bool:
+def _quiet_hours(now: datetime, real: bool = False) -> bool:
     if now.weekday() >= 5:
         return False
     hm = now.hour * 100 + now.minute
+    if real:
+        # 실전 시세 채널도 장중엔 쉰다: 같은 키 한도(신규 3일 3/s, 이후 18/s)를 장중 봇들에게 양보.
+        return 820 <= hm <= 1540
     # 01:55~03:00 쉼: 02:00 대장주 거래대금5일·업종 prefetch(KIS 순차, 타임아웃 90분)를 늦추지 않게.
     return 820 <= hm <= 2030 or 155 <= hm <= 300
 
@@ -102,9 +105,9 @@ def main() -> None:
     print(f"시세 키: {'실전(시세 전용 채널)' if real_quotes else '모의'} · 동시 {workers}", flush=True)
     done = 0
     for d, codes in jobs:
-        if not real_quotes and _quiet_hours(datetime.now(tz=_KST)):
+        if _quiet_hours(datetime.now(tz=_KST), real_quotes):
             print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중·nightly·02시 prefetch 시간대 — 대기", flush=True)
-            while _quiet_hours(datetime.now(tz=_KST)):
+            while _quiet_hours(datetime.now(tz=_KST), real_quotes):
                 time.sleep(60)
             print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 재개", flush=True)
         ymd = d.replace("-", "")

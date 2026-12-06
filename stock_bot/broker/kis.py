@@ -71,6 +71,13 @@ def quote_runtime() -> dict[str, Any]:
     return _RT_CACHE["val"]
 
 
+def ws_quote_channel():
+    """웹소켓을 실전 키로 받을지: KIS_WS_ENV=real 이고 실전 시세 채널이 켜져 있을 때만."""
+    if settings.kis_ws_env != "real":
+        return None
+    return quote_channel()
+
+
 def paper_quote_share() -> bool:
     v = quote_runtime().get("paper_share")
     return bool(settings.kis_paper_quote_share if v is None else v)  # 실전 시세 채널 장애 시 이 시각(monotonic)까지 모의로 조회
@@ -969,7 +976,7 @@ class KISBroker:
         실전 시세 채널이 켜져 있으면 실전 승인키(kis_ws.ws_url 도 같은 판단으로 실전 :21000).
         웹소켓은 H0STCNT0 체결 시세만 구독한다 — 체결통보 등 계좌 TR 은 쓰지 않는다.
         """
-        qc = quote_channel()
+        qc = ws_quote_channel()
         if qc is not None:
             return qc.get_approval_key()
         resp = self._client.post(

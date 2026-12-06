@@ -79,8 +79,9 @@ class Bar:
 def ws_url() -> str:
     # 실전 시세 전용 채널(KIS_QUOTE_ENV=real + 데이터 키)이면 실전 웹소켓 — 승인키도
     # KISBroker.get_approval_key 가 같은 판단으로 실전 키로 받는다(2026-12-07 사용자 승인).
-    from stock_bot.broker.kis import quote_channel
-    if quote_channel() is not None:
+    # 12/07: 실전 신규 키는 구독 3건 제한 → KIS_WS_ENV=paper(기본)면 모의 웹소켓.
+    from stock_bot.broker.kis import ws_quote_channel
+    if ws_quote_channel() is not None:
         return WS_URL_REAL
     return WS_URL_PAPER if settings.is_paper else WS_URL_REAL
 

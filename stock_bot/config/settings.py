@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     kis_quote_rps: float = Field(default=10.0)
     # 실전 채널이 붐빌 때 모의 키 1/s 도 시세 조회에 같이 쓴다(주문은 같은 게이트에서 최대 1초 대기). 웹 파라미터로 즉시 변경.
     kis_paper_quote_share: bool = Field(default=True)
+    # 웹소켓 시세 키. 12/07 08:50 실전(신규 키)은 구독 3건만 받고 나머지 MAX SUBSCRIBE OVER → 모의(41건) 기본.
+    # 신규 키 제한이 풀린 뒤(12/09~) real 로 바꿔 시험. REST 시세(KIS_QUOTE_ENV)와 별개.
+    kis_ws_env: Literal["paper", "real"] = Field(default="paper")
 
     discord_webhook_url: str = Field(default="")
 

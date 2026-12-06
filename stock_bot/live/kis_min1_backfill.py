@@ -39,7 +39,8 @@ def _quiet_hours(now: datetime) -> bool:
     if now.weekday() >= 5:
         return False
     hm = now.hour * 100 + now.minute
-    return 820 <= hm <= 2030
+    # 01:55~03:00 쉼: 02:00 대장주 거래대금5일·업종 prefetch(KIS 순차, 타임아웃 90분)를 늦추지 않게.
+    return 820 <= hm <= 2030 or 155 <= hm <= 300
 
 
 def _read_daily(path: Path) -> dict[str, tuple[float, float]]:
@@ -96,7 +97,7 @@ def main() -> None:
     done = 0
     for d, codes in jobs:
         if _quiet_hours(datetime.now(tz=_KST)):
-            print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중·nightly 시간대 — 20:30 까지 대기", flush=True)
+            print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 장중·nightly·02시 prefetch 시간대 — 대기", flush=True)
             while _quiet_hours(datetime.now(tz=_KST)):
                 time.sleep(60)
             print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 재개", flush=True)

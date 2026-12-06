@@ -1,0 +1,280 @@
+"""09:05 대장 섹터 관측 기록기 (관측 전용 — 매매·09:30 선별 비간섭, 2026-12-07).
+
+배경: 09:05 테마 평균상승률 1등이 그날 주도 섹터를 잘 맞히고(야후 58일 종가 상위3 69%),
+그 안에서 첫 5분 자금이 확 들어온 종목은 09:10~10:30 청산이 양수였다(체결손실 미반영).
+실전 시세 키(초당 15건)로 앞으로 매일 실측을 쌓아 1년치 소급 결과와 맞춰 본다.
+
+1) 09:05 snapshot  — 네이버 테마 전부(약 260개) 구성종목 등락·거래대금(병렬 크롤) →
+   섹터 판별 기준 5종을 모두 기록:
+     c2_0   평균상승률 1등(구성 5종목↑)
+     c2_20  테마 대금합 ≥20억 중 평균상승률 1등
+     c2_50  테마 대금합 ≥50억 중 평균상승률 1등
+     c1_80  현행 대장주 게이트(등락5~25·시총1000억·대금≥80억·평소대비2배) 자격 3종목↑ 테마 중 자격수·대금 최대
+     c1_20  위와 같고 대금 하한 20억
+   종목별 자금강도 flow = 09:05 누적대금 / 평소 하루 대금(leader_avgval_cache 5일 평균).
+2) 09:06~09:40 매분 — 선정 테마들의 추적 종목(자금 강한 순 최대 30)에 대해
+   현재가·누적대금, 프로그램 순매수, 외국계 창구, 호가 10단을 KIS 로 받는다(장중에만 받을 수 있는 값).
+3) 15:50 장 마감 후 — 추적 종목의 09:05 체결강도·최우선 매도/매수호가(시간대별체결
+   FHPST01060000, 실측으로 소급 정확 확인)와 09:01~11:00 1분봉(일별분봉 FHKST03010230),
+   종가를 붙인다.
+
+파일: data/leader_picks/<날짜>_0905.json (+ 매분 _0905_min.jsonl). 일별 백업으로 git 에 올라간다.
+"""
+from __future__ import annotations
+
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import requests
+from loguru import logger
+
+_ROOT = Path(__file__).resolve().parents[2]
+_DIR = _ROOT / "data" / "leader_picks"
+_Q = "/uapi/domestic-stock/v1/quotations/"
+_LIST_API = "https://m.stock.naver.com/api/stocks/theme"
+_STOCK_API = "https://stock.naver.com/api/domestic/market/theme/{no}/stocklist"
+_HDR = {"User-Agent": "Mozilla/5.0", "Accept": "application/json",
+        "Referer": "https://finance.naver.com/sise/theme.naver"}
+_MAX_TRACK = 30
+
+
+def _f(v: Any) -> float | None:
+    try:
+        s = str(v).replace(",", "").replace("%", "").strip()
+        return float(s) if s not in ("", "-") else None
+    except Exception:
+        return None
+
+
+def _path(day: str, suffix: str = "_0905.json") -> Path:
+    return _DIR / f"{day}{suffix}"
+
+
+def _load_json(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+# ── 1) 09:05 스냅샷 ─────────────────────────────────────────────────
+def _theme_list() -> list[dict]:
+    out, page = [], 1
+    while page <= 10:
+        g = (requests.get(_LIST_API, params={"page": page, "pageSize": 100}, headers=_HDR, timeout=10)
+             .json() or {}).get("groups") or []
+        out += [{"no": str(x.get("no")), "name": x.get("name"),
+                 "naver_chg": _f(x.get("changeRate")), "total": x.get("totalCount")} for x in g]
+        if len(g) < 100:
+            break
+        page += 1
+    return out
+
+
+def _members(no: str) -> list[dict]:
+    items = (requests.get(_STOCK_API.format(no=no), params={"size": 100}, headers=_HDR, timeout=10)
+             .json() or {}).get("items") or []
+    out = []
+    for it in items:
+        k = it.get("krx") or {}
+        chg, px, val = _f(k.get("changeRate")), _f(k.get("currentPrice")), _f(k.get("tradingValue"))
+        if chg is None or not px:
+            continue
+        out.append({"code": it.get("itemCode"), "name": it.get("itemName"),
+                    "chg": chg, "px": px, "val_eok": round((val or 0) / 1e8, 2)})
+    return out
+
+
+def snapshot(now: datetime) -> dict:
+    t0 = time.time()
+    themes = _theme_list()
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        mem = list(ex.map(lambda t: (t, _safe_members(t["no"])), themes))
+    caps = _load_json(_ROOT / "data" / "leader_mktcap_cache.json").get("caps", {})
+    avg = _load_json(_ROOT / "data" / "leader_avgval_cache.json")
+    frac = 0.02  # leader_finder _session_fraction 하한(09:05 는 하한에 걸림)
+    rows = []
+    for t, ms in mem:
+        for m in ms:
+            a = (avg.get(m["code"]) or {}).get("avg") or 0
+            cap = (caps.get(m["code"]) or 0) / 1e8
+            m["cap_eok"] = round(cap)
+            m["flow"] = round(m["val_eok"] * 1e8 / a, 4) if a > 0 else None
+            m["vr"] = round(m["val_eok"] * 1e8 / (a * frac), 2) if a > 0 else None
+        n = len(ms)
+        if n < 5:
+            continue
+        val = sum(m["val_eok"] for m in ms)
+
+        def qual(floor: float) -> list[dict]:
+            return [m for m in ms if 5 <= m["chg"] <= 25 and m["val_eok"] >= floor
+                    and (m["cap_eok"] >= 1000 or m["cap_eok"] == 0) and (m["vr"] or 0) >= 2]
+        q80, q20 = qual(80), qual(20)
+        rows.append({**t, "n": n, "avg_chg": round(sum(m["chg"] for m in ms) / n, 3),
+                     "val_eok": round(val, 1), "q80": len(q80), "q20": len(q20),
+                     "q80_val": round(sum(m["val_eok"] for m in q80), 1),
+                     "q20_val": round(sum(m["val_eok"] for m in q20), 1), "_m": ms})
+
+    def top(cands: list[dict], key) -> dict | None:
+        return max(cands, key=key) if cands else None
+    sel = {
+        "c2_0": top(rows, lambda r: r["avg_chg"]),
+        "c2_20": top([r for r in rows if r["val_eok"] >= 20], lambda r: r["avg_chg"]),
+        "c2_50": top([r for r in rows if r["val_eok"] >= 50], lambda r: r["avg_chg"]),
+        "c1_80": top([r for r in rows if r["q80"] >= 3], lambda r: (r["q80"], r["q80_val"])),
+        "c1_20": top([r for r in rows if r["q20"] >= 3], lambda r: (r["q20"], r["q20_val"])),
+    }
+    chosen = {r["no"]: r for r in sel.values() if r}
+    track: dict[str, dict] = {}
+    for r in chosen.values():
+        for m in r["_m"]:
+            track.setdefault(m["code"], m)
+    strong = sorted([m for m in track.values() if (m["flow"] or 0) >= 0.10 and m["chg"] > 0],
+                    key=lambda m: -(m["flow"] or 0))
+    rest = sorted([m for m in track.values() if m not in strong], key=lambda m: -m["val_eok"])
+    poll = [m["code"] for m in (strong + rest)][:_MAX_TRACK]
+
+    def brief(r: dict) -> dict:
+        return {k: v for k, v in r.items() if k != "_m"}
+    ranked = sorted(rows, key=lambda r: -r["avg_chg"])[:20]
+    return {
+        "date": f"{now:%Y-%m-%d}", "at": f"{now:%H:%M:%S}", "took_sec": round(time.time() - t0, 1),
+        "themes_seen": len(rows),
+        "top20_by_avg": [brief(r) for r in ranked],
+        "selections": {k: (brief(r) if r else None) for k, r in sel.items()},
+        "selected_members": {no: r["_m"] for no, r in chosen.items()},
+        "strong": [m["code"] for m in strong],
+        "poll_codes": poll,
+    }
+
+
+def _safe_members(no: str) -> list[dict]:
+    try:
+        return _members(no)
+    except Exception:
+        return []
+
+
+def record_snapshot(now: datetime) -> Path:
+    snap = snapshot(now)
+    p = _path(snap["date"])
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+    s = snap["selections"]
+    logger.info("0905 snapshot {}초: 테마 {} · c2_20={} c2_50={} c1_80={} · 강한종목 {} · 추적 {}",
+                snap["took_sec"], snap["themes_seen"],
+                (s.get("c2_20") or {}).get("name"), (s.get("c2_50") or {}).get("name"),
+                (s.get("c1_80") or {}).get("name"), len(snap["strong"]), len(snap["poll_codes"]))
+    return p
+
+
+# ── 2) 09:06~09:40 매분 ─────────────────────────────────────────────
+def _get(b, path: str, tr: str, params: dict) -> dict:
+    try:
+        j = b._get_with_retry(_Q + path, tr, params, label=f"0905 {tr}", attempts=2).json()
+        return j if str(j.get("rt_cd")) == "0" else {}
+    except Exception:
+        return {}
+
+
+def _one(o: Any) -> dict:
+    if isinstance(o, list):
+        return o[0] if o else {}
+    return o or {}
+
+
+def poll_minute(now: datetime, broker=None) -> int:
+    snap = _load_json(_path(f"{now:%Y-%m-%d}"))
+    codes = snap.get("poll_codes") or []
+    if not codes:
+        return 0
+    from stock_bot.broker import KISBroker
+    b = broker or KISBroker()
+    recs = []
+    try:
+        for c in codes:
+            J = {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": c}
+            pr = _one(_get(b, "inquire-price", "FHKST01010100", J).get("output"))
+            pg = _one(_get(b, "program-trade-by-stock", "FHPPG04650101", J).get("output"))
+            mb = _one(_get(b, "inquire-member", "FHKST01010600", J).get("output"))
+            ob = _one(_get(b, "inquire-asking-price-exp-ccn", "FHKST01010200", J).get("output1"))
+            recs.append({
+                "code": c, "px": _f(pr.get("stck_prpr")), "chg": _f(pr.get("prdy_ctrt")),
+                "acml_val": _f(pr.get("acml_tr_pbmn")), "acml_vol": _f(pr.get("acml_vol")),
+                "prog_hour": pg.get("bsop_hour"), "prog_ntby_qty": _f(pg.get("whol_smtn_ntby_qty")),
+                "prog_ntby_won": _f(pg.get("whol_smtn_ntby_tr_pbmn")),
+                "glob_ntby": _f(mb.get("glob_ntby_qty")), "glob_buy": _f(mb.get("glob_total_shnu_qty")),
+                "glob_sell": _f(mb.get("glob_total_seln_qty")),
+                "book_hour": ob.get("aspr_acpt_hour"),
+                "ask": [[_f(ob.get(f"askp{i}")), _f(ob.get(f"askp_rsqn{i}"))] for i in range(1, 11)],
+                "bid": [[_f(ob.get(f"bidp{i}")), _f(ob.get(f"bidp_rsqn{i}"))] for i in range(1, 11)],
+                "ask_tot": _f(ob.get("total_askp_rsqn")), "bid_tot": _f(ob.get("total_bidp_rsqn")),
+            })
+    finally:
+        if broker is None:
+            b.close()
+    p = _path(f"{now:%Y-%m-%d}", "_0905_min.jsonl")
+    with p.open("a", encoding="utf-8") as fp:
+        fp.write(json.dumps({"at": f"{now:%H:%M:%S}", "rows": recs}, ensure_ascii=False) + "\n")
+    return len(recs)
+
+
+# ── 3) 장 마감 후 ───────────────────────────────────────────────────
+def attach_post(now: datetime, broker=None) -> int:
+    day = f"{now:%Y-%m-%d}"
+    p = _path(day)
+    snap = _load_json(p)
+    if not snap:
+        return 0
+    codes = sorted({m["code"] for ms in (snap.get("selected_members") or {}).values() for m in ms})
+    from stock_bot.broker import KISBroker
+    b = broker or KISBroker()
+    post: dict[str, dict] = {}
+    try:
+        for c in codes:
+            J = {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": c}
+            tic = (_get(b, "inquire-time-itemconclusion", "FHPST01060000",
+                        {**J, "FID_INPUT_HOUR_1": "090500"}).get("output2") or [])
+            t0 = next((r for r in tic if str(r.get("stck_cntg_hour", "")) <= "090500"), tic[0] if tic else {})
+            bars = (_get(b, "inquire-time-dailychartprice", "FHKST03010230",
+                         {**J, "FID_INPUT_HOUR_1": "110000", "FID_INPUT_DATE_1": now.strftime("%Y%m%d"),
+                          "FID_PW_DATA_INCU_YN": "N", "FID_FAKE_TICK_INCU_YN": ""}).get("output2") or [])
+            bars = [r for r in bars if r.get("stck_bsop_date") == now.strftime("%Y%m%d")]
+            pr = _one(_get(b, "inquire-price", "FHKST01010100", J).get("output"))
+            post[c] = {
+                "t0905": {"hour": t0.get("stck_cntg_hour"), "px": _f(t0.get("stck_prpr")),
+                          "ask1": _f(t0.get("askp")), "bid1": _f(t0.get("bidp")),
+                          "cttr": _f(t0.get("tday_rltv")), "acml_vol": _f(t0.get("acml_vol"))},
+                "m1": [[r.get("stck_cntg_hour", "")[:4], _f(r.get("stck_oprc")), _f(r.get("stck_hgpr")),
+                        _f(r.get("stck_lwpr")), _f(r.get("stck_prpr")), _f(r.get("cntg_vol")),
+                        _f(r.get("acml_tr_pbmn"))] for r in reversed(bars)],
+                "close": _f(pr.get("stck_prpr")), "close_chg": _f(pr.get("prdy_ctrt")),
+            }
+    finally:
+        if broker is None:
+            b.close()
+    snap["post"] = post
+    snap["post_at"] = f"{now:%H:%M:%S}"
+    p.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+    return len(post)
+
+
+if __name__ == "__main__":  # 수동 확인: python -m stock_bot.live.leader_0905 [snap|poll|post]
+    import sys
+    from zoneinfo import ZoneInfo
+    _now = datetime.now(tz=ZoneInfo("Asia/Seoul"))
+    mode = sys.argv[1] if len(sys.argv) > 1 else "snap"
+    if mode == "snap":
+        s = snapshot(_now)
+        print("took", s["took_sec"], "themes", s["themes_seen"])
+        for k, v in s["selections"].items():
+            print(k, (v or {}).get("name"), (v or {}).get("avg_chg"), (v or {}).get("val_eok"))
+        print("strong", len(s["strong"]), "poll", len(s["poll_codes"]))
+    elif mode == "poll":
+        print(poll_minute(_now))
+    else:
+        print(attach_post(_now))

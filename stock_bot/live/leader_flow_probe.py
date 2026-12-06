@@ -33,7 +33,16 @@ _KST = ZoneInfo("Asia/Seoul")
 _ROOT = Path(__file__).resolve().parents[2]
 _DIR = _ROOT / "data" / "leader_picks"
 _Q = "/uapi/domestic-stock/v1/quotations/"
-_GAP = 1.0
+_GAP = 1.0  # 모의 키(1/s) 기준
+
+
+def _gap() -> float:
+    """실전 시세 채널이면 채널 게이트(15/s)가 한도를 지키므로 0.1초, 모의면 1초."""
+    try:
+        from stock_bot.broker.kis import quote_channel
+        return 0.1 if quote_channel() is not None else _GAP
+    except Exception:
+        return _GAP
 
 
 def _flow_path(date: str) -> Path:
@@ -54,7 +63,7 @@ def _get(broker, path: str, tr: str, params: dict, label: str) -> dict:
         logger.debug("flow_probe {} 실패: {}", label, exc)
         return {}
     finally:
-        time.sleep(_GAP)
+        time.sleep(_gap())
     if str(j.get("rt_cd")) != "0":
         logger.debug("flow_probe {} rt_cd={} {}", label, j.get("rt_cd"), j.get("msg1"))
         return {}

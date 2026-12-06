@@ -164,7 +164,9 @@ def run_leader() -> None:
                 ["--prefetch-avgval", "--prefetch-fetch-n", "600"])
         cmd += ["--prefetch-min-cap-eok", str(float(settings.leader_sel_min_cap_eok))]
         if not sectors_only:
-            cmd += ["--prefetch-pace-sec", "1.0"]
+            # 실전 시세 채널이면 채널 게이트(15/s)가 한도를 지키므로 간격을 줄인다. 모의면 1/s 유지.
+            from stock_bot.broker.kis import quote_channel
+            cmd += ["--prefetch-pace-sec", "0.1" if quote_channel() is not None else "1.0"]
         try:
             r = subprocess.run(
                 cmd, capture_output=True, text=True,
@@ -297,6 +299,36 @@ def run_leader() -> None:
         misfire_grace_time=300,
     )
     logger.info("public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)")
+
+    # ── 09:05 대장 섹터 관측 (2026-12-07, 관측 전용 — 매매·09:30 선별 비간섭) ──
+    # 09:05 스냅샷(섹터 기준 5종) → 09:06~09:40 매분 수급·호가 → 15:50 체결강도·1분봉.
+    # 시세는 실전 시세 전용 채널(KIS_QUOTE_ENV=real)로 나간다. 상세: leader_0905.py
+    def _leader_0905(stage: str):
+        now = datetime.now(tz=_KST)
+        if not _is_trading_day(now):
+            return
+        try:
+            from stock_bot.live import leader_0905 as L
+            if stage == "snap":
+                L.record_snapshot(now)
+            elif stage == "poll":
+                L.poll_minute(now)
+            else:
+                n = L.attach_post(now)
+                logger.info("0905 장 마감 후 체결강도·1분봉 첨부 {}종목", n)
+        except Exception as e:
+            logger.warning("0905 {} 실패(무시): {}", stage, e)
+
+    scheduler.add_job(_leader_0905, CronTrigger(day_of_week="mon-fri", hour=9, minute=5, second=3),
+                      args=["snap"], id="leader_0905_snap", max_instances=1, coalesce=True,
+                      misfire_grace_time=120)
+    scheduler.add_job(_leader_0905, CronTrigger(day_of_week="mon-fri", hour=9, minute="6-40", second=5),
+                      args=["poll"], id="leader_0905_poll", max_instances=1, coalesce=True,
+                      misfire_grace_time=40)
+    scheduler.add_job(_leader_0905, CronTrigger(day_of_week="mon-fri", hour=15, minute=50),
+                      args=["post"], id="leader_0905_post", max_instances=1, coalesce=True,
+                      misfire_grace_time=1800)
+    logger.info("0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)")
 
     # ── 부팅 직후 캐시 백필 1회 (2026-08-19) ─────────────────────────────
     # 재시작·초기화(볼륨 리셋, 캐시 파일 삭제) 후에는 avgval/업종 디스크 캐시가

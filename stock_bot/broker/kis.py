@@ -45,6 +45,8 @@ class OrderRejectedError(RuntimeError):
 #     /trading/ 아래라 원천 차단). POST 메서드는 토큰 발급 외에 아예 없다.
 #   - 계좌번호(CANO/ACNT_PRDT_CD) 파라미터가 섞이면 즉시 예외.
 #   - 실전 계좌번호는 설정 어디에도 없다 → 설령 우회해도 주문 요청을 만들 수 없다.
+_QC_DOWN_UNTIL = 0.0  # 실전 시세 채널 장애 시 이 시각(monotonic)까지 모의로 조회
+
 _QUOTE_PREFIXES = (
     "/uapi/domestic-stock/v1/quotations/",
     "/uapi/domestic-stock/v1/ranking/",
@@ -433,10 +435,39 @@ class KISBroker:
         """KIS GET + 5xx 지수백오프 재시도. 모의서버의 간헐적 500 을 흡수.
 
         재시도마다 게이트(_throttle)를 다시 통과해 재시도 폭주도 억제한다.
+
+        시세 경로는 실전 시세 전용 채널(설정 시)로 먼저 보낸다. 실전 쪽이 장애(망·5xx·토큰)면
+        같은 요청을 모의 키로 한 번만 다시 보내고, 60초간은 모의로 바로 간다.
+        한 요청은 항상 한 키로만 나간다(두 키 동시 호출·중복 없음). 주문·계좌 경로는 채널을 절대 안 탄다.
         """
-        last_exc: Exception | None = None
-        # 시세 경로면 실전 시세 전용 채널(설정 시)로. 주문·계좌 경로는 절대 안 간다.
+        global _QC_DOWN_UNTIL
         qc = quote_channel() if _is_quote_path(path) else None
+        if qc is None or time.monotonic() < _QC_DOWN_UNTIL:
+            return self._get_loop(path, tr_id, params, label=label, attempts=attempts,
+                                  priority=priority, qc=None)
+        try:
+            return self._get_loop(path, tr_id, params, label=label, attempts=min(attempts, 2),
+                                  priority=priority, qc=qc)
+        except PermissionError:
+            raise  # 채널 안전장치 위반은 코드 버그 — 폴백으로 가리지 않는다
+        except httpx.HTTPStatusError as exc:
+            code = exc.response.status_code
+            if code < 500 and code not in (401, 403, 429):
+                raise  # 요청 자체 문제(파라미터 등)는 모의로 보내도 같다
+            err: Exception = exc
+        except Exception as exc:  # 망·타임아웃·토큰 발급 실패 등
+            err = exc
+        _QC_DOWN_UNTIL = time.monotonic() + 60.0
+        logger.warning("실전 시세 채널 실패 → 60초간 모의 키로 조회: {} ({})",
+                       label or path, type(err).__name__)
+        return self._get_loop(path, tr_id, params, label=label, attempts=attempts,
+                              priority=priority, qc=None)
+
+    def _get_loop(
+        self, path: str, tr_id: str, params: dict[str, Any], *, label: str,
+        attempts: int, priority: bool, qc: "RealQuoteChannel | None",
+    ) -> httpx.Response:
+        last_exc: Exception | None = None
         for attempt in range(attempts):
             try:
                 if qc is not None:

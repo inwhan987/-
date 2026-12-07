@@ -142,6 +142,8 @@ class RealQuoteChannel:
         self._token_expires_at = 0.0
         self._lock = threading.Lock()
         self._last_ts = 0.0
+        self._wait_lock = threading.Lock()
+        self._waiting = 0  # 이 프로세스에서 실전 게이트에 줄 선 스레드 수
         self._gate_fd: int | None = None
         if fcntl is not None and os.path.isdir("/app/data"):
             try:
@@ -244,8 +246,30 @@ class RealQuoteChannel:
             return False
         return self._last_ts + gap > time.monotonic()
 
+    def queue_wait(self) -> float:
+        """이 프로세스에서 지금 실전 게이트에 줄 서면 대략 몇 초 뒤 나가나(엿보기, 추정)."""
+        gap = 1.0 / self._rps
+        try:
+            if self._gate_fd is not None:
+                raw = os.pread(self._gate_fd, 64, 0).strip()
+                head = (float(raw) if raw else 0.0) + gap - time.time()
+            else:
+                head = self._last_ts + gap - time.monotonic()
+        except (OSError, ValueError):
+            head = 0.0
+        return max(0.0, head) + self._waiting * gap
+
     def _throttle(self) -> None:
         gap = 1.0 / self._shared_rps()
+        with self._wait_lock:
+            self._waiting += 1
+        try:
+            self._throttle_inner(gap)
+        finally:
+            with self._wait_lock:
+                self._waiting -= 1
+
+    def _throttle_inner(self, gap: float) -> None:
         with self._lock:
             if self._gate_fd is not None:
                 try:
@@ -549,6 +573,20 @@ class KISBroker:
                 self._throttle_busy = False
                 self._req_cond.notify_all()
 
+    def _paper_wait(self) -> float | None:
+        """모의 게이트가 몇 초 뒤 비나(엿보기). 같은 프로세스에서 대기·우선 호출 중이면 None."""
+        if self._throttle_busy or self._priority_waiting > 0:
+            return None
+        min_idle = 1.0 / max(0.1, settings.kis_rate_limit) + 0.05
+        try:
+            fd = self._gate_fd
+            if fd is not None:
+                raw = os.pread(fd, 64, 0).strip()
+                return max(0.0, (float(raw) if raw else 0.0) + min_idle - time.time())
+        except (OSError, ValueError):
+            return None
+        return max(0.0, self._last_req_ts + min_idle - time.monotonic())
+
     def _try_paper_slot(self, min_idle: float | None = None) -> bool:
         """모의 키 게이트가 min_idle 초 이상 비어 있으면 그 자리를 잡고 True (기다리지 않음).
 
@@ -660,8 +698,17 @@ class KISBroker:
         # 나눠 쓰기: 실전 게이트가 붐비고 모의 게이트가 2초 이상 비어 있으면 이 요청은 모의 키로.
         # 청산용 우선 조회(priority)는 항상 실전(빠른 쪽). 모의 쪽 실패 시 아래 실전 경로로 계속.
         # (모의 도메인 클라이언트일 때만 — 스윙 DataBroker(real) 같은 하위 클래스는 제외)
+        # 실전 줄이 모의 빈자리보다 길면 모의 빈자리까지 기다렸다 모의로 보낸다
+        # (예전엔 '지금 당장 비었을 때'만 써서 스레드가 실전 줄에 묶이면 모의 1/s 를 60%만 썼다).
+        pw = None
         if (not priority and "openapivts" in self.base_url and paper_quote_share()
-                and qc.busy() and self._try_paper_slot()):
+                and qc.busy()):
+            pw = self._paper_wait()
+            if pw is not None and pw > qc.queue_wait():
+                pw = None
+            elif pw:
+                time.sleep(pw)
+        if pw is not None and self._try_paper_slot():
             try:
                 resp = self._client.get(path, headers=self._headers(tr_id), params=params)
                 resp.raise_for_status()

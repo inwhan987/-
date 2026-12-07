@@ -1,0 +1,1001 @@
+2026-12-07 00:01:50.485 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:01:51.582 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:01:51.586 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:01:51.591 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:01:51.593 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:01:51.596 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:01:51.598 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:01:51.600 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:02:40.984 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:03:10.330 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:01] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204 덮어씀: 코스피 15.79→24.46조 · 코스닥 5.50→6.97조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+  · … 이전 66일 생략
+2026-12-07 00:03:10.355 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:03:10.359 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:03:10.363 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:03:10.365 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:03:10.367 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:03:10.462 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:341 - leader 캐시 부팅 백필 시작: avgval(오늘자) 0건 · 업종 1404건 → avgval+업종 실행
+2026-12-07 00:14:44.896 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:14:46.079 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:14:46.083 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:14:46.087 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:14:46.090 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:14:46.093 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:14:46.095 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:14:46.097 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:15:49.807 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:15:50.864 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:15:50.868 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:15:50.872 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:15:50.875 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:15:50.879 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:15:50.881 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:15:50.883 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:16:39.147 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:17:05.306 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:15] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:17:05.336 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:17:05.342 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:17:05.347 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:17:05.351 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:17:05.355 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:17:05.493 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:19:50.108 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:19:52.165 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:19:52.179 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:19:52.184 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:19:52.187 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:19:52.191 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:19:52.194 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:19:52.196 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:21:18.930 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:21:50.831 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:19] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:21:50.859 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:21:50.863 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:21:50.868 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:21:50.871 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:21:50.874 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:21:50.976 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:24:49.866 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:24:50.870 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:24:50.875 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:24:50.879 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:24:50.883 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:24:50.887 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:24:50.890 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:24:50.892 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:25:39.694 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:26:07.154 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:24] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:26:07.197 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:26:07.202 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:26:07.208 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:26:07.211 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:26:07.215 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:26:07.363 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:28:16.957 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:28:20.028 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:28:20.062 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:28:20.070 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:28:20.077 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:28:20.081 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:28:20.084 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:28:20.091 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:29:19.805 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:29:48.802 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:28] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:29:48.818 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:29:48.822 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:29:48.825 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:29:48.827 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:29:48.830 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:29:48.920 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:34:56.750 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:34:57.916 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:34:57.919 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:34:57.922 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:34:57.925 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:34:57.927 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:34:57.929 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:34:57.932 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:35:54.402 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:36:24.086 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:34] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:36:24.104 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:36:24.108 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:36:24.112 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:36:24.114 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:36:24.117 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:36:24.193 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:38:07.731 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:38:11.954 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:38:11.963 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:38:11.971 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:38:11.974 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:38:11.981 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:38:11.985 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:38:11.989 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:39:02.295 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:39:38.057 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:38] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:39:38.073 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:39:38.077 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:39:38.080 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:39:38.083 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:39:38.085 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:39:38.167 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:42:18.344 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:42:19.478 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:42:19.482 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:42:19.487 | INFO     | stock_bot.live.leader_runner:run_leader:212 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:42:19.490 | INFO     | stock_bot.live.leader_runner:run_leader:272 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:42:19.493 | INFO     | stock_bot.live.leader_runner:run_leader:299 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:42:19.496 | INFO     | stock_bot.live.leader_runner:run_leader:359 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:42:19.498 | INFO     | stock_bot.live.leader_runner:run_leader:366 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:43:09.567 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:43:38.465 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:42] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:43:38.505 | INFO     | stock_bot.live.leader_runner:run_leader:501 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:43:38.509 | INFO     | stock_bot.live.leader_runner:run_leader:674 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:43:38.515 | INFO     | stock_bot.live.leader_runner:run_leader:698 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:43:38.518 | INFO     | stock_bot.live.leader_runner:run_leader:725 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:43:38.521 | INFO     | stock_bot.live.leader_runner:run_leader:760 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:43:38.685 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:338 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:51:56.275 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:51:57.542 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:51:57.546 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:51:57.549 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:51:57.552 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:51:57.556 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:51:57.576 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 00:51:57.578 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:51:57.580 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:52:49.515 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:53:20.041 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:51] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:53:20.061 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:53:20.065 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:53:20.069 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:53:20.072 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:53:20.075 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:53:20.166 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 00:55:12.872 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 00:55:14.622 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 00:55:14.625 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 00:55:14.629 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 00:55:14.631 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 00:55:14.634 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 00:55:14.657 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 00:55:14.660 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 00:55:14.662 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 00:56:05.830 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 00:56:35.518 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [00:55] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 00:56:35.552 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 00:56:35.558 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 00:56:35.564 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 00:56:35.568 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 00:56:35.571 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 00:56:35.685 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:00:09.686 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:00:10.839 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:00:10.843 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:00:10.847 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:00:10.850 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:00:10.853 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:00:10.872 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:00:10.874 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:00:10.875 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:01:11.846 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:01:40.554 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:00] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:01:40.575 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:01:40.578 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:01:40.583 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:01:40.586 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:01:40.589 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:01:40.690 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:09:45.707 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:09:46.776 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:09:46.780 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:09:46.782 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:09:46.785 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:09:46.788 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:09:46.806 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:09:46.808 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:09:46.809 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:10:42.874 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:11:14.036 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:09] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:11:14.063 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:11:14.067 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:11:14.071 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:11:14.074 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:11:14.077 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:11:14.188 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:14:45.016 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:14:46.354 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:14:46.358 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:14:46.363 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:14:46.368 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:14:46.373 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:14:46.389 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:14:46.391 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:14:46.393 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:15:39.196 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:16:06.553 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:14] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:16:06.581 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:16:06.585 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:16:06.591 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:16:06.593 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:16:06.596 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:16:06.715 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:23:13.655 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:23:15.628 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:23:15.632 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:23:15.636 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:23:15.638 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:23:15.642 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:23:15.662 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:23:15.664 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:23:15.665 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:24:06.861 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:25:24.099 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:25:25.333 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:25:25.337 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:25:25.340 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:25:25.343 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:25:25.346 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:25:25.369 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:25:25.371 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:25:25.372 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:26:18.708 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:27:06.745 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:27:08.800 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:27:08.804 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:27:08.808 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:27:08.811 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:27:08.813 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:27:08.833 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:27:08.835 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:27:08.837 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:28:03.182 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:28:38.554 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:27] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:28:38.582 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:28:38.586 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:28:38.591 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:28:38.594 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:28:38.597 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:28:38.704 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:43:53.900 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:43:54.951 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:43:54.954 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:43:54.956 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:43:54.959 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:43:54.962 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:43:54.978 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:43:54.980 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:43:54.981 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:44:45.732 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:45:29.444 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:43] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:45:29.486 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:45:29.491 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:45:29.498 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:45:29.502 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:45:29.505 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:45:29.653 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 01:54:33.950 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 01:54:34.930 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 01:54:34.933 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 01:54:34.936 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 01:54:34.938 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 01:54:34.940 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 01:54:34.963 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 01:54:34.965 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 01:54:34.966 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 01:55:24.758 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 01:55:51.982 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [01:54] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 01:55:52.006 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 01:55:52.009 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 01:55:52.014 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 01:55:52.016 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 01:55:52.019 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 01:55:52.123 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 02:00:15.755 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 02:00:17.427 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 02:00:17.434 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 02:00:17.438 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 02:00:17.441 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 02:00:17.444 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 02:00:17.459 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 02:00:17.461 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 02:00:17.463 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 02:01:07.509 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 02:01:38.223 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [02:00] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 02:01:38.244 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 02:01:38.249 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 02:01:38.255 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 02:01:38.258 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 02:01:38.261 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 02:01:38.369 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 08:30:26.998 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 08:53:41.826 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 08:53:42.980 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 08:53:42.989 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 08:53:42.992 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 08:53:42.994 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 08:53:42.997 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 08:53:43.015 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 08:53:43.017 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 08:53:43.019 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 08:54:34.772 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 08:54:59.708 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:53] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 70일 · KRX-only (요청 20일 · top 100)
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+    · 20261130: 코스피 24.23조 · 코스닥 5.47조
+  · … 이전 65일 생략
+2026-12-07 08:54:59.714 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 08:54:59.717 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 08:54:59.720 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 08:54:59.721 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 08:54:59.724 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 08:54:59.786 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 595건 · 업종 1404건
+2026-12-07 09:02:05.017 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:02] → 2026-12-07_public.jsonl
+2026-12-07 09:05:20.225 | INFO     | stock_bot.live.leader_0905:record_snapshot:168 - 0905 snapshot 17.1초: 테마 255 · c2_20=양자암호/양자컴퓨팅 c2_50=양자암호/양자컴퓨팅 c1_80=보안주(정보) · 강한종목 9 · 추적 30
+2026-12-07 09:06:05.126 | INFO     | stock_bot.broker.kis:quote_channel:355 - KIS 시세 조회: 실전 키 전용 채널 (3.0/s) · 주문·계좌는 모의 키
+2026-12-07 09:06:08.274 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:236 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 243 · 성공 240 · 실패 0 · 기존히트 0 · 소요 55초
+2026-12-07 09:07:05.174 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.5건/s · 초과 49건 · 설정 3.0/s
+2026-12-07 09:08:07.450 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 0.7건/s · 초과 7건 · 설정 3.0/s
+2026-12-07 09:09:08.383 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.6건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:10:08.930 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.6건/s · 초과 7건 · 설정 3.0/s
+2026-12-07 09:11:09.199 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.5건/s · 초과 48건 · 설정 3.0/s
+2026-12-07 09:12:09.803 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 1.5건/s · 초과 45건 · 설정 3.0/s
+2026-12-07 09:13:10.163 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.5건/s · 초과 47건 · 설정 3.0/s
+2026-12-07 09:14:10.461 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.5건/s · 초과 42건 · 설정 3.0/s
+2026-12-07 09:15:10.652 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.4건/s · 초과 41건 · 설정 3.0/s
+2026-12-07 09:16:12.209 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 0.4건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 09:17:14.061 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 0.5건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:18:14.373 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 0.8건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:19:14.860 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 6건 · 설정 3.0/s
+2026-12-07 09:20:15.308 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.3건/s · 초과 29건 · 설정 3.0/s
+2026-12-07 09:21:15.421 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 11건 · 설정 3.0/s
+2026-12-07 09:22:15.435 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.3건/s · 초과 38건 · 설정 3.0/s
+2026-12-07 09:23:17.002 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 1.2건/s · 초과 37건 · 설정 3.0/s
+2026-12-07 09:24:17.039 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.3건/s · 초과 32건 · 설정 3.0/s
+2026-12-07 09:25:21.852 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 8건 · 설정 3.0/s
+2026-12-07 09:26:24.039 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 1.1건/s · 초과 24건 · 설정 3.0/s
+2026-12-07 09:27:24.859 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.4건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:28:26.374 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 0.4건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:29:26.684 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 0.5건/s · 초과 4건 · 설정 3.0/s
+2026-12-07 09:30:29.848 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 63초: 성공 0.2건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 09:31:09.346 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:466 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 7.8s · 디스크캐시 로드 0.0s (avgval 1386 · trend 190 · theme 240 · sector 1404)
+  [시총 주입] 캐시 2562종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [053300 한국정보인증] 종합점수 100.0점 (raw 0.839)  (상대순위)
+     거래대금 0.73×50%  |  등락률 0.76×11%  |  회전율 1.00×17%  |  급증배수 1.00×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 12
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.256 (pick 0.128/0.500) → raw 51억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 32,193억 / 완결20일avg162,774억×frac0.08=12,810억 = raw2.513→1.500 | KOSDAQ kosdaq 오늘 16,897억 / 완결20일avg43,886억×frac0.08=3,454억 = raw4.893→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총16 → 거래대금87 → 등락85 → 평소대비0
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **한국정보인증** (053300)  +24.1%  거래대금 1736억  평소대비 86.0x
+　　　섹터: 보안주(정보) · 섹터점수 100.0점 · 종목점수 100.0점 (상승 5종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 보안주(정보)**
+　　✅ 한국정보인증(053300) +24.1% · 거래대금1,736억 · 평소×86.0 [점수:100.0점]
+　　⚖️ 지니언스(263860) +11.2% · 거래대금1,453억 · 평소×8.9 — 스톡봇과 겹침(점유락: 먼저 잡는 봇)
+　　✅ 아톤(158430) +15.4% · 거래대금655억 · 평소×12.3 [점수:95.0점]
+
+**🔥 핫섹터**
+• 보안주(정보)  상승 5종목  Top3평균 +20.0%  Top3거래대금 2512억
+　　한국정보인증(+24.1%), 윈스테크넷(+20.4%), 아톤(+15.4%), 지니언스(+11.2%), 아이씨티케이(+5.0%)
+  [단계별 소요] 합계 26.4s = 랭킹수집 0.6s · 시총주입 0.0s · 테마목록 0.3s · 자격판정 13.9s · 업종라벨 0.0s · 테마집계 5.8s · 선정 0.0s · 출력·저장 5.7s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 69.3s · 정시~완료 69.3s
+2026-12-07 09:31:09.377 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-07 바스켓 한국정보인증(053300), 지니언스(263860), 아톤(158430) [섹터 보안주(정보)] (선별 09:30, 60%룰 종목점수 기준 77.4점 / raw 0.503)
+2026-12-07 09:31:12.514 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 053300 한국정보인증 선별 전 5분봉 최대 몸통 +4.5%
+2026-12-07 09:31:15.204 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 263860 지니언스 선별 전 5분봉 최대 몸통 +6.3%
+2026-12-07 09:31:15.207 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 263860 지니언스 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +6.3% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-07 09:31:17.538 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 158430 아톤 선별 전 5분봉 최대 몸통 +6.9%
+2026-12-07 09:31:17.543 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 158430 아톤 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +6.9% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-07 09:31:30.018 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 0.6건/s · 초과 14건 · 설정 3.0/s
+2026-12-07 09:31:41.821 | INFO     | stock_bot.live.leader_flow_probe:snapshot:141 - flow_probe: 2026-12-07 1등 섹터 보안주(정보) 3종목 기록 (24초) — 한국정보인증 체결강도 121.11 잔량비 0.335 프로그램 -333642530.0 외국계 42358.0 · 지니언스 체결강도 113.26 잔량비 0.727 프로그램 7420943700.0 외국계 0.0 · 아톤 체결강도 110.1 잔량비 2.764 프로그램 2120807910.0 외국계 0.0
+2026-12-07 09:32:04.423 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:32] → 2026-12-07_public.jsonl
+2026-12-07 09:32:31.385 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.5건/s · 초과 5건 · 설정 3.0/s
+2026-12-07 09:33:04.945 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0930 · VWAP 9,716 · 저가 10,390 — 아직 VWAP 미터치
+2026-12-07 09:34:05.150 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 94초: 성공 0.3건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:35:05.800 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 1.4건/s · 초과 45건 · 설정 3.0/s
+2026-12-07 09:36:00.241 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0933 · VWAP 9,829 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 09:36:08.875 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 63초: 성공 1.1건/s · 초과 29건 · 설정 3.0/s
+2026-12-07 09:37:12.889 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 64초: 성공 0.5건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:38:13.540 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.6건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 09:39:00.184 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0936 · VWAP 9,850 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 09:39:14.134 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 61초: 성공 0.8건/s · 초과 15건 · 설정 3.0/s
+2026-12-07 09:40:14.259 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 60초: 성공 1.4건/s · 초과 49건 · 설정 3.0/s
+2026-12-07 09:40:50.827 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0)
+      보안주(정보): 1등 지니언스 · 2등 한컴위드 · 3등 아톤 — 기록 전용(전환 매수 OFF)
+2026-12-07 09:41:15.927 | INFO     | stock_bot.broker.kis:get:281 - 실전 시세 최근 62초: 성공 1.0건/s · 초과 22건 · 설정 3.0/s
+2026-12-07 09:42:00.246 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0939 · VWAP 9,912 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 09:43:01.007 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 09:43:02.288 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 09:43:02.291 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 09:43:02.293 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 09:43:02.295 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 09:43:02.298 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 09:43:02.310 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 09:43:02.312 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 09:43:02.313 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 09:43:51.707 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 09:44:21.846 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [09:43] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 71일 · KRX-only (요청 20일 · top 100)
+    · 20261207: 코스피 3.76조 · 코스닥 1.96조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+  · … 이전 66일 생략
+2026-12-07 09:44:21.866 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 09:44:21.868 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 09:44:21.871 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 09:44:21.873 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 09:44:21.875 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 09:44:21.919 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:349 - leader 캐시 부팅 백필 스킵: 장중
+2026-12-07 09:45:00.045 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-07 바스켓 한국정보인증(053300), 지니언스(263860), 아톤(158430) [섹터 보안주(정보)] (선별 09:30, 60%룰 종목점수 기준 77.4점 / raw 0.503)
+2026-12-07 09:45:00.213 | INFO     | stock_bot.broker.kis:quote_channel:378 - KIS 시세 조회: 실전 키 전용 채널 (3.0/s) · 주문·계좌는 모의 키
+2026-12-07 09:45:02.881 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 053300 한국정보인증 선별 전 5분봉 최대 몸통 +4.5%
+2026-12-07 09:45:02.882 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0942 · VWAP 9,961 · 저가 10,470 — 아직 VWAP 미터치
+2026-12-07 09:45:49.341 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 09:48:00.109 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 09:48:00.239 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0945 · VWAP 9,976 · 저가 10,520 — 아직 VWAP 미터치
+2026-12-07 09:50:53.797 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 09:51:00.164 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 09:51:02.448 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0948 · VWAP 9,991 · 저가 10,600 — 아직 VWAP 미터치
+2026-12-07 09:54:00.097 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 09:54:00.468 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0951 · VWAP 10,017 · 저가 10,730 — 아직 VWAP 미터치
+2026-12-07 09:55:45.741 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 09:57:00.108 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 09:57:01.014 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0954 · VWAP 10,021 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:00:00.910 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 181초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:00:01.725 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 0957 · VWAP 10,059 · 저가 10,630 — 아직 VWAP 미터치
+2026-12-07 10:01:18.043 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:02:04.764 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:02] → 2026-12-07_public.jsonl
+2026-12-07 10:03:00.139 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:03:00.316 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1000 · VWAP 10,066 · 저가 10,630 — 아직 VWAP 미터치
+2026-12-07 10:05:46.718 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:06:00.084 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 10:06:00.231 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1003 · VWAP 10,083 · 저가 10,550 — 아직 VWAP 미터치
+2026-12-07 10:09:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:09:00.705 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1006 · VWAP 10,096 · 저가 10,760 — 아직 VWAP 미터치
+2026-12-07 10:10:51.356 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(99.4 신규)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:12:00.117 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 10:12:00.457 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1009 · VWAP 10,097 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:15:00.106 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 10:15:00.458 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1012 · VWAP 10,099 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:15:56.589 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 아톤(2등→1등) · 2등 한컴위드(3등→2등) · 3등 엑스게이트(신규) | 빠짐: 지니언스
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:18:00.095 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:18:00.251 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1015 · VWAP 10,099 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:20:48.733 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 아톤 · 2등 한컴위드 · 3등 엑스게이트
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 폴라리스오피스(3등→2등) · 3등 삼성에스디에스(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-07 10:21:00.133 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 10:21:02.055 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1018 · VWAP 10,100 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:24:00.308 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:24:00.438 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1021 · VWAP 10,100 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:25:43.511 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:25] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 아톤 · 2등 한컴위드 · 3등 엑스게이트
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스(3등→2등) · 3등 폴라리스오피스(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-07 10:27:00.084 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 10:27:01.383 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1024 · VWAP 10,100 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:30:00.125 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:30:01.029 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1027 · VWAP 10,101 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:30:44.966 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:30] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 아톤 · 2등 한컴위드 · 3등 엑스게이트
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:32:05.122 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:32] → 2026-12-07_public.jsonl
+2026-12-07 10:33:00.101 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:33:02.199 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1030 · VWAP 10,101 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:35:58.966 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:35] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스(신규) · 2등 아톤(1등→2등) · 3등 한컴위드(2등→3등) | 빠짐: 엑스게이트
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:36:00.079 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:36:00.195 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1033 · VWAP 10,119 · 저가 10,735 — 아직 VWAP 미터치
+2026-12-07 10:39:00.141 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:39:00.279 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1036 · VWAP 10,126 · 저가 10,760 — 아직 VWAP 미터치
+2026-12-07 10:40:47.418 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:42:00.095 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 10:42:03.183 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1039 · VWAP 10,127 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:45:00.135 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:45:01.264 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1042 · VWAP 10,142 · 저가 10,840 — 아직 VWAP 미터치
+2026-12-07 10:45:44.930 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩(신규) | 빠짐: 폴라리스오피스 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:48:00.111 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:48:00.256 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1045 · VWAP 10,152 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:50:43.668 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 한컴위드(3등→2등) · 3등 윈스테크넷(신규) | 빠짐: 아톤
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:51:00.116 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 10:51:02.659 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1048 · VWAP 10,153 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:54:00.106 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:54:01.507 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1051 · VWAP 10,153 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 10:55:43.580 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤(신규) · 3등 한컴위드(2등→3등) | 빠짐: 윈스테크넷
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 10:57:00.110 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 10:57:01.050 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1054 · VWAP 10,153 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:00:00.124 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 11:00:00.866 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1057 · VWAP 10,153 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:00:43.355 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:02:04.596 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:02] → 2026-12-07_public.jsonl
+2026-12-07 11:03:00.092 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 11:03:01.581 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1100 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:05:42.173 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:06:00.120 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:06:00.351 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1103 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:09:00.093 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 11:09:00.227 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1106 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:10:43.432 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:12:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 11:12:00.519 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1109 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:15:00.362 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 11:15:00.845 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1112 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:15:42.266 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:18:00.105 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 11:18:01.374 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1115 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:20:41.896 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:21:00.098 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:21:03.022 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1118 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:24:00.098 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:24:02.107 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1121 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:25:42.076 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:27:00.100 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:27:00.259 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1124 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:30:00.430 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 11:30:00.932 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1127 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:30:41.964 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -) · 2위 클라우드 컴퓨팅(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드
+      클라우드 컴퓨팅: 1등 LG씨엔에스 · 2등 삼성에스디에스 · 3등 안랩 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:32:04.179 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:32] → 2026-12-07_public.jsonl
+2026-12-07 11:33:00.092 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 11:33:00.246 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1130 · VWAP 10,154 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:35:43.169 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+    섹터 이탈: 클라우드 컴퓨팅
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:36:00.100 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 11:36:00.809 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1133 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:39:00.121 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:39:01.920 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1136 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:40:43.144 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:42:00.103 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:42:01.717 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1139 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:45:00.110 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:45:00.841 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1142 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:45:43.065 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:48:00.094 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 11:48:01.831 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1145 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:50:43.133 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:51:00.072 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:51:03.560 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1148 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:54:00.439 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 11:54:02.145 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1151 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 11:55:45.814 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 11:57:00.327 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 11:57:01.652 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1154 · VWAP 10,155 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:00:00.186 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:00:00.839 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1157 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:00:42.546 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:02:04.337 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:02] → 2026-12-07_public.jsonl
+2026-12-07 12:03:00.117 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:03:02.557 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1200 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:05:41.777 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:06:00.088 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:06:02.147 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1203 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:09:00.092 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:09:00.527 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1206 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:10:43.219 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:12:00.090 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:12:00.499 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1209 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:15:00.127 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:15:00.831 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1212 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:15:44.116 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:18:00.151 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:18:00.610 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1215 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:20:47.910 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:20] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:21:00.105 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:21:05.534 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1218 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:24:00.091 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:24:02.388 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1221 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:25:43.076 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:25] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:27:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:27:02.248 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1224 · VWAP 10,156 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:30:00.145 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:30:01.182 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1227 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:30:43.388 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:30] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:32:06.919 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:32] → 2026-12-07_public.jsonl
+2026-12-07 12:33:00.086 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:33:02.201 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1230 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:35:41.995 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:35] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:36:00.095 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:36:00.304 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1233 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:39:00.090 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 12:39:03.521 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1236 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:40:42.039 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:40] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:42:00.089 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 12:42:00.250 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1239 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:45:00.152 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:45:00.511 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1242 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:45:43.361 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:48:00.092 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:48:00.278 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1245 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:50:42.334 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:50] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:51:00.097 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:51:00.625 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1248 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:54:00.086 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 12:54:00.259 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1251 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 12:55:41.839 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:55] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 지니언스 · 2등 아톤 · 3등 한컴위드 — 기록 전용(전환 매수 OFF)
+2026-12-07 12:57:00.301 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 12:57:01.338 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1254 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:00:00.159 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:00:00.493 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1257 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:00:42.995 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [13:00] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(100.0 -)
+      보안주(정보): 1등 아톤(2등→1등) · 2등 한컴위드(3등→2등) | 빠짐: 지니언스 — 기록 전용(전환 매수 OFF)
+2026-12-07 13:02:04.491 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:02] → 2026-12-07_public.jsonl
+2026-12-07 13:03:00.084 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:03:01.788 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1300 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:06:00.287 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:06:00.474 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1303 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:09:00.261 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:09:00.760 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1306 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:12:00.093 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:12:01.318 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1309 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:15:00.114 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:15:00.881 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1312 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:18:00.122 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:18:03.256 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1315 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:21:00.080 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:21:00.242 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1318 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:24:00.091 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 13:24:00.254 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1321 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:27:00.089 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 13:27:02.005 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1324 · VWAP 10,157 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:30:00.121 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:30:00.500 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1327 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:32:04.246 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:32] → 2026-12-07_public.jsonl
+2026-12-07 13:33:00.663 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 181초: 성공 0.0건/s · 초과 4건 · 설정 3.0/s
+2026-12-07 13:33:01.323 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1330 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:36:00.097 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 13:36:00.273 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1333 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:39:00.101 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:39:02.255 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1336 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:42:00.232 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:42:00.736 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1339 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:45:00.694 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:45:00.929 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1342 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:48:00.546 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:48:01.222 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1345 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:51:00.112 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 13:51:01.984 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1348 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:54:00.097 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 13:54:00.284 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1351 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 13:57:00.088 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 13:57:03.492 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1354 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:00:00.263 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:00:00.942 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1357 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:02:04.428 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:02] → 2026-12-07_public.jsonl
+2026-12-07 14:03:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 14:03:04.102 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1400 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:06:00.142 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:06:03.607 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1403 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:09:00.108 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:09:00.327 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1406 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:12:00.081 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 14:12:00.583 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1409 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:15:00.304 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 14:15:00.851 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1412 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:18:00.164 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 14:18:00.585 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1415 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:21:00.090 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 14:21:00.590 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1418 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:24:00.139 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 14:24:02.669 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1421 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:27:00.101 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:27:02.448 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1424 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:30:00.098 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:30:01.007 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1427 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:32:04.273 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:32] → 2026-12-07_public.jsonl
+2026-12-07 14:33:00.094 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 14:33:00.286 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1430 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:36:01.264 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 181초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 14:36:02.291 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1433 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:39:00.095 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 14:39:04.194 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1436 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:42:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:42:00.481 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1439 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:45:00.098 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 14:45:01.694 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1442 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:48:00.100 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 3.0/s
+2026-12-07 14:48:03.597 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1445 · VWAP 10,158 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:51:00.102 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:51:01.889 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1448 · VWAP 10,159 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:54:00.102 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 14:54:01.643 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 053300 한국정보인증 관망(vwap) — 확정봉 1451 · VWAP 10,159 · 저가 10,940 — 아직 VWAP 미터치
+2026-12-07 14:57:00.196 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:00:00.117 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:02:04.242 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:02] → 2026-12-07_public.jsonl
+2026-12-07 15:03:00.556 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 15:06:00.080 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 15:09:00.216 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:12:00.091 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:15:00.110 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:18:00.093 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 15:21:00.555 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:24:00.077 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s
+2026-12-07 15:27:00.087 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s
+2026-12-07 15:30:00.138 | INFO     | stock_bot.broker.kis:get:304 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s
+2026-12-07 15:32:04.838 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:32] → 2026-12-07_public.jsonl
+2026-12-07 15:32:59.564 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 15:33:00.709 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 15:33:00.713 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 15:33:00.715 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 15:33:00.719 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 15:33:00.721 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 15:33:00.735 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 15:33:00.737 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 15:33:00.738 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 15:33:48.892 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 15:34:14.713 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [15:33] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 71일 · KRX-only (요청 20일 · top 100)
+    · 20261207: 코스피 9.98조 · 코스닥 4.25조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+  · … 이전 66일 생략
+2026-12-07 15:34:14.723 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 15:34:14.725 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 15:34:14.727 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 15:34:14.729 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 15:34:14.730 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 15:34:14.785 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 609건 · 업종 1404건
+2026-12-07 15:40:00.200 | INFO     | stock_bot.broker.kis:quote_channel:384 - KIS 시세 조회: 실전 키 전용 채널 (3.0/s) · 주문·계좌는 모의 키
+2026-12-07 15:40:01.039 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:173 - flow_probe: 2026-12-07 추정가집계 3/3종목
+2026-12-07 15:40:12.553 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=149 왕복=0 llm=False (표본 부족 — 미리뷰 체결 0/1 · 당일 신호판정 2/8 — 팩트시트만)
+2026-12-07 15:50:01.545 | INFO     | stock_bot.broker.kis:get:307 - 실전 시세 최근 601초: 성공 0.0건/s · 초과 12건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-07 15:51:01.673 | INFO     | stock_bot.broker.kis:get:307 - 실전 시세 최근 60초: 성공 1.2건/s · 초과 32건 · 설정 3.0/s · 모의 나눠쓰기 0.4건/s(실패 2) · 합계 1.6건/s
+2026-12-07 15:52:02.180 | INFO     | stock_bot.broker.kis:get:307 - 실전 시세 최근 61초: 성공 1.3건/s · 초과 33건 · 설정 3.0/s · 모의 나눠쓰기 0.4건/s(실패 2) · 합계 1.6건/s
+2026-12-07 15:52:27.970 | INFO     | stock_bot.live.leader_runner:_leader_0905:318 - 0905 장 마감 후 체결강도·1분봉 첨부 75종목
+2026-12-07 16:02:11.308 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:02] → 2026-12-07_public.jsonl
+2026-12-07 16:32:27.906 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:32] → 2026-12-07_public.jsonl
+2026-12-07 16:34:46.935 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-07 16:34:48.436 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-07 16:34:48.440 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-07 16:34:48.442 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-07 16:34:48.445 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-07 16:34:48.447 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-07 16:34:49.738 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-07 16:34:49.740 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-07 16:34:49.742 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-07 16:35:47.250 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-07 → 거래일 (출처: exchange_calendars)
+2026-12-07 16:36:17.896 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [16:34] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 71일 · KRX-only (요청 20일 · top 100)
+    · 20261207: 코스피 9.98조 · 코스닥 4.25조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+    · 20261202: 코스피 16.90조 · 코스닥 4.74조
+    · 20261201: 코스피 18.45조 · 코스닥 5.19조
+  · … 이전 66일 생략
+2026-12-07 16:36:17.923 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-07 16:36:17.927 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-07 16:36:17.932 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-07 16:36:17.935 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-07 16:36:17.938 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-07 16:36:18.046 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 609건 · 업종 1404건
+2026-12-07 17:02:11.607 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:02] → 2026-12-07_public.jsonl
+2026-12-07 17:32:05.333 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:32] → 2026-12-07_public.jsonl
+2026-12-07 18:02:07.077 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:02] → 2026-12-07_public.jsonl
+2026-12-07 18:32:05.581 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:32] → 2026-12-07_public.jsonl
+2026-12-07 19:02:04.602 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:02] → 2026-12-07_public.jsonl
+2026-12-07 19:32:04.483 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:32] → 2026-12-07_public.jsonl

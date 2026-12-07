@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-07",
+  "selected_at": "13:00:37",
+  "session_fraction": 0.617,
+  "params": {
+    "rise_min": 5.0,
+    "hot_min": 3,
+    "vol_mult": 2.0,
+    "top": 100
+  },
+  "criteria": "유니버스 200 → 자격통과 8\n기준: 등락≥5% · 거래대금≥(KOSPI 398억 · KOSDAQ 500억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑\n거래대금 소스: anchor 200억@11:00 × time_scale 2.000 (pick 1.000/0.500) → raw 400억 · KOSPI×0.994→398억 · KOSDAQ×1.500→500억 [floor 80억 · cap 500억] ([유량 13:00] KOSPI kospi 오늘 99,813억 / 완결20일avg162,774억×frac0.62=100,427억 = raw0.994→0.994 | KOSDAQ kosdaq 오늘 42,511억 / 완결20일avg43,886억×frac0.62=27,077억 = raw1.570→1.500)\nfunnel 탈락(첫 관문에서만 카운트): 시총16 → 거래대금131 → 등락37 → 평소대비8",
+  "flow_ok": false,
+  "flow_tier": "OFF",
+  "leaders": [
+    {
+      "code": "158430",
+      "name": "아톤",
+      "sector": "보안주(정보)",
+      "change_pct": 22.66,
+      "price": 8660.0,
+      "value_won": 180310105085.0,
+      "vol_ratio": 4.33,
+      "sector_risers": 4,
+      "sector_score": 0.7691,
+      "stock_score": 0.7106,
+      "sector_score_100": 100.0,
+      "stock_score_100": 100.0,
+      "netbuy": 0.0,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "158430",
+          "name": "아톤",
+          "change_pct": 22.66,
+          "price": 8660.0,
+          "value_won": 180310105085.0,
+          "vol_ratio": 4.33,
+          "stock_score": 0.7106,
+          "stock_score_100": 100.0,
+          "score_parts": {
+            "lv": 0.739,
+            "nb": 0.5,
+            "chg": 0.707,
+            "to": 1.0,
+            "vr": 0.431,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 2,
+          "code": "054920",
+          "name": "한컴위드",
+          "change_pct": 18.47,
+          "price": 6990.0,
+          "value_won": 166437652680.0,
+          "vol_ratio": 6.72,
+          "stock_score": 0.7104,
+          "stock_score_100": 100.0,
+          "score_parts": {
+            "lv": 0.719,
+            "nb": 0.5,
+            "chg": 0.539,
+            "to": 1.0,
+            "vr": 0.56,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        }
+      ],
+      "daily_trend": {
+        "trend": "mixed",
+        "stacked": false,
+        "ma60_up": true,
+        "near_high60": true,
+        "close": 7140.0,
+        "ma20": 4921.5,
+        "ma60": 5242.8,
+        "ma120": 4788.9
+      }
+    }
+  ]
+}

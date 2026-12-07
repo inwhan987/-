@@ -14,6 +14,8 @@ KIS 일별분봉 FHKST03010230 은 모의에서 1년 전까지 받아진다(2026
   docker compose run -d --rm --name min1-backfill -w /app leader-bot sh -c \\
     "python -m stock_bot.live.kis_min1_backfill >> /app/data/research/min1_backfill.log 2>&1"
 옵션: --days 365 --top 10
+  --mode qual : 대장주 09:30 선별 재현용 보충 — 그날 자격 후보(일대금≥80억·고가≥+5%·시총≥700억) 중
+               아직 없는 종목만 받아 기존 날짜 파일에 덧붙인다(2026-12-07, 갭 테마 수집은 실제 바스켓의 46%만 포함).
 """
 from __future__ import annotations
 
@@ -82,11 +84,52 @@ def plan(days: int, top: int) -> list[tuple[str, list[str]]]:
     return out
 
 
+def _have_codes(d: str) -> set[str]:
+    p = _OUT / f"{d}.csv.gz"
+    if not p.exists():
+        return set()
+    with gzip.open(p, "rt", encoding="utf-8") as fp:
+        return {r["code"].zfill(6) for r in csv.DictReader(fp)}
+
+
+def plan_qual(days: int, min_val_eok: float = 80.0, rise: float = 5.0, min_cap_eok: float = 700.0
+              ) -> list[tuple[str, list[str]]]:
+    """대장주 09:30 선별 재현용 보충: 그날 09:30 자격(대금≥80억·등락≥5%·시총≥1000억)을 '통과할 수 있었던'
+    종목 = 일 거래대금≥80억 · 고가≥전일종가×1.05 · 시총≥700억(캐시 없으면 포함) 중 아직 안 받은 종목.
+    (09:30 가격은 그날 고가 이하이므로 필요조건. 시총은 현재 캐시라 여유를 둔다.)"""
+    caps = json.loads((_ROOT / "data" / "leader_mktcap_cache.json").read_text(encoding="utf-8")).get("caps", {})
+    since = (datetime.now(tz=_KST) - timedelta(days=days)).strftime("%Y-%m-%d")
+    lead = (datetime.now(tz=_KST) - timedelta(days=days + 10)).strftime("%Y-%m-%d")
+    out, prev = [], None
+    for f in sorted(_DAILY.glob("*.csv.gz")):
+        d = f.name[:10]
+        if d < lead:
+            continue
+        cur = {}
+        with gzip.open(f, "rt", encoding="utf-8") as fp:
+            for r in csv.DictReader(fp):
+                try:
+                    cur[r["code"].zfill(6)] = (float(r["high"]), float(r["close"]), float(r["value"]))
+                except (KeyError, ValueError):
+                    continue
+        if prev is not None and d >= since:
+            want = {c for c, (hi, _, val) in cur.items()
+                    if val >= min_val_eok * 1e8 and c in prev and prev[c][1] > 0 and hi >= prev[c][1] * (1 + rise / 100)
+                    and (caps.get(c, 0) == 0 or caps[c] >= min_cap_eok * 1e8)}
+            miss = sorted(want - _have_codes(d))
+            if miss:
+                out.append((d, miss))
+        prev = cur
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--workers", type=int, default=4, help="실전 채널일 때 동시 요청 수")
+    ap.add_argument("--mode", choices=("gap", "qual"), default="gap",
+                    help="gap=시가갭 상위 테마(없는 날만) · qual=대장주 09:30 자격 후보 보충(있는 날에 덧붙임)")
     a = ap.parse_args()
 
     from stock_bot.config.settings import settings
@@ -95,7 +138,10 @@ def main() -> None:
 
     _OUT.mkdir(parents=True, exist_ok=True)
     print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 일봉 읽어 대상 계산 중…", flush=True)
-    jobs = [(d, cs) for d, cs in plan(a.days, a.top) if not (_OUT / f"{d}.csv.gz").exists()]
+    if a.mode == "qual":
+        jobs = plan_qual(a.days)
+    else:
+        jobs = [(d, cs) for d, cs in plan(a.days, a.top) if not (_OUT / f"{d}.csv.gz").exists()]
     total = sum(len(cs) for _, cs in jobs)
     print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] 남은 {len(jobs)}일 / 종목-일 {total}", flush=True)
     b = KISBroker()
@@ -147,8 +193,17 @@ def main() -> None:
                 w.writerow([c, r.get("stck_cntg_hour", "")[:4], r.get("stck_oprc"), r.get("stck_hgpr"),
                             r.get("stck_lwpr"), r.get("stck_prpr"), r.get("cntg_vol"), r.get("acml_tr_pbmn")])
             ok += bool(rows)
-        with gzip.open(_OUT / f"{d}.csv.gz", "wt", encoding="utf-8") as fp:
-            fp.write(buf.getvalue())
+        body = buf.getvalue().replace("\r\n", "\n")
+        dst = _OUT / f"{d}.csv.gz"
+        if a.mode == "qual" and dst.exists():
+            # 기존 파일 뒤에 덧붙임(헤더 제외). 임시 파일로 쓴 뒤 교체 — 중간에 끊겨도 원본 보존.
+            with gzip.open(dst, "rt", encoding="utf-8") as fp:
+                old = fp.read()
+            body = old.rstrip("\r\n") + "\n" + body.split("\n", 1)[1]
+        tmp = dst.with_suffix(".tmp")
+        with gzip.open(tmp, "wt", encoding="utf-8") as fp:
+            fp.write(body)
+        tmp.replace(dst)
         done += len(codes)
         print(f"[{datetime.now(tz=_KST):%m-%d %H:%M}] {d} {ok}/{len(codes)}종목 · 누적 {done}/{total}", flush=True)
     print("완료", flush=True)

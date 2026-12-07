@@ -46,6 +46,8 @@ class OrderRejectedError(RuntimeError):
 #   - 계좌번호(CANO/ACNT_PRDT_CD) 파라미터가 섞이면 즉시 예외.
 #   - 실전 계좌번호는 설정 어디에도 없다 → 설령 우회해도 주문 요청을 만들 수 없다.
 _QC_DOWN_UNTIL = 0.0
+# 모의 키로 나눠 보낸 시세 조회 수(이 프로세스) — 실전 통계 줄에 같이 찍는다
+_SHARE_STAT = {"ok": 0, "fail": 0}
 # 웹 파라미터 저장 시 web 이 쓰는 실행 중 설정 파일 {"rps": 실전 상한, "paper_share": bool}.
 # 모든 컨테이너가 몇 초 안에 읽어 재시작 없이 반영한다.
 QUOTE_RUNTIME_PATH = "/app/data/.kis_quote_runtime.json"
@@ -301,9 +303,13 @@ class RealQuoteChannel:
                 with self._lock:
                     el = time.monotonic() - self._stat_t0
                     if el >= 60:
-                        logger.info("실전 시세 최근 {:.0f}초: 성공 {:.1f}건/s · 초과 {}건 · 설정 {:.1f}/s",
-                                    el, self._stat_ok / el, self._stat_over, self._rps)
+                        sh = _SHARE_STAT["ok"]
+                        logger.info("실전 시세 최근 {:.0f}초: 성공 {:.1f}건/s · 초과 {}건 · 설정 {:.1f}/s"
+                                    " · 모의 나눠쓰기 {:.1f}건/s(실패 {}) · 합계 {:.1f}건/s",
+                                    el, self._stat_ok / el, self._stat_over, self._rps,
+                                    sh / el, _SHARE_STAT["fail"], (self._stat_ok + sh) / el)
                         self._stat_t0, self._stat_ok, self._stat_over = time.monotonic(), 0, 0
+                        _SHARE_STAT["ok"] = _SHARE_STAT["fail"] = 0
             return resp
         return resp
 
@@ -659,9 +665,10 @@ class KISBroker:
             try:
                 resp = self._client.get(path, headers=self._headers(tr_id), params=params)
                 resp.raise_for_status()
+                _SHARE_STAT["ok"] += 1
                 return resp
             except Exception:
-                pass
+                _SHARE_STAT["fail"] += 1
         try:
             return self._get_loop(path, tr_id, params, label=label, attempts=min(attempts, 2),
                                   priority=priority, qc=qc)

@@ -141,6 +141,11 @@ def snapshot(now: datetime) -> dict:
     def brief(r: dict) -> dict:
         return {k: v for k, v in r.items() if k != "_m"}
     ranked = sorted(rows, key=lambda r: -r["avg_chg"])[:20]
+    try:
+        shadow = shadow_picks(mem)
+    except Exception as e:  # 관측 전용 — 실패해도 스냅샷은 남긴다
+        logger.warning("0905 shadow 실패: {}", e)
+        shadow = {}
     return {
         "date": f"{now:%Y-%m-%d}", "at": f"{now:%H:%M:%S}", "took_sec": round(time.time() - t0, 1),
         "themes_seen": len(rows),
@@ -149,7 +154,104 @@ def snapshot(now: datetime) -> dict:
         "selected_members": {no: r["_m"] for no, r in chosen.items()},
         "strong": [m["code"] for m in strong],
         "poll_codes": poll,
+        "shadow": shadow,
     }
+
+
+# ── 1-b) 그림자 규칙 (기록만 — 매매·선별 비간섭) ─────────────────────
+# 1년 09:05 소급(2026-12-07)에서 남은 후보. 워크포워드 미통과라 실측으로 검증한다.
+#   섹터: 아래 게이트 통과 종목이 hot개↑인 테마 → (자격수, 평균등락) 순 → 후보집합 50% 겹침 제거
+#         → 섹터점수 = 상위3 평균 × (0.65 + 0.35 × 평균/최대) 최대 (현행 leader_finder 와 같은 구조)
+#   섹터 안 순위: cur = 현행 가중치(대금.45 등락.10 회전.15 배수.20, 절대앵커)
+#                 noval = 같은 점수에서 대금 항목만 0 (09:05 5분 대금엔 현행 대금 눈금이 안 맞음)
+#   cap5000: cur 1등 시총이 5000억 미만이면 건너뜀(소급에서 1등<5000억은 두 조합 모두 음수)
+#   배수 vr = 09:05 누적대금 / (평소 하루대금 × 5/390), 회전율 = 누적대금 / 시총 × 100
+SHADOW_GATES = {
+    "G1": dict(rise=7.0, val=20.0, vr=7.0, maxchg=12.0, hot=4),
+    "G2": dict(rise=6.0, val=10.0, vr=7.0, maxchg=12.0, hot=5),
+}
+_W = {"val": 0.45 / 0.9, "chg": 0.10 / 0.9, "to": 0.15 / 0.9, "vr": 0.20 / 0.9}
+
+
+def _clip01(x: float) -> float:
+    return 0.0 if x < 0 else 1.0 if x > 1 else x
+
+
+def _parts(m: dict) -> dict:
+    import math
+    val = m["val_eok"] * 1e8
+    to = min(m["to"], 200.0)
+    return {"val": _clip01((math.log10(max(val, 1)) - 10) / 1.699),
+            "chg": _clip01((m["chg"] - 5) / 25),
+            "to": _clip01(to / 30),
+            "vr": _clip01(math.log10(max(m["vr5"], 1)) / math.log10(30))}
+
+
+def shadow_picks(mem: list) -> dict:
+    """mem: [(theme dict, members)] — snapshot 의 크롤 결과 그대로."""
+    frac = 5 / 390
+    avg = _load_json(_ROOT / "data" / "leader_avgval_cache.json")
+    stocks: dict[str, dict] = {}
+    themes: list[tuple[str, str, list[str]]] = []
+    for t, ms in mem:
+        codes = []
+        for m in ms:
+            c = m["code"]
+            if c not in stocks:
+                a = (avg.get(c) or {}).get("avg") or 0
+                cap = m.get("cap_eok") or 0
+                s = {"code": c, "name": m["name"], "chg": m["chg"], "px": m["px"], "val_eok": m["val_eok"],
+                     "cap_eok": cap, "vr5": (m["val_eok"] * 1e8 / (a * frac)) if a > 0 else 0.0,
+                     "to": (m["val_eok"] / cap * 100) if cap > 0 else 0.0}
+                p = _parts(s)
+                s["sc_cur"] = round(sum(_W[k] * p[k] for k in _W), 4)
+                s["sc_noval"] = round(sum(_W[k] * p[k] for k in _W if k != "val"), 4)
+                s["vr5"] = round(s["vr5"], 2); s["to"] = round(s["to"], 3)
+                stocks[c] = s
+            codes.append(c)
+        if len(codes) >= 2:
+            themes.append((t["no"], t["name"], codes))
+    out = {}
+    for g, P in SHADOW_GATES.items():
+        ok = {c for c, s in stocks.items()
+              if (s["cap_eok"] == 0 or s["cap_eok"] >= 1000) and s["val_eok"] >= P["val"]
+              and s["chg"] >= P["rise"] and s["vr5"] >= P["vr"]}
+        pool = []
+        for no, name, codes in themes:
+            memb = [c for c in codes if c in ok]
+            if len(memb) < P["hot"]:
+                continue
+            cand = [c for c in memb if stocks[c]["chg"] < P["maxchg"]]
+            pool.append((len(memb), sum(stocks[c]["chg"] for c in memb) / len(memb), no, name, memb, cand))
+        pool.sort(key=lambda z: (z[0], z[1]), reverse=True)
+        acc, seen = [], []
+        for n, ac, no, name, memb, cand in pool:
+            if not cand:
+                continue
+            cs = set(cand)
+            if any(len(cs & s) / min(len(cs), len(s)) >= 0.5 for s in seen):
+                continue
+            v = sorted((stocks[c]["sc_cur"] for c in memb), reverse=True)[:3]
+            mn, mx = sum(v) / len(v), max(v)
+            acc.append((mn * (0.65 + 0.35 * (mn / mx if mx > 0 else 1)), no, name, n, cand))
+            seen.append(cs)
+        if not acc:
+            out[g] = {"sector": None, "gate": P}
+            continue
+        acc.sort(key=lambda z: z[0], reverse=True)
+        ss, no, name, n, cand = acc[0]
+        by_cur = sorted(cand, key=lambda c: -stocks[c]["sc_cur"])
+        by_nov = sorted(cand, key=lambda c: -stocks[c]["sc_noval"])
+        top = stocks[by_cur[0]]
+        out[g] = {
+            "gate": P, "sector": {"no": no, "name": name, "score": round(ss, 4), "qual": n},
+            "runner_up": [{"no": z[1], "name": z[2], "score": round(z[0], 4)} for z in acc[1:3]],
+            "cands": [stocks[c] for c in by_cur],
+            "pick_cur": by_cur[0], "pick_cur2": by_cur[1] if len(by_cur) > 1 else None,
+            "pick_noval": by_nov[0],
+            "cap5000_skip": bool(0 < top["cap_eok"] < 5000),
+        }
+    return out
 
 
 def _safe_members(no: str) -> list[dict]:
@@ -169,7 +271,46 @@ def record_snapshot(now: datetime) -> Path:
                 snap["took_sec"], snap["themes_seen"],
                 (s.get("c2_20") or {}).get("name"), (s.get("c2_50") or {}).get("name"),
                 (s.get("c1_80") or {}).get("name"), len(snap["strong"]), len(snap["poll_codes"]))
+    for g, r in (snap.get("shadow") or {}).items():
+        sec = r.get("sector")
+        logger.info("0905 shadow {}: {} · 현행1등 {} · 대금제외1등 {} · 5000억건너뜀 {}",
+                    g, (sec or {}).get("name"), r.get("pick_cur"), r.get("pick_noval"), r.get("cap5000_skip"))
     return p
+
+
+def _shadow_codes(snap: dict) -> set[str]:
+    return {c for r in (snap.get("shadow") or {}).values()
+            for c in (r.get("pick_cur"), r.get("pick_cur2"), r.get("pick_noval")) if c}
+
+
+def _bar_close(m1: list, hhmm: str) -> float | None:
+    """m1 [[hhmm,o,h,l,c,...]] 에서 hhmm 이하 마지막 봉 종가."""
+    px = None
+    for r in m1:
+        if r[0] and r[0] <= hhmm and r[4]:
+            px = r[4]
+    return px
+
+
+def shadow_result(snap: dict) -> dict:
+    """그림자 픽 성적(09:05 크롤 가격 진입, 수수료·세금 0.23% 차감, 슬리피지 미반영)."""
+    post = snap.get("post") or {}
+    res = {}
+    for g, r in (snap.get("shadow") or {}).items():
+        cands = {s["code"]: s for s in r.get("cands") or []}
+        row = {}
+        for k in ("pick_cur", "pick_cur2", "pick_noval"):
+            c = r.get(k)
+            if not c or c not in cands or c not in post:
+                continue
+            e, pp = cands[c]["px"], post[c]
+            ret = lambda x: round((x / e - 1) * 100 - 0.23, 3) if (x and e) else None
+            row[k] = {"code": c, "name": cands[c]["name"], "entry": e,
+                      "r0930": ret(_bar_close(pp.get("m1") or [], "0930")),
+                      "r1100": ret(_bar_close(pp.get("m1") or [], "1100")),
+                      "rclose": ret(pp.get("close"))}
+        res[g] = {"cap5000_skip": r.get("cap5000_skip"), **row}
+    return res
 
 
 # ── 2) 09:06~09:40 매분 ─────────────────────────────────────────────
@@ -230,7 +371,8 @@ def attach_post(now: datetime, broker=None) -> int:
     snap = _load_json(p)
     if not snap:
         return 0
-    codes = sorted({m["code"] for ms in (snap.get("selected_members") or {}).values() for m in ms})
+    codes = sorted({m["code"] for ms in (snap.get("selected_members") or {}).values() for m in ms}
+                   | _shadow_codes(snap))
     from stock_bot.broker import KISBroker
     b = broker or KISBroker()
     post: dict[str, dict] = {}
@@ -259,6 +401,11 @@ def attach_post(now: datetime, broker=None) -> int:
             b.close()
     snap["post"] = post
     snap["post_at"] = f"{now:%H:%M:%S}"
+    try:
+        snap["shadow_result"] = shadow_result(snap)
+        logger.info("0905 shadow 결과: {}", snap["shadow_result"])
+    except Exception as e:
+        logger.warning("0905 shadow 결과 계산 실패: {}", e)
     p.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(post)
 

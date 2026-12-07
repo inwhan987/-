@@ -22,6 +22,17 @@ from loguru import logger
 
 from stock_bot.broker.kis import KISBroker
 from stock_bot.broker.kis_ws import MAX_SUBSCRIBE, Bar, SwingTickStream, Tick
+
+
+def _ws_cap() -> int:
+    """구독 한도: 웹소켓 2연결 분할이 켜져 있으면 41+41, 아니면 41."""
+    try:
+        from stock_bot.broker.kis import mirror_ws_target, ws_dual_enabled
+        if ws_dual_enabled() and mirror_ws_target() is not None:
+            return MAX_SUBSCRIBE * 2
+    except Exception:  # noqa: BLE001
+        pass
+    return MAX_SUBSCRIBE
 from stock_bot.live import manual_exit
 
 from . import exits, ledger, orders, regime, state, store, triggers
@@ -118,12 +129,13 @@ class SwingLive:
         ledger.reconcile(self.mode, list(self.holdings))   # 전날 보유분 점유 등록·고아 청소
         self._load_watchlist()
         codes = list(self.holdings) + [cd for cd in self.watch if cd not in self.holdings]
-        if len(codes) > MAX_SUBSCRIBE:
-            over = codes[MAX_SUBSCRIBE:]
+        cap = _ws_cap()
+        if len(codes) > cap:
+            over = codes[cap:]
             for cd in over:
                 self.watch.pop(cd, None)
                 self._log_no_trigger(cd, state.DROP_NOSLOT)
-            codes = codes[:MAX_SUBSCRIBE]
+            codes = codes[:cap]
         if self.wl_date and self.watch:
             store.set_subscribed(self.wl_date, list(self.watch), 1)
         logger.info("{}진입 규칙: 창 {}~{} 종합점수 하한 {:.0f} 모음 창 {}초 하루 상한 {} · "
@@ -394,9 +406,9 @@ class SwingLive:
             if cd in self.holdings or cd in self.watch:
                 continue
             if self.stream is not None:
-                if len(self.stream.codes) >= MAX_SUBSCRIBE:
+                if len(self.stream.codes) >= _ws_cap():
                     self._reserve.insert(0, r)
-                    self._note("promote_full", "{}구독 한도 {} 도달 — 감시 승격 보류", self.tag, MAX_SUBSCRIBE)
+                    self._note("promote_full", "{}구독 한도 {} 도달 — 감시 승격 보류", self.tag, _ws_cap())
                     return
                 self.stream.subscribe(cd)
             self.watch[cd] = r
@@ -835,7 +847,7 @@ class SwingLive:
         return (f"WS {'연결' if st.connected else '끊김'} 등록 {len(st.registered)}/{len(st.codes)}"
                 f"{f' 거부 {len(st.rejected)}' if st.rejected else ''}"
                 f"{f' 재연결 {st.reconnects}회' if st.reconnects else ''} 틱 {self._ticks:,} (마지막 {age})"
-                f"{f' · 보조WS {len(st.mirror_registered)}/{len(st.codes)} 수신 {st.mirror_ticks:,}' if getattr(st, 'mirror_connected', False) else ''}")
+                f"{f' · 2번째WS {len(st.mirror_registered)}종목 틱 {st.mirror_ticks:,}' if getattr(st, 'mirror_connected', False) else ''}")
 
     def _check_tick_silence(self) -> None:
         """장중인데 틱이 오래 안 오면 경고 — 연결은 살아 있는데 데이터가 없는 경우를 로그로 드러낸다."""

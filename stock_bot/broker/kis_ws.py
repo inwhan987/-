@@ -208,11 +208,28 @@ class SwingTickStream:
     registered: list[str] = field(default_factory=list, init=False)
     rejected: list[tuple[str, str]] = field(default_factory=list, init=False)
     connected: bool = field(default=False, init=False)
-    # 보조 웹소켓(반대쪽 키) 상태 — 켜져 있을 때만 누적거래량으로 중복 틱 제거
+    # 두 번째 연결(반대쪽 키) — 주 연결이 못 맡는 종목만 받는다(겹치지 않음)
     mirror_registered: list[str] = field(default_factory=list, init=False)
     mirror_connected: bool = field(default=False, init=False)
     mirror_ticks: int = field(default=0, init=False)
-    _last_acml: dict[str, int] = field(default_factory=dict, init=False)
+    _primary_refused: set[str] = field(default_factory=set, init=False)   # 주 연결이 거부한 종목 → 두 번째 연결로
+
+    # ── 2연결 분할 배정 ───────────────────────────────────────────
+    def _split_on(self) -> bool:
+        from stock_bot.broker.kis import mirror_ws_target, ws_dual_enabled
+        return ws_dual_enabled() and mirror_ws_target() is not None
+
+    def primary_codes(self) -> list[str]:
+        """주 연결 몫: 분할이면 앞 41종목 중 주 연결이 거부하지 않은 것, 아니면 전부."""
+        if not self._split_on():
+            return list(self.codes)
+        return [c for c in self.codes[:MAX_SUBSCRIBE] if c not in self._primary_refused]
+
+    def secondary_codes(self) -> list[str]:
+        if not self._split_on():
+            return []
+        p = set(self.primary_codes())
+        return [c for c in self.codes if c not in p]
 
     def __post_init__(self):
         self.codes = list(dict.fromkeys(self.codes))
@@ -242,6 +259,10 @@ class SwingTickStream:
     async def _apply_pending(self, ws) -> None:
         while self._pending:
             code, reg = self._pending.pop(0)
+            if reg and code not in self.primary_codes():
+                continue                    # 두 번째 연결 몫
+            if not reg and code not in self.registered:
+                continue
             await ws.send(_payload(self._key, code, register=reg))
             raw = await self._recv_ack(ws)
             rt, msg = parse_ack(raw) if raw else ("?", "ack 타임아웃")
@@ -251,6 +272,7 @@ class SwingTickStream:
                     logger.info("등록 {} ({}종목)", code, len(self.registered))
                 else:
                     self.rejected.append((code, f"rt_cd={rt} {msg}"))
+                    self._primary_refused.add(code)
                     logger.warning("등록 거부 {}: {}", code, msg)
             else:
                 if code in self.registered:
@@ -262,7 +284,8 @@ class SwingTickStream:
         """한 종목씩 등록하고 ack 를 확인한다. 한도를 넘으면 여기서 실패 응답이 온다."""
         self.registered.clear()
         self.rejected.clear()
-        for code in list(self.codes):
+        mine = self.primary_codes()
+        for code in mine:
             await ws.send(_payload(key, code, register=True))
             raw = await self._recv_ack(ws)
             if raw is None:
@@ -273,7 +296,10 @@ class SwingTickStream:
                 self.registered.append(code)
             else:
                 self.rejected.append((code, f"rt_cd={rt} {msg}"))
-        logger.info("등록 {}/{}건", len(self.registered), len(self.codes))
+                self._primary_refused.add(code)
+        extra = len(self.codes) - len(mine)
+        logger.info("등록 {}/{}건{}", len(self.registered), len(mine),
+                    f" (나머지 {extra}종목은 두 번째 연결)" if extra > 0 else "")
         if self.rejected:
             logger.warning("등록 거부 {}건 — 첫 3건: {}", len(self.rejected), self.rejected[:3])
 
@@ -299,11 +325,6 @@ class SwingTickStream:
     async def _handle(self, t: Tick) -> None:
         if t.code not in self.codes:
             return                       # 해제 직후 잔여 틱
-        if self.mirror_connected and t.acml_vol > 0:
-            # 두 연결이 같은 체결을 각각 보낸다 → 누적거래량이 늘어난 틱만 통과(먼저 온 쪽 채택)
-            if t.acml_vol <= self._last_acml.get(t.code, 0):
-                return
-            self._last_acml[t.code] = t.acml_vol
         if self.on_tick:
             await self.on_tick(t)
         done = self._builder.add(t)
@@ -368,12 +389,10 @@ class SwingTickStream:
                 gap = (now - self._last_rx if self._last_rx else 0.0) + backoff
                 logger.warning("연결 끊김({}회차): {} {} — 접속 유지 {:.0f}초, {:.0f}초 후 재접속",
                                self.reconnects, type(e).__name__, str(e)[:80], now - started, backoff)
-                # 보조 연결이 같은 종목을 다 받고 있으면 공백이 없다 → REST 백필 생략
-                covered = self.mirror_connected and set(self.codes) <= set(self.mirror_registered)
-                if covered:
-                    logger.info("주 연결 끊김 동안 보조 웹소켓이 {}종목 수신 중 — 공백 백필 생략", len(self.mirror_registered))
-                elif self.on_gap:
-                    await self.on_gap(gap, list(self.codes))
+                if self.on_gap:
+                    # 두 번째 연결 몫은 그쪽이 계속 받고 있으니 주 연결 몫만 백필
+                    sec = set(self.mirror_registered)
+                    await self.on_gap(gap, [c for c in self.codes if c not in sec])
                 await asyncio.sleep(backoff)
                 backoff = min(backoff * 2, _BACKOFF_MAX)
 
@@ -418,9 +437,9 @@ class SwingTickStream:
                     await self._handle(t)
 
 
-    # ── 보조 웹소켓 (반대쪽 키, 웹 on/off) ─────────────────────────────
+    # ── 두 번째 웹소켓 (반대쪽 키, 웹 on/off) ─────────────────────────────
     async def _mirror_loop(self) -> None:
-        """주 연결과 별개로 반대쪽 키에 같은 종목을 구독. 실패해도 주 연결엔 영향 없음."""
+        """주 연결이 못 맡는 종목(41개 초과분·주 연결 거부분)을 반대쪽 키로 구독. 실패해도 주 연결엔 영향 없음."""
         from stock_bot.broker.kis import mirror_ws_target, ws_dual_enabled
         backoff = 5.0
         warned = False
@@ -430,10 +449,13 @@ class SwingTickStream:
             if not ws_dual_enabled():
                 await asyncio.sleep(5)
                 continue
+            if not self.secondary_codes():
+                await asyncio.sleep(1)          # 맡을 종목이 없으면 연결하지 않는다
+                continue
             target = mirror_ws_target()
             if target is None:
                 if not warned:
-                    logger.warning("보조 웹소켓 켜짐이지만 실전 시세 키가 없어 대기")
+                    logger.warning("두 번째 웹소켓 켜짐이지만 실전 시세 키가 없어 대기")
                     warned = True
                 await asyncio.sleep(30)
                 continue
@@ -442,18 +464,25 @@ class SwingTickStream:
             try:
                 key = await asyncio.to_thread(key_fn)
                 async with websockets.connect(url, ping_interval=None, close_timeout=5) as ws:
-                    logger.info("보조 웹소켓 접속 {}", url)
+                    logger.info("두 번째 웹소켓 접속 {} ({}종목)", url, len(self.secondary_codes()))
                     await self._mirror_session(ws, key, ws_dual_enabled)
                     if not ws_dual_enabled():
-                        logger.info("보조 웹소켓 끔(웹) — 연결 종료")
+                        logger.info("두 번째 웹소켓 끔(웹) — 연결 종료, 그 종목들은 주 연결로")
+                        self._primary_refused.clear()
+                        self._pending.extend((cd, True) for cd in self.codes if cd not in self.registered)
                     continue_after = 0.0
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # noqa: BLE001
                 if time.monotonic() - started >= _STABLE_SEC:
                     backoff = 5.0
-                logger.warning("보조 웹소켓 끊김: {} {} — {:.0f}초 후 재접속",
+                logger.warning("두 번째 웹소켓 끊김: {} {} — {:.0f}초 후 재접속",
                                type(e).__name__, str(e)[:80], backoff)
+                if self.on_gap and self.mirror_registered:
+                    try:
+                        await self.on_gap(backoff, list(self.mirror_registered))
+                    except Exception:  # noqa: BLE001
+                        pass
                 continue_after = backoff
                 backoff = min(backoff * 2, 60.0)
             finally:
@@ -468,7 +497,10 @@ class SwingTickStream:
             if time.strftime("%H%M%S") >= self.stop_at or not enabled():
                 return
             now = time.monotonic()
-            for code in [c for c in self.codes if c not in self.mirror_registered]:
+            want = self.secondary_codes()
+            if not want and not self.mirror_registered:
+                return                          # 맡을 종목이 없어짐 → 연결 정리
+            for code in [c for c in want if c not in self.mirror_registered]:
                 if now - rejected.get(code, -1e9) < 600:
                     continue
                 await ws.send(_payload(key, code, register=True))
@@ -479,14 +511,14 @@ class SwingTickStream:
                     rejected.pop(code, None)
                 else:
                     rejected[code] = now
-                    logger.info("보조 웹소켓 등록 거부 {}: {}", code, msg)
-            for code in [c for c in self.mirror_registered if c not in self.codes]:
+                    logger.warning("두 번째 웹소켓 등록 거부 {}: {} (10분 뒤 재시도)", code, msg)
+            for code in [c for c in self.mirror_registered if c not in want]:
                 await ws.send(_payload(key, code, register=False))
                 await self._recv_ack(ws)
                 self.mirror_registered.remove(code)
             if self.mirror_registered and not self.mirror_connected:
                 self.mirror_connected = True
-                logger.info("보조 웹소켓 등록 {}/{}건 — 중복 틱 제거 시작", len(self.mirror_registered), len(self.codes))
+                logger.info("두 번째 웹소켓 등록 {}/{}건", len(self.mirror_registered), len(want))
             try:
                 raw = await asyncio.wait_for(ws.recv(), timeout=1.0)
             except asyncio.TimeoutError:

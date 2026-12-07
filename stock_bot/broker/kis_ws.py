@@ -208,6 +208,11 @@ class SwingTickStream:
     registered: list[str] = field(default_factory=list, init=False)
     rejected: list[tuple[str, str]] = field(default_factory=list, init=False)
     connected: bool = field(default=False, init=False)
+    # 보조 웹소켓(반대쪽 키) 상태 — 켜져 있을 때만 누적거래량으로 중복 틱 제거
+    mirror_registered: list[str] = field(default_factory=list, init=False)
+    mirror_connected: bool = field(default=False, init=False)
+    mirror_ticks: int = field(default=0, init=False)
+    _last_acml: dict[str, int] = field(default_factory=dict, init=False)
 
     def __post_init__(self):
         self.codes = list(dict.fromkeys(self.codes))
@@ -294,6 +299,11 @@ class SwingTickStream:
     async def _handle(self, t: Tick) -> None:
         if t.code not in self.codes:
             return                       # 해제 직후 잔여 틱
+        if self.mirror_connected and t.acml_vol > 0:
+            # 두 연결이 같은 체결을 각각 보낸다 → 누적거래량이 늘어난 틱만 통과(먼저 온 쪽 채택)
+            if t.acml_vol <= self._last_acml.get(t.code, 0):
+                return
+            self._last_acml[t.code] = t.acml_vol
         if self.on_tick:
             await self.on_tick(t)
         done = self._builder.add(t)
@@ -317,6 +327,17 @@ class SwingTickStream:
 
     # ── 메인 루프 ────────────────────────────────────────────────
     async def run(self) -> None:
+        mirror = asyncio.create_task(self._mirror_loop())
+        try:
+            await self._run_primary()
+        finally:
+            mirror.cancel()
+            try:
+                await mirror
+            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                pass
+
+    async def _run_primary(self) -> None:
         backoff = _BACKOFF_START
         while True:
             if self.reconnects >= _MAX_RECONNECT_PER_DAY:
@@ -347,7 +368,11 @@ class SwingTickStream:
                 gap = (now - self._last_rx if self._last_rx else 0.0) + backoff
                 logger.warning("연결 끊김({}회차): {} {} — 접속 유지 {:.0f}초, {:.0f}초 후 재접속",
                                self.reconnects, type(e).__name__, str(e)[:80], now - started, backoff)
-                if self.on_gap:
+                # 보조 연결이 같은 종목을 다 받고 있으면 공백이 없다 → REST 백필 생략
+                covered = self.mirror_connected and set(self.codes) <= set(self.mirror_registered)
+                if covered:
+                    logger.info("주 연결 끊김 동안 보조 웹소켓이 {}종목 수신 중 — 공백 백필 생략", len(self.mirror_registered))
+                elif self.on_gap:
                     await self.on_gap(gap, list(self.codes))
                 await asyncio.sleep(backoff)
                 backoff = min(backoff * 2, _BACKOFF_MAX)
@@ -391,6 +416,93 @@ class SwingTickStream:
                 t = parse_tick(raw)
                 if t:
                     await self._handle(t)
+
+
+    # ── 보조 웹소켓 (반대쪽 키, 웹 on/off) ─────────────────────────────
+    async def _mirror_loop(self) -> None:
+        """주 연결과 별개로 반대쪽 키에 같은 종목을 구독. 실패해도 주 연결엔 영향 없음."""
+        from stock_bot.broker.kis import mirror_ws_target, ws_dual_enabled
+        backoff = 5.0
+        warned = False
+        while True:
+            if time.strftime("%H%M%S") >= self.stop_at:
+                return
+            if not ws_dual_enabled():
+                await asyncio.sleep(5)
+                continue
+            target = mirror_ws_target()
+            if target is None:
+                if not warned:
+                    logger.warning("보조 웹소켓 켜짐이지만 실전 시세 키가 없어 대기")
+                    warned = True
+                await asyncio.sleep(30)
+                continue
+            url, key_fn = target
+            started = time.monotonic()
+            try:
+                key = await asyncio.to_thread(key_fn)
+                async with websockets.connect(url, ping_interval=None, close_timeout=5) as ws:
+                    logger.info("보조 웹소켓 접속 {}", url)
+                    await self._mirror_session(ws, key, ws_dual_enabled)
+                    if not ws_dual_enabled():
+                        logger.info("보조 웹소켓 끔(웹) — 연결 종료")
+                    continue_after = 0.0
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                if time.monotonic() - started >= _STABLE_SEC:
+                    backoff = 5.0
+                logger.warning("보조 웹소켓 끊김: {} {} — {:.0f}초 후 재접속",
+                               type(e).__name__, str(e)[:80], backoff)
+                continue_after = backoff
+                backoff = min(backoff * 2, 60.0)
+            finally:
+                self.mirror_connected = False
+                self.mirror_registered = []
+            await asyncio.sleep(continue_after)
+
+    async def _mirror_session(self, ws, key: str, enabled) -> None:
+        rejected: dict[str, float] = {}     # 거부 종목 → 거부 시각 (10분 뒤 재시도)
+        last_rx = time.monotonic()
+        while True:
+            if time.strftime("%H%M%S") >= self.stop_at or not enabled():
+                return
+            now = time.monotonic()
+            for code in [c for c in self.codes if c not in self.mirror_registered]:
+                if now - rejected.get(code, -1e9) < 600:
+                    continue
+                await ws.send(_payload(key, code, register=True))
+                raw = await self._recv_ack(ws)
+                rt, msg = parse_ack(raw) if raw else ("?", "ack 타임아웃")
+                if rt == "0":
+                    self.mirror_registered.append(code)
+                    rejected.pop(code, None)
+                else:
+                    rejected[code] = now
+                    logger.info("보조 웹소켓 등록 거부 {}: {}", code, msg)
+            for code in [c for c in self.mirror_registered if c not in self.codes]:
+                await ws.send(_payload(key, code, register=False))
+                await self._recv_ack(ws)
+                self.mirror_registered.remove(code)
+            if self.mirror_registered and not self.mirror_connected:
+                self.mirror_connected = True
+                logger.info("보조 웹소켓 등록 {}/{}건 — 중복 틱 제거 시작", len(self.mirror_registered), len(self.codes))
+            try:
+                raw = await asyncio.wait_for(ws.recv(), timeout=1.0)
+            except asyncio.TimeoutError:
+                if time.monotonic() - last_rx > _IDLE_TIMEOUT:
+                    raise RuntimeError(f"보조 {_IDLE_TIMEOUT:.0f}초 무응답")
+                continue
+            last_rx = time.monotonic()
+            if "PINGPONG" in raw:
+                await ws.pong(raw)
+                continue
+            if raw.startswith("{"):
+                continue
+            tk = parse_tick(raw)
+            if tk:
+                self.mirror_ticks += 1
+                await self._handle(tk)
 
 
 # ── 호환 API ─────────────────────────────────────────────────────────

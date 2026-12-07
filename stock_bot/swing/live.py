@@ -834,7 +834,8 @@ class SwingLive:
         age = f"{time.monotonic() - self._last_tick_at:.0f}초전" if self._last_tick_at is not None else "없음"
         return (f"WS {'연결' if st.connected else '끊김'} 등록 {len(st.registered)}/{len(st.codes)}"
                 f"{f' 거부 {len(st.rejected)}' if st.rejected else ''}"
-                f"{f' 재연결 {st.reconnects}회' if st.reconnects else ''} 틱 {self._ticks:,} (마지막 {age})")
+                f"{f' 재연결 {st.reconnects}회' if st.reconnects else ''} 틱 {self._ticks:,} (마지막 {age})"
+                f"{f' · 보조WS {len(st.mirror_registered)}/{len(st.codes)} 수신 {st.mirror_ticks:,}' if getattr(st, 'mirror_connected', False) else ''}")
 
     def _check_tick_silence(self) -> None:
         """장중인데 틱이 오래 안 오면 경고 — 연결은 살아 있는데 데이터가 없는 경우를 로그로 드러낸다."""

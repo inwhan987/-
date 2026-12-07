@@ -78,6 +78,29 @@ def ws_quote_channel():
     return quote_channel()
 
 
+def ws_dual_enabled() -> bool:
+    v = quote_runtime().get("ws_dual")
+    return bool(settings.kis_ws_dual if v is None else v)
+
+
+def mirror_ws_target():
+    """보조 웹소켓 (url, 승인키 함수) — 주 연결의 반대쪽 키. 실전 시세 채널이 없으면 None."""
+    from stock_bot.broker.kis_ws import WS_URL_PAPER, WS_URL_REAL
+    qc = quote_channel()
+    if qc is None:
+        return None
+    if ws_quote_channel() is not None:          # 주 = 실전 → 보조 = 모의
+
+        def _paper_key() -> str:
+            b = KISBroker()
+            try:
+                return b.paper_approval_key()
+            finally:
+                b.close()
+        return WS_URL_PAPER, _paper_key
+    return WS_URL_REAL, qc.get_approval_key     # 주 = 모의 → 보조 = 실전
+
+
 def paper_quote_share() -> bool:
     v = quote_runtime().get("paper_share")
     return bool(settings.kis_paper_quote_share if v is None else v)  # 실전 시세 채널 장애 시 이 시각(monotonic)까지 모의로 조회
@@ -979,6 +1002,10 @@ class KISBroker:
         qc = ws_quote_channel()
         if qc is not None:
             return qc.get_approval_key()
+        return self.paper_approval_key()
+
+    def paper_approval_key(self) -> str:
+        """모의(주문용) 키의 웹소켓 승인키. 시세 수신 전용."""
         resp = self._client.post(
             "/oauth2/Approval",
             json={

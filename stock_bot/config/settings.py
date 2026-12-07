@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     # 웹소켓 시세 키. 12/07 08:50 실전(신규 키)은 구독 3건만 받고 나머지 MAX SUBSCRIBE OVER → 모의(41건) 기본.
     # 신규 키 제한이 풀린 뒤(12/09~) real 로 바꿔 시험. REST 시세(KIS_QUOTE_ENV)와 별개.
     kis_ws_env: Literal["paper", "real"] = Field(default="paper")
+    # 보조 웹소켓: 주 연결(KIS_WS_ENV)의 반대쪽 키로 같은 종목을 한 번 더 구독, 중복 틱은 누적거래량으로 제거.
+    # 한쪽이 끊겨도(모의는 매시 정각) 틱 공백이 없다. 웹 파라미터로 즉시 on/off.
+    kis_ws_dual: bool = Field(default=False)
 
     discord_webhook_url: str = Field(default="")
 

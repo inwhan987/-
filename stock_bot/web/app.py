@@ -915,7 +915,7 @@ def create_app() -> FastAPI:
         "LEADER_EXIT_MODE", "LEADER_TRAIL_ACTIVATE_PCT", "LEADER_TRAIL_GAP_PCT",
         "LEADER_SPLIT_TP1_PCT", "LEADER_SPLIT_TP1_RATIO", "LEADER_SPLIT_TP2_PCT",
         "SCREENER_SECTOR_POS_RATIO_DOWN",
-        "KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE",
+        "KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE", "KIS_WS_DUAL",
     }
 
     @app.post("/api/params")
@@ -971,7 +971,7 @@ def create_app() -> FastAPI:
         # A안: 예산(충전액) 저장 시 리셋 시점을 자동 기록.
         # 이후 잔여 = 충전액 − (이 시점 이후 사용액). "0되면 재충전" 흐름과 일치.
         # 실전 시세 상한·모의 같이쓰기: 범위 검사 후 실행 중 설정 파일에도 써서 전 봇에 즉시 반영
-        if {"KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE"} & set(safe):
+        if {"KIS_QUOTE_RPS", "KIS_PAPER_QUOTE_SHARE", "KIS_WS_DUAL"} & set(safe):
             import json as _json
             rt_path = ENV_PATH.parent / "data" / ".kis_quote_runtime.json"
             try:
@@ -993,6 +993,10 @@ def create_app() -> FastAPI:
                 _b = str(safe["KIS_PAPER_QUOTE_SHARE"]).strip().lower() in ("1", "true", "yes", "on")
                 safe["KIS_PAPER_QUOTE_SHARE"] = "true" if _b else "false"
                 rt["paper_share"] = _b
+            if "KIS_WS_DUAL" in safe:
+                _d = str(safe["KIS_WS_DUAL"]).strip().lower() in ("1", "true", "yes", "on")
+                safe["KIS_WS_DUAL"] = "true" if _d else "false"
+                rt["ws_dual"] = _d
             tmp = rt_path.with_suffix(".tmp")
             tmp.write_text(_json.dumps(rt), encoding="utf-8")
             tmp.replace(rt_path)

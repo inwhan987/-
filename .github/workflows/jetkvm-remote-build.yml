@@ -49,11 +49,11 @@ jobs:
         with:
           distribution: zulu
           java-version: 21
-      - name: Clear Gradle cache
-        run: |
-          rm -rf ~/.gradle/caches
-          rm -rf ~/.gradle/wrapper
-          rm -rf ~/.m2/repository
+      # Caches Gradle's downloaded dependencies and wrapper between runs.
+      # Re-downloading everything from Maven Central on every build got
+      # rate-limited (HTTP 429). The cache wipes it replaced were a
+      # workaround for Gradle 8.2.1's multi-release-JAR bug, fixed by 8.7.
+      - uses: gradle/actions/setup-gradle@v4
       - name: Install deps
         run: npm ci
       - name: Bump version
@@ -85,14 +85,9 @@ jobs:
           sed -i 's/versionName "[^"]*"/versionName "0.1.${{ github.run_number }}"/' android/app/build.gradle
       - name: Build debug APK
         run: |
-          # 1. 빌드 직전에 찌꺼기 캐시를 확실하게 날려버림
-          rm -rf ~/.gradle/caches/
-
           cd android
           chmod +x gradlew
-
-          # 2. --no-parallel 옵션을 추가하여 충돌을 원천 차단
-          ./gradlew clean assembleDebug --no-daemon --no-parallel --refresh-dependencies
+          ./gradlew clean assembleDebug --no-daemon --no-parallel
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk jetkvm-remote.apk
       - name: Write version metadata

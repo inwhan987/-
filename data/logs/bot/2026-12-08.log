@@ -1,0 +1,1708 @@
+2026-12-08 00:00:00.010 | DEBUG    | stock_bot.live.runner:_send_cost_report:612 - claude_code 백엔드 — API 비용 리포트 생략
+2026-12-08 00:00:00.018 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-08 → 거래일 (출처: exchange_calendars)
+2026-12-08 00:00:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 11 → 1 (제외 10건) [150900]
+2026-12-08 00:00:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 150900
+2026-12-08 00:00:00.201 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 150900 new=0/1 (모두 중복)
+2026-12-08 00:00:00.346 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-08 00:00:00.347 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-08 00:00:00.352 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-08 00:05:01.784 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: bot 로그 2026-12-07 추출 212KB
+2026-12-08 00:05:07.381 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: web 로그 2026-12-07 추출 4138KB
+2026-12-08 00:05:07.644 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: leader 로그 2026-12-07 추출 142KB
+2026-12-08 00:05:07.810 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: swing 로그 2026-12-07 추출 73KB
+2026-12-08 00:05:12.639 | DEBUG    | stock_bot.live.backup:_export_swing:252 - backup: 스윙 2026-12-07 증분 6개 172KB
+2026-12-08 00:05:15.864 | DEBUG    | stock_bot.live.backup:_git_push:377 - backup: origin 정렬됨(behind=0) → reset 생략, 바로 push
+2026-12-08 00:05:22.740 | INFO     | stock_bot.live.backup:run_backup:458 - backup 완료: trades=190 reviews=149 news=3 log=4567KB swing=6f/172KB → git push
+2026-12-08 01:00:00.169 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 11 → 1 (제외 10건) [150900]
+2026-12-08 01:00:00.171 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 150900
+2026-12-08 01:00:00.177 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 150900 new=0/1 (모두 중복)
+2026-12-08 01:00:00.279 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-08 01:00:00.280 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-08 01:00:00.285 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-08 01:41:48.974 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-08 01:41:48.980 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-08 01:41:50.333 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-08 01:41:50.341 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-08 01:41:50.344 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-08 01:41:50.347 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-08 01:41:50.349 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-08 01:42:28.129 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-08 → 거래일 (출처: exchange_calendars)
+2026-12-08 01:42:28.383 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 11 → 1 (제외 10건) [150900]
+2026-12-08 01:42:28.384 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 150900
+2026-12-08 01:42:28.401 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 150900 new=0/1 (모두 중복)
+2026-12-08 01:42:28.584 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-08 01:42:28.585 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-08 01:42:28.594 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-08 02:00:00.410 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 11 → 1 (제외 10건) [150900]
+2026-12-08 02:00:00.429 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 150900
+2026-12-08 02:00:00.485 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 150900 new=0/1 (모두 중복)
+2026-12-08 02:00:00.629 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [263860]
+2026-12-08 02:00:00.630 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 263860
+2026-12-08 02:00:00.638 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 263860 new=0/1 (모두 중복)
+2026-12-08 02:12:36.206 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[스톡봇]: trade_symbols: 150900,263860 → 218410,069540
+2026-12-08 03:00:00.863 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 20 → 9 (제외 11건) [218410]
+2026-12-08 03:00:00.864 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 9 news items for 218410
+2026-12-08 03:00:14.899 | INFO     | stock_bot.live.runner:_news_tick:891 - news 218410 new=8/9 critical=0 llm_batch=1
+2026-12-08 03:00:15.677 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 40 → 12 (제외 28건) [069540]
+2026-12-08 03:00:15.677 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 12 news items for 069540
+2026-12-08 03:00:45.803 | INFO     | stock_bot.live.runner:_news_tick:891 - news 069540 new=12/12 critical=0 llm_batch=1
+2026-12-08 04:00:00.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 04:00:00.245 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 04:00:00.252 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 04:00:00.391 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 04:00:00.397 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 05:00:00.213 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 05:00:00.214 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 05:00:00.220 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 05:00:00.348 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 05:00:00.354 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 06:00:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 06:00:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 06:00:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 06:00:00.318 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 06:00:00.323 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 07:00:00.160 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 07:00:00.161 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 07:00:00.166 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 07:00:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 07:00:00.302 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 08:00:00.165 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 08:00:00.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 08:00:00.172 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 08:00:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 08:00:00.310 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:00:00.496 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:00:00.500 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:00:00.511 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:00:00.643 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:00:00.648 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:00:00.942 | INFO     | stock_bot.broker.kis:quote_channel:408 - KIS 시세 조회: 실전 키 전용 채널 (3.0/s) · 주문·계좌는 모의 키
+2026-12-08 09:00:02.536 | INFO     | stock_bot.broker.kis:_ensure_token:192 - KIS 실전 시세 전용 토큰 발급 (주문 불가 채널)
+2026-12-08 09:00:04.611 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,900원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 31.4 (기준 30/74) ─홀드 (+0.000)
+    BB 65,526~66,884원 현재 64,900원 ─홀드 (+0.000)  ← 하단근접 [●─────────────] -46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+2026-12-08 09:00:05.443 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,700~3,727원 현재 3,700원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 1%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+2026-12-08 09:05:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:05:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:05:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:05:00.337 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:05:00.343 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:05:00.625 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:05:01.241 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.24 B1/S0 | 현재가 63,800원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 23.5 (기준 30/74) ▲매수 (+0.235)
+    BB 64,510~67,540원 현재 63,800원 ─홀드 (+0.000)  ← 하단근접 [●───────────] -23%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  1,510주  MA25대비 2.78x  [거래 활발 (≥1.2x)]  ← 필터 활성 중 (봉 부족 135/26)
+2026-12-08 09:05:02.098 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 3,555원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 18.7 (기준 30/74) ▲매수 (+0.235)
+    BB 3,598~3,797원 현재 3,555원 ─홀드 (+0.000)  ← 하단근접 [●───────────] -21%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  2주  MA25대비 0.00x  [거래 저조 (≤0.7x)]  ← 필터 활성 중 (봉 부족 135/26)
+2026-12-08 09:10:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:10:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:10:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:10:00.305 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:10:00.311 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:10:04.002 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:10:05.892 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.24 B1/S0 | 현재가 63,900원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 25.2 (기준 30/74) ▲매수 (+0.235)
+    BB 64,127~67,663원 현재 63,900원 ─홀드 (+0.000)  ← 하단근접 [●─────────] -6%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:10:06.497 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.21 B1/S0 | 현재가 3,610원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 34.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,600~3,788원 현재 3,610원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:15:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:15:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:15:00.181 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:15:00.307 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:15:00.312 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:15:02.579 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:15:07.677 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.21 B1/S0 | 현재가 64,300원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 32.0 (기준 30/74) ─홀드 (+0.000)
+    BB 63,980~67,620원 현재 64,300원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 0.88x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:15:08.317 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.16 B1/S0 | 현재가 3,655원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 43.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,604~3,781원 현재 3,655원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 0.66x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+2026-12-08 09:20:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:20:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:20:00.181 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:20:00.314 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:20:00.319 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:20:01.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:20:01.803 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.45 B2/S0 | 현재가 63,700원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 27.1 (기준 30/74) ▲매수 (+0.235)
+    BB 63,536~67,744원 현재 63,700원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 0.75x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:20:02.837 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,600원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,579~3,789원 현재 3,600원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 10%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 1.08x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:25:00.148 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:25:00.151 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:25:00.156 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:25:00.266 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:25:00.271 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:25:01.041 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:25:01.591 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.19 B1/S0 | 현재가 63,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 25.9 (기준 30/74) ▲매수 (+0.235)
+    BB 63,197~67,783원 현재 63,500원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 7%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 0.58x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+2026-12-08 09:25:02.619 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,590원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 35.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,566~3,789원 현재 3,590원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 0.69x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:30:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:30:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:30:00.190 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:30:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:30:00.310 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:30:00.784 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:30:01.713 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,100원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.9 (기준 30/74) ─홀드 (+0.000)
+    BB 63,424~67,586원 현재 65,100원 ─홀드 (+0.000)  ← 중간 [────●─────] 40%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.93x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:30:03.305 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,625원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,568~3,782원 현재 3,625원 ─홀드 (+0.000)  ← 중간 [──●───────] 27%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.99x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:35:00.209 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:35:00.211 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:35:00.217 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:35:00.356 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:35:00.361 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:35:01.488 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:35:02.217 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,800원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 43.8 (기준 30/74) ─홀드 (+0.000)
+    BB 63,323~67,477원 현재 64,800원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 1.26x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:35:03.198 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,600원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 38.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,555~3,782원 현재 3,600원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 20%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:40:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:40:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:40:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:40:00.327 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:40:00.333 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:40:01.489 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:40:02.784 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,800원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 43.5 (기준 30/74) ─홀드 (+0.000)
+    BB 63,278~67,402원 현재 64,800원 ─홀드 (+0.000)  ← 중간 [───●──────] 37%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 0.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:40:03.935 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,620원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,552~3,777원 현재 3,620원 ─홀드 (+0.000)  ← 중간 [───●──────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 0.65x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:45:00.212 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:45:00.214 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:45:00.220 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:45:00.339 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:45:00.345 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:45:01.263 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:45:03.016 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,200원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 39.1 (기준 30/74) ─홀드 (+0.000)
+    BB 63,156~67,334원 현재 64,200원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 0.50x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:45:03.877 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,615원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 40.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,547~3,773원 현재 3,615원 ─홀드 (+0.000)  ← 중간 [───●──────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 0.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:50:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:50:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:50:00.208 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:50:00.347 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:50:00.353 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:50:03.471 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:50:06.423 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,000원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,917~67,273원 현재 64,000원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:50:11.097 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,620원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,544~3,767원 현재 3,620원 ─홀드 (+0.000)  ← 중간 [───●──────] 34%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.30x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:55:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 09:55:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 09:55:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 09:55:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 09:55:00.316 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 09:55:03.824 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 09:55:07.282 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,900원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.8 (기준 30/74) ─홀드 (+0.000)
+    BB 62,832~67,148원 현재 63,900원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 09:55:11.682 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,590원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 38.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,534~3,762원 현재 3,590원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 24%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.93x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:00:00.260 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:00:00.264 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:00:00.273 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:00:00.447 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:00:00.459 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:00:03.537 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:00:07.785 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,900원 | 손절 -4.00%(ATR)
+    VWAP 64,271원 -0.58% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,727~66,993원 현재 63,900원 ─홀드 (+0.000)  ← 중간 [──●───────] 27%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:00:14.531 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,595원 | 손절 -4.00%(ATR)
+    VWAP 3,602원 -0.18% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 38.5 (기준 30/74) ─홀드 (+0.000)
+    BB 3,532~3,753원 현재 3,595원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.97x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:05:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:05:00.203 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:05:00.209 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:05:00.356 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:05:00.362 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:05:01.919 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:05:02.685 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.39 B1/S0 | 현재가 62,800원 | 손절 -4.00%(ATR)
+    VWAP 63,747원 -1.49% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 31.1 (기준 30/74) ─홀드 (+0.000)
+    BB 62,279~66,991원 현재 62,800원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 2.45x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-08 10:05:03.809 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,570원 | 손절 -4.00%(ATR)
+    VWAP 3,595원 -0.69% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 35.5 (기준 30/74) ─홀드 (+0.000)
+    BB 3,522~3,746원 현재 3,570원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 21%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 0.90x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:10:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:10:00.204 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:10:00.210 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:10:00.329 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:10:00.335 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:10:00.973 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:10:01.942 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.29 B1/S0 | 현재가 62,900원 | 손절 -4.00%(ATR)
+    VWAP 63,529원 -0.99% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 32.2 (기준 30/74) ─홀드 (+0.000)
+    BB 62,124~66,806원 현재 62,900원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 17%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.80x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:10:02.819 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,570원 | 손절 -4.00%(ATR)
+    VWAP 3,593원 -0.63% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 36.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,519~3,735원 현재 3,570원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 24%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.40x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:15:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:15:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:15:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:15:00.335 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:15:00.341 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:15:02.192 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:15:05.626 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.16 B1/S0 | 현재가 63,800원 | 손절 -4.00%(ATR)
+    VWAP 63,529원 +0.43% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.2 (기준 30/74) ─홀드 (+0.000)
+    BB 62,255~66,525원 현재 63,800원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.39x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+2026-12-08 10:15:07.757 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,585원 | 손절 -4.00%(ATR)
+    VWAP 3,592원 -0.20% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 39.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,521~3,722원 현재 3,585원 ─홀드 (+0.000)  ← 중간 [───●──────] 32%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:20:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:20:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:20:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:20:00.316 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:20:00.322 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:20:03.327 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:20:09.195 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,300원 | 손절 -4.00%(ATR)
+    VWAP 63,519원 -0.35% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 38.1 (기준 30/74) ─홀드 (+0.000)
+    BB 62,198~66,262원 현재 63,300원 ─홀드 (+0.000)  ← 중간 [──●───────] 27%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.81x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:20:13.786 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,575원 | 손절 -4.00%(ATR)
+    VWAP 3,591원 -0.45% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,521~3,708원 현재 3,575원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:25:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:25:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:25:00.185 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:25:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:25:00.311 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:25:03.438 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:25:07.079 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.24 B1/S0 | 현재가 63,000원 | 손절 -4.00%(ATR)
+    VWAP 63,493원 -0.78% ▲매수 (+0.294)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 36.6 (기준 30/74) ─홀드 (+0.000)
+    BB 62,129~65,991원 현재 63,000원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 23%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.47x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+2026-12-08 10:25:11.204 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,575원 | 손절 -4.00%(ATR)
+    VWAP 3,589원 -0.40% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 37.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,525~3,691원 현재 3,575원 ─홀드 (+0.000)  ← 중간 [───●──────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:30:00.177 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:30:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:30:00.185 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:30:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:30:00.311 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:30:04.195 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:30:09.203 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,500원 | 손절 -4.00%(ATR)
+    VWAP 63,491원 +0.01% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.0 (기준 30/74) ─홀드 (+0.000)
+    BB 62,335~65,565원 현재 63,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.26x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:30:13.219 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,600원 | 손절 -4.00%(ATR)
+    VWAP 3,589원 +0.30% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 43.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,537~3,670원 현재 3,600원 ─홀드 (+0.000)  ← 중간 [────●─────] 48%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:35:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:35:00.207 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:35:00.213 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:35:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:35:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:35:04.256 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:35:08.205 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,700원 | 손절 -4.00%(ATR)
+    VWAP 63,497원 +0.32% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,622~65,048원 현재 63,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 44%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:35:13.379 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,595원 | 손절 -4.00%(ATR)
+    VWAP 3,590원 +0.14% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,554~3,641원 현재 3,595원 ─홀드 (+0.000)  ← 중간 [────●─────] 47%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.43x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:40:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:40:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:40:00.181 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:40:00.307 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:40:00.316 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:40:02.447 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:40:03.445 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 63,700원 | 손절 -4.00%(ATR)
+    VWAP 63,506원 +0.31% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.9 (기준 30/74) ─홀드 (+0.000)
+    BB 62,616~65,044원 현재 63,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 45%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 1.02x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:40:04.542 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,590원 | 손절 -4.00%(ATR)
+    VWAP 3,590원 +0.00% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,561~3,638원 현재 3,590원 ─홀드 (+0.000)  ← 중간 [───●──────] 38%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 0.28x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:45:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:45:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:45:00.201 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:45:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:45:00.327 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:45:00.972 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:45:01.783 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,300원 | 손절 -4.00%(ATR)
+    VWAP 63,558원 +1.17% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,634~65,126원 현재 64,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 1.01x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:45:02.917 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,625원 | 손절 -4.00%(ATR)
+    VWAP 3,592원 +0.91% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,561~3,644원 현재 3,625원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 0.84x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:50:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:50:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:50:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:50:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:50:00.316 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:50:05.537 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:50:06.637 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,300원 | 손절 -4.00%(ATR)
+    VWAP 63,584원 +1.13% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.1 (기준 30/74) ─홀드 (+0.000)
+    BB 62,633~65,137원 현재 64,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:50:10.782 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,620원 | 손절 -4.00%(ATR)
+    VWAP 3,595원 +0.69% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,565~3,637원 현재 3,620원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.91x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:55:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 10:55:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 10:55:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 10:55:00.344 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 10:55:00.351 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 10:55:03.620 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 10:55:07.657 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,300원 | 손절 -4.00%(ATR)
+    VWAP 63,655원 +1.01% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.8 (기준 30/74) ─홀드 (+0.000)
+    BB 62,646~65,164원 현재 64,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 1.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 10:55:10.905 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.36 B1/S0 | 현재가 3,640원 | 손절 -4.00%(ATR)
+    VWAP 3,601원 +1.07% ─홀드 (+0.000)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 50.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,561~3,648원 현재 3,640원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 91%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 1.36x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-08 11:00:00.205 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:00:00.208 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:00:00.214 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:00:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:00:00.342 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:00:04.683 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:00:05.609 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,600원 | 손절 -4.00%(ATR)
+    VWAP 63,719원 +1.38% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.5 (기준 30/74) ─홀드 (+0.000)
+    BB 62,671~65,279원 현재 64,600원 ─홀드 (+0.000)  ← 중간 [───────●──] 74%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 1.17x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:00:11.569 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,660원 | 손절 -4.00%(ATR)
+    VWAP 3,604원 +1.55% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,555~3,662원 현재 3,660원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 98%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:05:00.148 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:05:00.149 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:05:00.156 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:05:00.277 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:05:00.283 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:05:00.736 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 296초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:05:01.806 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,500원 | 손절 -4.00%(ATR)
+    VWAP 63,748원 +1.18% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.6 (기준 30/74) ─홀드 (+0.000)
+    BB 62,725~65,165원 현재 64,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.54x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:05:03.227 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,665원 | 손절 -4.00%(ATR)
+    VWAP 3,608원 +1.58% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,551~3,670원 현재 3,665원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 95%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.76x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:10:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:10:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:10:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:10:00.322 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:10:00.328 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:10:05.588 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:10:10.761 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,300원 | 손절 -4.00%(ATR)
+    VWAP 63,850원 +2.27% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.6 (기준 30/74) ─홀드 (+0.000)
+    BB 62,587~65,433원 현재 65,300원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 95%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:10:14.568 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -4.00%(ATR)
+    VWAP 3,615원 +2.36% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,538~3,697원 현재 3,700원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 102%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.05x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:15:00.140 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:15:00.141 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:15:00.147 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:15:00.277 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:15:00.284 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:15:01.877 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 296초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:15:03.120 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,200원 | 손절 -4.00%(ATR)
+    VWAP 63,902원 +2.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.6 (기준 30/74) ─홀드 (+0.000)
+    BB 62,574~65,466원 현재 65,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 91%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:15:04.066 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,680원 | 손절 -4.00%(ATR)
+    VWAP 3,620원 +1.67% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,539~3,700원 현재 3,680원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.15x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:20:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:20:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:20:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:20:00.325 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:20:00.331 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:20:01.989 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:20:03.096 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,100원 | 손절 -4.00%(ATR)
+    VWAP 63,941원 +1.81% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.0 (기준 30/74) ─홀드 (+0.000)
+    BB 62,552~65,568원 현재 65,100원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:20:05.000 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,690원 | 손절 -4.00%(ATR)
+    VWAP 3,625원 +1.80% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,536~3,712원 현재 3,690원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 88%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.15x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:25:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:25:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:25:00.142 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:25:00.269 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:25:00.276 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:25:03.868 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:25:07.580 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,600원 | 손절 -4.00%(ATR)
+    VWAP 63,962원 +1.00% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.5 (기준 30/74) ─홀드 (+0.000)
+    BB 62,592~65,538원 현재 64,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.49x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:25:10.902 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,670원 | 손절 -4.00%(ATR)
+    VWAP 3,626원 +1.21% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,538~3,714원 현재 3,670원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.50x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:30:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:30:00.207 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:30:00.213 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:30:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:30:00.347 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:30:04.787 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:30:10.870 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,000원 | 손절 -4.00%(ATR)
+    VWAP 63,982원 +1.59% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 52.9 (기준 30/74) ─홀드 (+0.000)
+    BB 62,575~65,705원 현재 65,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:30:17.999 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,685원 | 손절 -4.00%(ATR)
+    VWAP 3,628원 +1.57% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,538~3,725원 현재 3,685원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.64x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:35:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:35:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:35:00.196 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:35:00.317 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:35:00.324 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:35:06.425 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:35:12.410 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,300원 | 손절 -4.00%(ATR)
+    VWAP 64,014원 +2.01% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.1 (기준 30/74) ─홀드 (+0.000)
+    BB 62,546~65,884원 현재 65,300원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.64x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:35:18.125 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,690원 | 손절 -4.00%(ATR)
+    VWAP 3,629원 +1.69% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.6 (기준 30/74) ─홀드 (+0.000)
+    BB 3,540~3,733원 현재 3,690원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 78%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:40:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:40:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:40:00.195 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:40:00.322 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:40:00.328 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:40:02.176 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 296초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:40:04.406 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,400원 | 손절 -4.00%(ATR)
+    VWAP 64,051원 +2.11% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,728~65,972원 현재 65,400원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 82%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.63x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:40:07.050 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -4.00%(ATR)
+    VWAP 3,634원 +2.10% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,546~3,743원 현재 3,710원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.53x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:45:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:45:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:45:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:45:00.323 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:45:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:45:04.242 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:45:05.323 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,200원 | 손절 -4.00%(ATR)
+    VWAP 64,079원 +1.75% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.0 (기준 30/74) ─홀드 (+0.000)
+    BB 62,961~65,959원 현재 65,200원 ─홀드 (+0.000)  ← 중간 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:45:15.484 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -4.00%(ATR)
+    VWAP 3,636원 +1.76% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,556~3,745원 현재 3,700원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:50:00.194 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:50:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:50:00.204 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:50:00.318 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:50:00.324 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:50:03.839 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:50:08.199 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,300원 | 손절 -4.00%(ATR)
+    VWAP 64,111원 +1.86% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 54.6 (기준 30/74) ─홀드 (+0.000)
+    BB 63,029~66,031원 현재 65,300원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:50:12.795 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -4.00%(ATR)
+    VWAP 3,638원 +1.70% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,563~3,749원 현재 3,700원 ─홀드 (+0.000)  ← 중간 [───────●──] 74%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.03x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:55:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 11:55:00.194 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 11:55:00.200 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 11:55:00.317 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 11:55:00.323 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 11:55:03.020 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 11:55:05.309 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,200원 | 손절 -4.00%(ATR)
+    VWAP 64,126원 +1.67% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 53.9 (기준 30/74) ─홀드 (+0.000)
+    BB 63,211~66,049원 현재 65,200원 ─홀드 (+0.000)  ← 중간 [───────●──] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 11:55:09.237 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,705원 | 손절 -3.96%(ATR)
+    VWAP 3,640원 +1.79% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,574~3,750원 현재 3,705원 ─홀드 (+0.000)  ← 중간 [───────●──] 74%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.54x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:00:00.205 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:00:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:00:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:00:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:00:00.343 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:00:00.835 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:00:01.861 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,400원 | 손절 -4.00%(ATR)
+    VWAP 64,148원 +1.95% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 55.6 (기준 30/74) ─홀드 (+0.000)
+    BB 63,509~66,011원 현재 65,400원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:00:02.901 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,715원 | 손절 -3.85%(ATR)
+    VWAP 3,643원 +1.98% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,588~3,752원 현재 3,715원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 78%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:05:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:05:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:05:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:05:00.311 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:05:00.317 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:05:10.102 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 309초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:05:14.650 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.21 B1/S0 | 현재가 65,600원 | 손절 -4.00%(ATR)
+    VWAP 64,182원 +2.21% ─홀드 (+0.000)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 56.8 (기준 30/74) ─홀드 (+0.000)
+    BB 63,690~66,070원 현재 65,600원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 80%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.63x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+2026-12-08 12:05:19.825 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,735원 | 손절 -3.87%(ATR)
+    VWAP 3,647원 +2.43% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,596~3,759원 현재 3,735원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 85%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:10:00.205 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:10:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:10:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:10:00.337 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:10:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:10:04.569 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 294초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:10:08.862 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,400원 | 손절 -4.00%(ATR)
+    VWAP 64,213원 +1.85% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.9 (기준 30/74) ─홀드 (+0.000)
+    BB 63,904~66,006원 현재 65,400원 ─홀드 (+0.000)  ← 중간 [───────●──] 71%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.80x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:10:13.588 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -3.93%(ATR)
+    VWAP 3,649원 +1.68% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,611~3,753원 현재 3,710원 ─홀드 (+0.000)  ← 중간 [──────●───] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.11x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:15:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:15:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:15:00.191 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:15:00.340 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:15:00.346 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:15:04.582 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:15:05.963 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,200원 | 손절 -4.00%(ATR)
+    VWAP 64,222원 +1.52% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.7 (기준 30/74) ─홀드 (+0.000)
+    BB 64,160~65,880원 현재 65,200원 ─홀드 (+0.000)  ← 중간 [──────●───] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:15:11.633 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -3.75%(ATR)
+    VWAP 3,650원 +1.38% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,629~3,744원 현재 3,700원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:20:00.151 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:20:00.154 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:20:00.161 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:20:00.290 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:20:00.297 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:20:01.135 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 2건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:20:01.989 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,300원 | 손절 -4.00%(ATR)
+    VWAP 64,243원 +1.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.8 (기준 30/74) ─홀드 (+0.000)
+    BB 64,273~65,877원 현재 65,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:20:03.055 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,690원 | 손절 -3.63%(ATR)
+    VWAP 3,651원 +1.07% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,638~3,740원 현재 3,690원 ─홀드 (+0.000)  ← 중간 [─────●────] 51%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.87x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:25:00.141 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:25:00.142 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:25:00.148 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:25:00.265 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:25:00.270 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:25:04.726 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:25:05.815 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,100원 | 손절 -4.00%(ATR)
+    VWAP 64,254원 +1.32% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.6 (기준 30/74) ─홀드 (+0.000)
+    BB 64,400~65,830원 현재 65,100원 ─홀드 (+0.000)  ← 중간 [────●─────] 49%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:25:10.152 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,680원 | 손절 -3.51%(ATR)
+    VWAP 3,652원 +0.78% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,650~3,733원 현재 3,680원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.69x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:30:00.152 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:30:00.156 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:30:00.163 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:30:00.293 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:30:00.300 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:30:03.973 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:30:09.327 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,400원 | 손절 -3.89%(ATR)
+    VWAP 64,259원 +1.78% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 64,604~65,766원 현재 65,400원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:30:14.713 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,695원 | 손절 -3.48%(ATR)
+    VWAP 3,652원 +1.18% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,660~3,730원 현재 3,695원 ─홀드 (+0.000)  ← 중간 [─────●────] 50%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:35:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:35:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:35:00.206 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:35:00.341 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:35:00.347 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:35:04.214 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:35:13.334 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,500원 | 손절 -3.71%(ATR)
+    VWAP 64,276원 +1.90% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 64,699~65,771원 현재 65,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:35:17.704 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,715원 | 손절 -3.44%(ATR)
+    VWAP 3,653원 +1.70% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,666~3,731원 현재 3,715원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:40:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:40:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:40:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:40:00.310 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:40:00.317 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:40:02.312 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:40:04.519 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,800원 | 손절 -3.74%(ATR)
+    VWAP 64,295원 +2.34% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.6 (기준 30/74) ─홀드 (+0.000)
+    BB 64,764~65,856원 현재 65,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 95%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.43x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:40:06.635 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -3.28%(ATR)
+    VWAP 3,654원 +1.55% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,672~3,729원 현재 3,710원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.55x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:45:00.157 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:45:00.159 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:45:00.167 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:45:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:45:00.303 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:45:01.413 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:45:02.651 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,600원 | 손절 -3.74%(ATR)
+    VWAP 64,317원 +2.00% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.6 (기준 30/74) ─홀드 (+0.000)
+    BB 64,749~65,911원 현재 65,600원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.52x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:45:03.853 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,705원 | 손절 -3.24%(ATR)
+    VWAP 3,654원 +1.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,672~3,729원 현재 3,705원 ─홀드 (+0.000)  ← 중간 [─────●────] 58%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.39x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:50:00.125 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:50:00.887 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:50:00.894 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:50:01.028 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:50:01.036 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:50:04.001 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:50:06.769 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,800원 | 손절 -3.73%(ATR)
+    VWAP 64,336원 +2.28% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.6 (기준 30/74) ─홀드 (+0.000)
+    BB 64,759~65,971원 현재 65,800원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 86%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.52x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:50:12.959 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,720원 | 손절 -3.27%(ATR)
+    VWAP 3,656원 +1.76% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,674~3,732원 현재 3,720원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:55:00.145 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 12:55:00.147 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 12:55:00.154 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 12:55:00.283 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 12:55:00.289 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 12:55:08.473 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 12:55:10.745 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,600원 | 손절 -3.63%(ATR)
+    VWAP 64,373원 +1.91% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.3 (기준 30/74) ─홀드 (+0.000)
+    BB 64,808~65,952원 현재 65,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 12:55:14.780 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,715원 | 손절 -3.04%(ATR)
+    VWAP 3,656원 +1.61% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.5 (기준 30/74) ─홀드 (+0.000)
+    BB 3,676~3,733원 현재 3,715원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:00:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:00:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:00:00.203 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:00:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:00:00.344 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:00:01.920 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 293초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:00:03.050 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,600원 | 손절 -3.52%(ATR)
+    VWAP 64,387원 +1.88% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.2 (기준 30/74) ─홀드 (+0.000)
+    BB 64,980~65,890원 현재 65,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:00:04.759 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,705원 | 손절 -3.01%(ATR)
+    VWAP 3,657원 +1.32% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,680~3,730원 현재 3,705원 ─홀드 (+0.000)  ← 중간 [─────●────] 50%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.40x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:05:00.165 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:05:00.167 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:05:00.173 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:05:00.302 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:05:00.307 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:05:07.465 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 306초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:05:13.801 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,600원 | 손절 -3.58%(ATR)
+    VWAP 64,422원 +1.83% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 65,047~65,863원 현재 65,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:05:19.129 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -2.88%(ATR)
+    VWAP 3,657원 +1.44% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,682~3,730원 현재 3,710원 ─홀드 (+0.000)  ← 중간 [─────●────] 58%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.52x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:10:00.124 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:10:00.124 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:10:00.130 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:10:00.256 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:10:00.262 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:10:04.984 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:10:10.395 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,000원 | 손절 -3.56%(ATR)
+    VWAP 64,447원 +0.86% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.1 (기준 30/74) ─홀드 (+0.000)
+    BB 64,937~65,893원 현재 65,000원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 7%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:10:15.463 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,695원 | 손절 -2.87%(ATR)
+    VWAP 3,658원 +1.02% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,681~3,730원 현재 3,695원 ─홀드 (+0.000)  ← 중간 [──●───────] 28%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.64x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:15:00.118 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:15:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:15:00.124 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:15:00.238 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:15:00.244 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:15:04.302 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:15:07.899 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.31 B1/S0 | 현재가 64,800원 | 손절 -3.63%(ATR)
+    VWAP 64,457원 +0.53% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 46.2 (기준 30/74) ─홀드 (+0.000)
+    BB 64,761~65,979원 현재 64,800원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.44x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-08 13:15:12.608 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -2.80%(ATR)
+    VWAP 3,658원 +1.14% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,681~3,729원 현재 3,700원 ─홀드 (+0.000)  ← 중간 [───●──────] 39%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.90x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:20:00.134 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:20:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:20:00.140 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:20:00.254 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:20:00.259 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:20:03.024 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:20:05.369 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.31 B1/S0 | 현재가 64,800원 | 손절 -3.53%(ATR)
+    VWAP 64,465원 +0.52% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 46.2 (기준 30/74) ─홀드 (+0.000)
+    BB 64,661~66,019원 현재 64,800원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.73x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-08 13:20:08.254 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,685원 | 손절 -2.79%(ATR)
+    VWAP 3,659원 +0.72% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,677~3,731원 현재 3,685원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 15%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.53x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:25:00.121 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:25:00.122 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:25:00.128 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:25:00.240 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:25:00.245 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:25:00.988 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:25:01.824 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 64,900원 | 손절 -3.48%(ATR)
+    VWAP 64,469원 +0.67% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 47.4 (기준 30/74) ─홀드 (+0.000)
+    BB 64,633~66,017원 현재 64,900원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 19%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.55x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:25:02.923 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,690원 | 손절 -2.72%(ATR)
+    VWAP 3,659원 +0.84% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,676~3,730원 현재 3,690원 ─홀드 (+0.000)  ← 중간 [──●───────] 25%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.75x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:30:00.165 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:30:00.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:30:00.172 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:30:00.281 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:30:00.287 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:30:05.207 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:30:13.330 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,200원 | 손절 -3.42%(ATR)
+    VWAP 64,476원 +1.12% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.1 (기준 30/74) ─홀드 (+0.000)
+    BB 64,663~66,007원 현재 65,200원 ─홀드 (+0.000)  ← 중간 [───●──────] 40%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:30:16.150 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,695원 | 손절 -2.66%(ATR)
+    VWAP 3,660원 +0.97% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,676~3,730원 현재 3,695원 ─홀드 (+0.000)  ← 중간 [───●──────] 35%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.55x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:35:00.121 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:35:00.122 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:35:00.131 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:35:00.248 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:35:00.254 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:35:05.511 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:35:08.524 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,400원 | 손절 -3.38%(ATR)
+    VWAP 64,489원 +1.41% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.4 (기준 30/74) ─홀드 (+0.000)
+    BB 64,663~66,007원 현재 65,400원 ─홀드 (+0.000)  ← 중간 [─────●────] 55%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.14x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:35:11.797 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -2.59%(ATR)
+    VWAP 3,660원 +1.36% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,677~3,730원 현재 3,710원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.02x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:40:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:40:00.120 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:40:00.126 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:40:00.238 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:40:00.245 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:40:05.864 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:40:09.820 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,600원 | 손절 -3.39%(ATR)
+    VWAP 64,512원 +1.69% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.5 (기준 30/74) ─홀드 (+0.000)
+    BB 64,668~66,012원 현재 65,600원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.46x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:40:13.594 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,700원 | 손절 -2.69%(ATR)
+    VWAP 3,661원 +1.07% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,680~3,725원 현재 3,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 45%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:45:00.140 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:45:00.141 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:45:00.149 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:45:00.267 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:45:00.273 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:45:05.939 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:45:07.800 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,800원 | 손절 -3.29%(ATR)
+    VWAP 64,537원 +1.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.6 (기준 30/74) ─홀드 (+0.000)
+    BB 64,653~66,077원 현재 65,800원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.45x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:45:11.438 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,710원 | 손절 -2.54%(ATR)
+    VWAP 3,661원 +1.33% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.6 (기준 30/74) ─홀드 (+0.000)
+    BB 3,680~3,725원 현재 3,710원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.83x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:50:00.126 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:50:00.127 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:50:00.132 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:50:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:50:00.247 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:50:05.805 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:50:12.037 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 65,900원 | 손절 -3.26%(ATR)
+    VWAP 64,553원 +2.09% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.7 (기준 30/74) ─홀드 (+0.000)
+    BB 64,654~66,146원 현재 65,900원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.98x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:50:19.971 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,715원 | 손절 -2.54%(ATR)
+    VWAP 3,662원 +1.45% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,680~3,727원 현재 3,715원 ─홀드 (+0.000)  ← 중간 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.16x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:55:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 13:55:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 13:55:00.190 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 13:55:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 13:55:00.308 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 13:55:06.080 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 13:55:11.953 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 66,200원 | 손절 -3.42%(ATR)
+    VWAP 64,635원 +2.42% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 61.4 (기준 30/74) ─홀드 (+0.000)
+    BB 64,591~66,329원 현재 66,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 93%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 13:55:13.341 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,725원 | 손절 -2.49%(ATR)
+    VWAP 3,663원 +1.68% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.6 (기준 30/74) ─홀드 (+0.000)
+    BB 3,680~3,731원 현재 3,725원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 88%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:00:00.132 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:00:00.133 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:00:00.138 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:00:00.257 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:00:00.262 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:00:02.595 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:00:04.046 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 66,700원 | 손절 -3.80%(ATR)
+    VWAP 64,781원 +2.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 65.5 (기준 30/74) ─홀드 (+0.000)
+    BB 64,440~66,670원 현재 66,700원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 101%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.53x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:00:05.633 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,715원 | 손절 -2.40%(ATR)
+    VWAP 3,664원 +1.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,686~3,728원 현재 3,715원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:05:00.169 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:05:00.171 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:05:00.177 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:05:00.293 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:05:00.299 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:05:06.566 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:05:13.510 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 67,600원 | 손절 -4.00%(ATR)
+    VWAP 65,068원 +3.89% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 71.5 (기준 30/74) ─홀드 (+0.000)
+    BB 64,100~67,330원 현재 67,600원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 108%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 5.83x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:05:20.651 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,730원 | 손절 -2.49%(ATR)
+    VWAP 3,665원 +1.77% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,684~3,735원 현재 3,730원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:10:00.126 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:10:00.127 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:10:00.132 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:10:00.248 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:10:00.253 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:10:05.415 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:10:11.596 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 67,800원 | 손절 -4.00%(ATR)
+    VWAP 65,231원 +3.94% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 72.6 (기준 30/74) ─홀드 (+0.000)
+    BB 63,955~67,715원 현재 67,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 102%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:10:16.906 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,730원 | 손절 -2.45%(ATR)
+    VWAP 3,666원 +1.75% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,684~3,737원 현재 3,730원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:15:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:15:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:15:00.125 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:15:00.240 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:15:00.246 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:15:03.262 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:15:10.033 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 68,200원 | 손절 -4.00%(ATR)
+    VWAP 65,504원 +4.12% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 74.6 (기준 30/74) ─홀드 (+0.000)
+    BB 63,740~68,210원 현재 68,200원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 100%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.37x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:15:13.185 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,735원 | 손절 -2.41%(ATR)
+    VWAP 3,668원 +1.83% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,682~3,742원 현재 3,735원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 88%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.22x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:20:00.125 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:20:00.126 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:20:00.131 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:20:00.240 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:20:00.246 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:20:08.775 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 306초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:20:09.736 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 69,800원 | 손절 -4.00%(ATR)
+    VWAP 65,948원 +5.84% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 79.7 (기준 30/74) ─홀드 (+0.000)
+    BB 63,127~69,413원 현재 69,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 106%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.76x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:20:17.944 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,755원 | 손절 -2.41%(ATR)
+    VWAP 3,670원 +2.31% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.3 (기준 30/74) ─홀드 (+0.000)
+    BB 3,677~3,753원 현재 3,755원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 103%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.96x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:25:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:25:00.117 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:25:00.122 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:25:00.237 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:25:00.243 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:25:05.842 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 1건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:25:09.727 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 69,800원 | 손절 -4.00%(ATR)
+    VWAP 66,318원 +5.25% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 79.6 (기준 30/74) ─홀드 (+0.000)
+    BB 62,950~70,000원 현재 69,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 97%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:25:14.011 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,740원 | 손절 -2.38%(ATR)
+    VWAP 3,672원 +1.84% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.5 (기준 30/74) ─홀드 (+0.000)
+    BB 3,678~3,753원 현재 3,740원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:30:00.124 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:30:00.125 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:30:00.130 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:30:00.228 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:30:00.233 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:30:04.309 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:30:08.887 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,800원 | 손절 -4.00%(ATR)
+    VWAP 66,673원 +6.19% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 83.4 (기준 30/74) ─홀드 (+0.000)
+    BB 62,617~70,933원 현재 70,800원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 98%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:30:09.884 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,760원 | 손절 -2.47%(ATR)
+    VWAP 3,674원 +2.35% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,673~3,764원 현재 3,760원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 95%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.53x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:35:00.127 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:35:00.128 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:35:00.133 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:35:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:35:00.248 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:35:02.475 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:35:03.595 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 71,000원 | 손절 -4.00%(ATR)
+    VWAP 67,095원 +5.82% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 82.7 (기준 30/74) ─홀드 (+0.000)
+    BB 62,472~71,638원 현재 71,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 93%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.49x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:35:07.956 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,785원 | 손절 -2.50%(ATR)
+    VWAP 3,678원 +2.91% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,666~3,782원 현재 3,785원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 102%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.85x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:40:00.128 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:40:00.129 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:40:00.134 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:40:00.246 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:40:00.252 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:40:03.279 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:40:06.199 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 71,200원 | 손절 -4.00%(ATR)
+    VWAP 67,368원 +5.69% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 84.3 (기준 30/74) ─홀드 (+0.000)
+    BB 62,467~72,233원 현재 71,200원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:40:09.056 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,775원 | 손절 -2.59%(ATR)
+    VWAP 3,682원 +2.53% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,667~3,787원 현재 3,775원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 90%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.84x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:45:00.139 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:45:00.140 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:45:00.145 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:45:00.257 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:45:00.263 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:45:04.079 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:45:08.792 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,100원 | 손절 -4.00%(ATR)
+    VWAP 67,526원 +3.81% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 72.5 (기준 30/74) ─홀드 (+0.000)
+    BB 62,792~72,318원 현재 70,100원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:45:13.449 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,765원 | 손절 -2.59%(ATR)
+    VWAP 3,684원 +2.21% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 61.0 (기준 30/74) ─홀드 (+0.000)
+    BB 3,671~3,789원 현재 3,765원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 80%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.28x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:50:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:50:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:50:00.141 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:50:00.250 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:50:00.255 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:50:04.003 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:50:07.931 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,200원 | 손절 -4.00%(ATR)
+    VWAP 67,603원 +3.84% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 73.0 (기준 30/74) ─홀드 (+0.000)
+    BB 63,126~72,534원 현재 70,200원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.09x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:50:13.396 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,775원 | 손절 -2.53%(ATR)
+    VWAP 3,685원 +2.45% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.8 (기준 30/74) ─홀드 (+0.000)
+    BB 3,673~3,796원 현재 3,775원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.06x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:55:00.147 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 14:55:00.148 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 14:55:00.153 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 14:55:00.261 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 14:55:00.266 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 14:55:04.144 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 14:55:08.567 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,100원 | 손절 -4.00%(ATR)
+    VWAP 67,653원 +3.62% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 71.9 (기준 30/74) ─홀드 (+0.000)
+    BB 63,543~72,637원 현재 70,100원 ─홀드 (+0.000)  ← 중간 [───────●──] 72%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.71x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 14:55:12.784 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,775원 | 손절 -2.62%(ATR)
+    VWAP 3,687원 +2.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.2 (기준 30/74) ─홀드 (+0.000)
+    BB 3,679~3,798원 현재 3,775원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.14x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:00:00.140 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:00:00.141 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:00:00.147 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:00:00.259 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:00:00.264 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:00:02.064 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 15:00:04.384 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 69,700원 | 손절 -4.00%(ATR)
+    VWAP 67,702원 +2.95% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 68.3 (기준 30/74) ─홀드 (+0.000)
+    BB 64,001~72,619원 현재 69,700원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.79x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:00:07.584 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,780원 | 손절 -2.52%(ATR)
+    VWAP 3,689원 +2.47% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.1 (기준 30/74) ─홀드 (+0.000)
+    BB 3,685~3,801원 현재 3,780원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 82%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.87x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:05:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:05:00.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:05:00.249 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:05:00.364 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:05:00.369 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:05:03.327 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 15:05:07.059 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 69,800원 | 손절 -4.00%(ATR)
+    VWAP 67,729원 +3.06% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 68.1 (기준 30/74) ─홀드 (+0.000)
+    BB 64,464~72,646원 현재 69,800원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.44x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:05:11.504 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,785원 | 손절 -2.42%(ATR)
+    VWAP 3,691원 +2.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,691~3,805원 현재 3,785원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:10:00.122 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:10:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:10:00.204 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:10:00.327 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:10:00.332 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:10:06.588 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 15:10:09.694 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,100원 | 손절 -4.00%(ATR)
+    VWAP 67,753원 +3.46% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 70.2 (기준 30/74) ─홀드 (+0.000)
+    BB 64,973~72,657원 현재 70,100원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:10:19.036 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,800원 | 손절 -2.55%(ATR)
+    VWAP 3,695원 +2.83% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 66.4 (기준 30/74) ─홀드 (+0.000)
+    BB 3,693~3,814원 현재 3,800원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.77x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:15:00.134 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:15:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:15:00.141 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:15:00.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:15:00.250 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:15:01.986 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 295초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 0.0건/s
+2026-12-08 15:15:03.177 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,200원 | 손절 -4.00%(ATR)
+    VWAP 67,789원 +3.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 70.7 (기준 30/74) ─홀드 (+0.000)
+    BB 65,470~72,630원 현재 70,200원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.53x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:15:05.247 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,795원 | 손절 -2.46%(ATR)
+    VWAP 3,698원 +2.63% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.7 (기준 30/74) ─홀드 (+0.000)
+    BB 3,697~3,817원 현재 3,795원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:20:00.176 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:20:00.178 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:20:00.184 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:20:00.303 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:20:00.309 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:20:07.560 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 306초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 15:20:12.744 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,300원 | 손절 -4.00%(ATR)
+    VWAP 67,826원 +3.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 70.4 (기준 30/74) ─홀드 (+0.000)
+    BB 66,028~72,552원 현재 70,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:20:13.971 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,795원 | 손절 -2.38%(ATR)
+    VWAP 3,700원 +2.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,703~3,820원 현재 3,795원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.97x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:25:00.130 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:25:00.131 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:25:00.136 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:25:00.251 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:25:00.256 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:25:01.192 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 294초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 0.0건/s
+2026-12-08 15:25:02.302 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,300원 | 손절 -4.00%(ATR)
+    VWAP 67,826원 +3.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 70.3 (기준 30/74) ─홀드 (+0.000)
+    BB 66,671~72,369원 현재 70,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:25:04.043 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,795원 | 손절 -2.21%(ATR)
+    VWAP 3,700원 +2.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,711~3,820원 현재 3,795원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.97x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:30:00.130 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 15:30:00.649 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 15:30:00.655 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 15:30:00.767 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 15:30:00.773 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 15:30:01.292 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-08 15:30:02.750 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 218410 RFHIC [ensemble] HOLD score=+0.00 B0/S0 | 현재가 70,300원 | 손절 -3.94%(ATR)
+    VWAP 67,826원 +3.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 70.2 (기준 30/74) ─홀드 (+0.000)
+    BB 67,327~72,133원 현재 70,300원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:30:03.804 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 069540 빛과전자 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 3,795원 | 손절 -2.06%(ATR)
+    VWAP 3,700원 +2.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.9 (기준 30/74) ─홀드 (+0.000)
+    BB 3,717~3,822원 현재 3,795원 ─홀드 (+0.000)  ← 중간 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.97x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-08 15:35:00.136 | INFO     | stock_bot.live.review:run_daily_review:557 - daily review 2026-12-08 — 0건
+2026-12-08 15:35:00.138 | INFO     | stock_bot.live.review:run_daily_review:563 - daily review skip — 스톡봇 매매 꺼짐(STOCK_TRADE_ENABLED=false)·체결 0건
+2026-12-08 16:00:00.373 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 16:00:00.385 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 16:00:00.397 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 16:00:00.515 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 16:00:00.521 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 17:00:00.484 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 17:00:00.508 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 17:00:00.524 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 17:00:00.707 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 17:00:00.718 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 18:00:00.477 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 18:00:00.487 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 18:00:00.496 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 18:00:00.618 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 18:00:00.624 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 19:00:00.254 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 19:00:00.256 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 19:00:00.262 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 19:00:00.511 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 19:00:00.517 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 20:00:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 20:00:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 20:00:00.180 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 20:00:00.315 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 20:00:00.321 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 21:00:00.167 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 21:00:00.168 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 21:00:00.173 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 21:00:00.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 21:00:00.309 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 22:00:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 22:00:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 22:00:00.178 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 22:00:00.306 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 22:00:00.312 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)
+2026-12-08 23:00:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [218410]
+2026-12-08 23:00:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 218410
+2026-12-08 23:00:00.180 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 218410 new=0/1 (모두 중복)
+2026-12-08 23:00:00.315 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 069540
+2026-12-08 23:00:00.321 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 069540 new=0/1 (모두 중복)

@@ -104,8 +104,8 @@ export function DeviceList({
       </ul>
 
       {editing && (
-        <div className="modal" onClick={closeEditor}>
-          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="modal">
+          <div className="dialog">
             <h2>{editing.id ? '기기 편집' : '기기 추가'}</h2>
             <label>
               이름

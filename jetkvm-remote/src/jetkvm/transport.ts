@@ -51,6 +51,8 @@ interface JetKvmIpcBridge {
    *  only). publicIp: see ConnectOptions.publicIp in client.ts -- applied
    *  the same way to the settings page's own separate WebRTC connection. */
   setProxyTarget(base: string, publicIp?: string): Promise<void>;
+  /** Local clipboard text (Electron only). */
+  readClipboard(): Promise<string>;
 }
 
 declare global {

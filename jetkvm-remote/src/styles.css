@@ -240,6 +240,20 @@ textarea {
 .password-row button {
   flex: none;
 }
+.ime-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ime-row span {
+  flex: 1;
+}
+.ime-row button[aria-pressed='true'] {
+  background: var(--accent, #3b82f6);
+  color: #fff;
+}
 .paste-box {
   width: 100%;
   min-height: 160px;

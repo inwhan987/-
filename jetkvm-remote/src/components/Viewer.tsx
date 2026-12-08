@@ -5,6 +5,7 @@ import { charToKey, KEY_CODES, KeyboardState, MOD, MOUSE_BTN, mouseButtonBit } f
 import { translateSettingsPage } from '../jetkvm/settingsTranslations';
 import type { SavedDevice } from '../storage/devices';
 import { lanBase, probeJetKvm } from '../jetkvm/transport';
+import { textToKeySteps } from '../jetkvm/hangul';
 
 // Windows' IME toggle keys (한/영, 한자) very often fire keydown without a
 // matching keyup -- Windows' own input-method layer swallows the release
@@ -329,6 +330,33 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
   const [pasteText, setPasteText] = useState('');
   const [pasteProgress, setPasteProgress] = useState<{ done: number; total: number } | null>(null);
   const pasteCancelRef = useRef(false);
+  const pasteBusyRef = useRef(false);
+  // The host IME's 한/영 mode can't be read back, so it is tracked: flipped on
+  // every 한/영 tap the app forwards, and settable in the paste box.
+  const imeKey = `jetkvm.remoteIme.${device.id}`;
+  const [remoteKo, setRemoteKoState] = useState(() => {
+    try {
+      return localStorage.getItem(imeKey) === 'ko';
+    } catch {
+      return false;
+    }
+  });
+  const remoteKoRef = useRef(remoteKo);
+  const setRemoteKo = (ko: boolean) => {
+    remoteKoRef.current = ko;
+    setRemoteKoState(ko);
+    try {
+      localStorage.setItem(imeKey, ko ? 'ko' : 'en');
+    } catch {
+      /* best-effort */
+    }
+  };
+  // Local clipboard text at the last Ctrl+C/X sent to the host: while the
+  // local clipboard still holds exactly that, Ctrl+V belongs to the host.
+  const remoteCopySnapshotRef = useRef<string | undefined>(undefined);
+  const ctrlVRef = useRef<() => void>(() => {});
+  const remoteCopyRef = useRef<() => void>(() => {});
+  const imeTapRef = useRef<() => void>(() => {});
   // Android has its own same-origin settings proxy (JetKvmProxyServer.java),
   // unlike iOS -- detected once up front so the ⚙ 설정 click handler and
   // SettingsFrame below can both stay synchronous.
@@ -598,8 +626,16 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
       e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
     const onDown = (e: KeyboardEvent) => {
       if (isLocalField(e)) return;
+      const ctrlOnly = e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey;
+      if (ctrlOnly && e.code === 'KeyV') {
+        e.preventDefault();
+        if (!e.repeat) ctrlVRef.current();
+        return;
+      }
+      if (ctrlOnly && (e.code === 'KeyC' || e.code === 'KeyX') && !e.repeat) remoteCopyRef.current();
       if (IME_TOGGLE_CODES.has(e.code)) {
         e.preventDefault();
+        if (e.code === 'Lang1') imeTapRef.current();
         const usage = KEY_CODES[e.code];
         const r = kb.report();
         clientRef.current?.keyboardReport(r.modifier | stickyModRef.current, [...r.keys, usage]);
@@ -904,6 +940,7 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
   const tapKey = (usage: number, extraMod = 0) => {
     const c = clientRef.current;
     if (!c) return;
+    if (usage === KEY_CODES.Lang1) setRemoteKo(!remoteKoRef.current);
     const physical = kbRef.current.report();
     c.keyboardReport(extraMod | stickyMod | physical.modifier, [usage, ...physical.keys]);
     setTimeout(() => c.keyboardReport(physical.modifier, physical.keys), 60);
@@ -981,44 +1018,93 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
 
   // Types text on the remote host one key press at a time, using the same
   // keyboard reports as the on-screen keyboard (works on any firmware).
-  // Only characters with a US-layout key are sent; e.g. Hangul is skipped.
-  const typeKeys = (text: string) =>
-    Array.from(text.replace(/\r\n?/g, '\n')).flatMap((ch) => {
-      if (ch === '\n') return [{ usage: KEY_CODES.Enter, shift: false }];
-      if (ch === '\t') return [{ usage: KEY_CODES.Tab, shift: false }];
-      const k = charToKey(ch);
-      return k ? [k] : [];
-    });
-
-  const openPaste = async () => {
-    setShowPaste(true);
+  // Hangul goes through the host's 2-beolsik IME (see hangul.ts).
+  const typeText = async (text: string, onProgress?: (done: number, total: number) => void) => {
+    const c = clientRef.current;
+    if (!c || pasteBusyRef.current) return;
+    const startKo = remoteKoRef.current;
+    const { steps } = textToKeySteps(text, startKo);
+    if (!steps.length) return;
+    pasteBusyRef.current = true;
+    pasteCancelRef.current = false;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    let ko = startKo;
     try {
-      const clip = await navigator.clipboard.readText();
-      if (clip) setPasteText(clip);
-    } catch {
-      /* clipboard read not permitted here -- the user pastes into the box */
+      for (let i = 0; i < steps.length; i++) {
+        if (pasteCancelRef.current) break;
+        const k = steps[i];
+        c.keyboardReport(k.shift ? MOD.LSHIFT : 0, [k.usage]);
+        await wait(15);
+        c.keyboardReport(0, []);
+        // The IME needs a moment to switch before the next key lands.
+        await wait(k.toggle ? 120 : 15);
+        if (k.toggle) ko = !ko;
+        if (onProgress && (i % 10 === 9 || i === steps.length - 1)) onProgress(i + 1, steps.length);
+      }
+      if (ko !== startKo) {
+        // Stopped part-way: put the IME back the way it was.
+        c.keyboardReport(0, [KEY_CODES.Lang1]);
+        await wait(15);
+        c.keyboardReport(0, []);
+      }
+    } finally {
+      const held = kbRef.current.report();
+      c.keyboardReport(held.modifier | stickyModRef.current, held.keys);
+      pasteBusyRef.current = false;
     }
   };
 
-  const sendPaste = async () => {
-    const c = clientRef.current;
-    const keys = typeKeys(pasteText);
-    if (!c || keys.length === 0) return;
-    pasteCancelRef.current = false;
-    setPasteProgress({ done: 0, total: keys.length });
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    for (let i = 0; i < keys.length; i++) {
-      if (pasteCancelRef.current) break;
-      c.keyboardReport(keys[i].shift ? MOD.LSHIFT : 0, [keys[i].usage]);
-      await wait(15);
-      c.keyboardReport(0, []);
-      await wait(15);
-      if (i % 10 === 9) setPasteProgress({ done: i + 1, total: keys.length });
+  const readLocalClipboard = async (): Promise<string | null> => {
+    try {
+      return window.jetkvmIpc ? await window.jetkvmIpc.readClipboard() : await navigator.clipboard.readText();
+    } catch {
+      return null;
     }
+  };
+
+  const openPaste = async () => {
+    setShowPaste(true);
+    const clip = await readLocalClipboard();
+    if (clip) setPasteText(clip);
+  };
+
+  const sendPaste = async () => {
+    setPasteProgress({ done: 0, total: 1 });
+    await typeText(pasteText, (done, total) => setPasteProgress({ done, total }));
     setPasteProgress(null);
     setShowPaste(false);
     setPasteText('');
   };
+
+  ctrlVRef.current = () => {
+    void (async () => {
+      if (pasteBusyRef.current) return;
+      const text = await readLocalClipboard();
+      const hostOwnsPaste = remoteCopySnapshotRef.current !== undefined && text === remoteCopySnapshotRef.current;
+      if (text && !hostOwnsPaste) {
+        if (Array.from(text).length > 2000) {
+          setPasteText(text);
+          setShowPaste(true);
+          return;
+        }
+        await typeText(text);
+        return;
+      }
+      const c = clientRef.current;
+      if (!c) return;
+      const held = kbRef.current.report();
+      const mod = held.modifier | stickyModRef.current;
+      c.keyboardReport(mod | MOD.LCTRL, [...held.keys, KEY_CODES.KeyV]);
+      setTimeout(() => c.keyboardReport(mod, held.keys), 60);
+    })();
+  };
+  remoteCopyRef.current = () => {
+    // Read after the host has had the copy; the snapshot is the *local* text.
+    void readLocalClipboard().then((t) => {
+      remoteCopySnapshotRef.current = t ?? '';
+    });
+  };
+  imeTapRef.current = () => setRemoteKo(!remoteKoRef.current);
 
   // 화면회전 (Capacitor 공식 플러그인 전용)
   const rotateScreen = async () => {
@@ -1225,8 +1311,8 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
       )}
 
       {showPaste && (
-        <div className="modal" onClick={() => !pasteProgress && setShowPaste(false)}>
-          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="modal">
+          <div className="dialog">
             <h2>텍스트 붙여넣기</h2>
             <textarea
               className="paste-box"
@@ -1236,10 +1322,20 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
               disabled={!!pasteProgress}
               autoFocus
             />
+            <div className="ime-row">
+              <span>원격 PC 현재 입력 상태</span>
+              <button aria-pressed={!remoteKo} onClick={() => setRemoteKo(false)} disabled={!!pasteProgress}>
+                영문
+              </button>
+              <button aria-pressed={remoteKo} onClick={() => setRemoteKo(true)} disabled={!!pasteProgress}>
+                한글
+              </button>
+            </div>
             <span className="field-hint">
-              영문, 숫자, 기호, 줄바꿈만 입력됩니다(한글 제외).
+              한글은 원격 PC의 두벌식 입력기로 입력됩니다. 원격 PC의 실제 한/영 상태와 위
+              선택이 다르면 글자가 깨지니, 맞춰서 골라 주세요.
               {(() => {
-                const skipped = Array.from(pasteText.replace(/\r\n?/g, '\n')).length - typeKeys(pasteText).length;
+                const { skipped } = textToKeySteps(pasteText, remoteKo);
                 return skipped > 0 ? ` 입력할 수 없는 글자 ${skipped}개는 건너뜁니다.` : '';
               })()}
             </span>
@@ -1254,7 +1350,7 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
               ) : (
                 <>
                   <button onClick={() => setShowPaste(false)}>취소</button>
-                  <button className="primary" onClick={() => void sendPaste()} disabled={!typeKeys(pasteText).length}>
+                  <button className="primary" onClick={() => void sendPaste()} disabled={!textToKeySteps(pasteText, remoteKo).steps.length}>
                     입력하기
                   </button>
                 </>
@@ -1386,7 +1482,7 @@ function SettingsFrame({
   // any video/canvas the page creates later once its own connection opens.
   //
   // The real page's own "← Back to KVM" link is also hidden — the only way
-  // out of this modal should be our own ✕/backdrop-click, not a navigation
+  // out of this modal should be our own ✕ button, not a navigation
   // inside the iframe that would leave our app on some other in-page route.
   // No stable selector for it is known, so this searches by visible text
   // instead, with a MutationObserver since the SPA may render it after the
@@ -1428,8 +1524,8 @@ function SettingsFrame({
   };
 
   return (
-    <div className="frame-backdrop" onClick={onClose}>
-      <div className="frame-panel" onClick={(e) => e.stopPropagation()}>
+    <div className="frame-backdrop">
+      <div className="frame-panel">
         <div className="frame-header">
           <h2>⚙ 설정</h2>
           <div className="frame-header-actions">

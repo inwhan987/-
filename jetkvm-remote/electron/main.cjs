@@ -1,7 +1,7 @@
 // Electron desktop shell (Windows / macOS / Linux).
 // Loads the same built web app (dist/) that mobile uses. Chromium's WebRTC
 // stack gives full-speed video and data channels on the desktop.
-const { app, BrowserWindow, ipcMain, shell, session, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, session, dialog, clipboard } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -295,6 +295,7 @@ ipcMain.handle('jetkvm-request', async (_event, { url, method, headers, body }) 
 // proxy below (the primary desktop path) since it's the one option that
 // works on every platform with zero extra infrastructure.
 ipcMain.handle('jetkvm-open-external', (_event, url) => shell.openExternal(url));
+ipcMain.handle('jetkvm-read-clipboard', () => clipboard.readText());
 
 // ---------------------------------------------------------------------------
 // Local reverse proxy so the settings iframe is same-origin as our own app.

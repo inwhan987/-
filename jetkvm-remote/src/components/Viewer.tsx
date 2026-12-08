@@ -325,6 +325,10 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
   };
 
   const [showSettings, setShowSettings] = useState(false);
+  const [showPaste, setShowPaste] = useState(false);
+  const [pasteText, setPasteText] = useState('');
+  const [pasteProgress, setPasteProgress] = useState<{ done: number; total: number } | null>(null);
+  const pasteCancelRef = useRef(false);
   // Android has its own same-origin settings proxy (JetKvmProxyServer.java),
   // unlike iOS -- detected once up front so the ⚙ 설정 click handler and
   // SettingsFrame below can both stay synchronous.
@@ -589,7 +593,11 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
       // keyboard actually sends Win+R instead of just R.
       clientRef.current?.keyboardReport(r.modifier | stickyModRef.current, r.keys);
     };
+    // Keys typed into our own text fields (the paste box) stay local.
+    const isLocalField = (e: KeyboardEvent) =>
+      e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
     const onDown = (e: KeyboardEvent) => {
+      if (isLocalField(e)) return;
       if (IME_TOGGLE_CODES.has(e.code)) {
         e.preventDefault();
         const usage = KEY_CODES[e.code];
@@ -604,6 +612,7 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
       }
     };
     const onUp = (e: KeyboardEvent) => {
+      if (isLocalField(e)) return;
       if (IME_TOGGLE_CODES.has(e.code)) {
         e.preventDefault();
         return; // already handled as a tap on keydown above
@@ -970,6 +979,47 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
     setTimeout(() => c.keyboardReport(0, []), 60);
   };
 
+  // Types text on the remote host one key press at a time, using the same
+  // keyboard reports as the on-screen keyboard (works on any firmware).
+  // Only characters with a US-layout key are sent; e.g. Hangul is skipped.
+  const typeKeys = (text: string) =>
+    Array.from(text.replace(/\r\n?/g, '\n')).flatMap((ch) => {
+      if (ch === '\n') return [{ usage: KEY_CODES.Enter, shift: false }];
+      if (ch === '\t') return [{ usage: KEY_CODES.Tab, shift: false }];
+      const k = charToKey(ch);
+      return k ? [k] : [];
+    });
+
+  const openPaste = async () => {
+    setShowPaste(true);
+    try {
+      const clip = await navigator.clipboard.readText();
+      if (clip) setPasteText(clip);
+    } catch {
+      /* clipboard read not permitted here -- the user pastes into the box */
+    }
+  };
+
+  const sendPaste = async () => {
+    const c = clientRef.current;
+    const keys = typeKeys(pasteText);
+    if (!c || keys.length === 0) return;
+    pasteCancelRef.current = false;
+    setPasteProgress({ done: 0, total: keys.length });
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    for (let i = 0; i < keys.length; i++) {
+      if (pasteCancelRef.current) break;
+      c.keyboardReport(keys[i].shift ? MOD.LSHIFT : 0, [keys[i].usage]);
+      await wait(15);
+      c.keyboardReport(0, []);
+      await wait(15);
+      if (i % 10 === 9) setPasteProgress({ done: i + 1, total: keys.length });
+    }
+    setPasteProgress(null);
+    setShowPaste(false);
+    setPasteText('');
+  };
+
   // 화면회전 (Capacitor 공식 플러그인 전용)
   const rotateScreen = async () => {
     try {
@@ -1045,6 +1095,9 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
             )}
           </>
         )}
+        <button onClick={() => void openPaste()} disabled={busy} title="텍스트 붙여넣기">
+          📋 붙여넣기
+        </button>
         <button
           onClick={reconnect}
           disabled={busy}
@@ -1169,6 +1222,46 @@ export function Viewer({ device, onDisconnect }: ViewerProps) {
           stats={stats}
           videoSize={videoSize}
         />
+      )}
+
+      {showPaste && (
+        <div className="modal" onClick={() => !pasteProgress && setShowPaste(false)}>
+          <div className="dialog" onClick={(e) => e.stopPropagation()}>
+            <h2>텍스트 붙여넣기</h2>
+            <textarea
+              className="paste-box"
+              value={pasteText}
+              onChange={(e) => setPasteText(e.target.value)}
+              placeholder="원격 PC에 입력할 텍스트를 붙여넣으세요"
+              disabled={!!pasteProgress}
+              autoFocus
+            />
+            <span className="field-hint">
+              영문, 숫자, 기호, 줄바꿈만 입력됩니다(한글 제외).
+              {(() => {
+                const skipped = Array.from(pasteText.replace(/\r\n?/g, '\n')).length - typeKeys(pasteText).length;
+                return skipped > 0 ? ` 입력할 수 없는 글자 ${skipped}개는 건너뜁니다.` : '';
+              })()}
+            </span>
+            <div className="dialog-actions">
+              {pasteProgress ? (
+                <>
+                  <span className="field-hint">
+                    입력 중 {pasteProgress.done}/{pasteProgress.total}
+                  </span>
+                  <button onClick={() => (pasteCancelRef.current = true)}>중지</button>
+                </>
+              ) : (
+                <>
+                  <button onClick={() => setShowPaste(false)}>취소</button>
+                  <button className="primary" onClick={() => void sendPaste()} disabled={!typeKeys(pasteText).length}>
+                    입력하기
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       {showSettings && (

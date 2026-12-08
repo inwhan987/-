@@ -97,7 +97,8 @@ button.danger {
   color: var(--danger);
 }
 
-input {
+input,
+textarea {
   font: inherit;
   color: var(--text);
   background: #0c0e12;
@@ -238,6 +239,13 @@ input {
 }
 .password-row button {
   flex: none;
+}
+.paste-box {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  box-sizing: border-box;
+  font-family: ui-monospace, Consolas, monospace;
 }
 .field-hint {
   font-size: 11px;

@@ -117,6 +117,7 @@ function withPublicIpCandidate(
 export class JetKvmClient {
   private pc: RTCPeerConnection | null = null;
   private rpc: RTCDataChannel | null = null;
+  private hid: RTCDataChannel | null = null;
   private signalingWs: WebSocket | null = null;
   private localCandidates: RTCIceCandidate[] = [];
   private pendingAnswer: ((answer: RTCSessionDescriptionInit) => void) | null = null;
@@ -405,6 +406,7 @@ export class JetKvmClient {
 
     const hidBinary = pc.createDataChannel('hidrpc', { ordered: true });
     hidBinary.binaryType = 'arraybuffer';
+    this.hid = hidBinary;
     pc.createDataChannel('hidrpc-unreliable-ordered', { ordered: true, maxRetransmits: 0 });
     pc.createDataChannel('hidrpc-unreliable-nonordered', { ordered: false, maxRetransmits: 0 });
 
@@ -649,12 +651,20 @@ export class JetKvmClient {
 
   /** Scroll wheel. Positive = up, negative = down (small integers). */
   wheelReport(wheelY: number, wheelX = 0) {
-    // The device's rpcWheelReport(wheelY, wheelX int8) requires BOTH --
-    // sending wheelY alone (fire-and-forget, so no error ever surfaces)
-    // silently did nothing on real hardware. wheelX defaults to 0 since
-    // nothing in this app does horizontal scroll yet.
-    const clamp = (v: number) => Math.max(-127, Math.min(127, v));
-    this.sendHid('wheelReport', { wheelY: clamp(wheelY), wheelX: clamp(wheelX) });
+    const clamp = (v: number) => Math.max(-127, Math.min(127, Math.round(v)));
+    const y = clamp(wheelY);
+    const x = clamp(wheelX);
+    // Same path the device's own web UI uses: a 3-byte binary WheelReport
+    // (type 0x04, int8 Y, int8 X) on the "hidrpc" channel. The JSON-RPC
+    // wheelReport below was confirmed to do nothing from the desktop app
+    // while the web UI scrolled the same host fine, so it is only a fallback
+    // for when the binary channel isn't open.
+    if (this.hid?.readyState === 'open') {
+      this.hid.send(new Uint8Array([0x04, y & 0xff, x & 0xff]));
+      return;
+    }
+    // The device's rpcWheelReport(wheelY, wheelX int8) requires BOTH.
+    this.sendHid('wheelReport', { wheelY: y, wheelX: x });
   }
 
   /** Live WebRTC stats for a "connection info" panel. Call while connected. */
@@ -738,6 +748,7 @@ export class JetKvmClient {
       /* ignore */
     }
     this.rpc = null;
+    this.hid = null;
     this.pc = null;
     this.signalingWs = null;
     if (this.state !== 'failed') this.setState('closed');

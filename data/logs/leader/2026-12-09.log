@@ -1,0 +1,592 @@
+2026-12-09 02:00:00.041 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-09 → 거래일 (출처: exchange_calendars)
+2026-12-09 02:08:41.932 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:181 - leader avgval prefetch [02:00] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1247종목 (전체 시총 캐시 2562) — 전수 프리페치 대상
+  [prefetch_avgval] 완료: 유니버스 1247 · 오늘자캐시 0 제외 · 대상 1247 · 성공 1232 · 실패 15 · 소요 511초
+  [prefetch_sectors] 대상 1247종목 · 기존캐시 hit 1246 · 조회 1
+  [prefetch_sectors] 완료: 유니버스 1247 · 기존캐시 1246 제외 · 조회 1 · 성공 1 · 실패 0 · 업종그룹 79 · 소요 0초
+2026-12-09 08:00:12.755 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: trade_symbols: 218410,069540 → 136540,030520
+2026-12-09 08:30:25.286 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 72일 · KRX-only (요청 20일 · top 100)
+    · 20261208 덮어씀: 코스피 7.99→13.55조 · 코스닥 3.64→5.15조
+    · 20261208: 코스피 13.55조 · 코스닥 5.15조
+    · 20261207: 코스피 14.35조 · 코스닥 5.57조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+  · … 이전 68일 생략
+2026-12-09 09:02:04.691 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:02] → 2026-12-09_public.jsonl
+2026-12-09 09:05:19.059 | INFO     | stock_bot.live.leader_0905:record_snapshot:270 - 0905 snapshot 16.0초: 테마 254 · c2_20=코로나19(음압병실/음압구급차) c2_50=냉각시스템(액침냉각 등) c1_80=None · 강한종목 5 · 추적 18
+2026-12-09 09:05:19.072 | INFO     | stock_bot.live.leader_0905:record_snapshot:276 - 0905 shadow G1: None · 현행1등 None · 대금제외1등 None · 5000억건너뜀 None
+2026-12-09 09:05:19.073 | INFO     | stock_bot.live.leader_0905:record_snapshot:276 - 0905 shadow G2: None · 현행1등 None · 대금제외1등 None · 5000억건너뜀 None
+2026-12-09 09:06:06.022 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62164초: 성공 0.0건/s · 초과 47건 · 설정 3.0/s · 모의 나눠쓰기 0.0건/s(실패 2) · 합계 0.0건/s
+2026-12-09 09:06:11.900 | INFO     | stock_bot.broker.kis:_apply_cap:211 - 실전 시세 상한 변경(웹) → 18.0/s
+2026-12-09 09:06:15.387 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:236 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 241 · 성공 238 · 실패 0 · 기존히트 0 · 소요 53초
+2026-12-09 09:07:13.188 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.9건/s · 초과 28건 · 설정 5.3/s · 모의 나눠쓰기 0.3건/s(실패 1) · 합계 1.1건/s
+2026-12-09 09:07:13.639 | INFO     | stock_bot.broker.kis:_apply_cap:211 - 실전 시세 상한 변경(웹) → 3.0/s
+2026-12-09 09:08:13.361 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.9건/s · 초과 33건 · 설정 3.0/s · 모의 나눠쓰기 0.4건/s(실패 1) · 합계 1.3건/s
+2026-12-09 09:09:14.472 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.7건/s · 초과 8건 · 설정 3.0/s · 모의 나눠쓰기 0.2건/s(실패 1) · 합계 0.8건/s
+2026-12-09 09:10:16.076 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.4건/s · 초과 4건 · 설정 3.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.5건/s
+2026-12-09 09:11:18.132 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.6건/s · 초과 5건 · 설정 3.0/s · 모의 나눠쓰기 0.5건/s(실패 4) · 합계 1.1건/s
+2026-12-09 09:12:20.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.7건/s · 초과 17건 · 설정 3.0/s · 모의 나눠쓰기 0.4건/s(실패 2) · 합계 1.1건/s
+2026-12-09 09:13:21.216 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.5건/s · 초과 5건 · 설정 3.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.6건/s
+2026-12-09 09:14:21.763 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.5건/s · 초과 8건 · 설정 3.0/s · 모의 나눠쓰기 0.3건/s(실패 1) · 합계 0.9건/s
+2026-12-09 09:15:23.297 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.6건/s · 초과 10건 · 설정 3.0/s · 모의 나눠쓰기 0.4건/s(실패 1) · 합계 1.0건/s
+2026-12-09 09:16:23.736 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.7건/s · 초과 10건 · 설정 3.0/s · 모의 나눠쓰기 0.5건/s(실패 2) · 합계 1.3건/s
+2026-12-09 09:17:23.827 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 35건 · 설정 3.0/s · 모의 나눠쓰기 0.6건/s(실패 1) · 합계 1.8건/s
+2026-12-09 09:18:29.322 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.5건/s · 초과 11건 · 설정 3.0/s · 모의 나눠쓰기 0.3건/s(실패 3) · 합계 0.9건/s
+2026-12-09 09:19:18.488 | INFO     | stock_bot.broker.kis:_apply_cap:211 - 실전 시세 상한 변경(웹) → 18.0/s
+2026-12-09 09:19:29.830 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.9건/s · 초과 18건 · 설정 7.1/s · 모의 나눠쓰기 0.5건/s(실패 0) · 합계 1.4건/s
+2026-12-09 09:19:35.359 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 7) → 5.7/s 로 낮춤
+2026-12-09 09:20:31.946 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.5건/s · 초과 17건 · 설정 14.7/s · 모의 나눠쓰기 0.2건/s(실패 1) · 합계 0.7건/s
+2026-12-09 09:22:05.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 93초: 성공 0.4건/s · 초과 13건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.6건/s
+2026-12-09 09:23:07.711 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.5건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.5건/s
+2026-12-09 09:24:08.950 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.5건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.6건/s
+2026-12-09 09:25:09.297 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 14.4/s 로 낮춤
+2026-12-09 09:25:09.299 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 12건 · 설정 14.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.5건/s
+2026-12-09 09:25:13.312 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 7) → 11.5/s 로 낮춤
+2026-12-09 09:26:10.550 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.7건/s · 초과 16건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.8건/s
+2026-12-09 09:27:12.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-09 09:27:39.981 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 9) → 14.4/s 로 낮춤
+2026-12-09 09:28:10.270 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 6·초과 7) → 13.9/s 로 낮춤
+2026-12-09 09:28:12.056 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 40건 · 설정 13.9/s · 모의 나눠쓰기 0.4건/s(실패 1) · 합계 1.5건/s
+2026-12-09 09:28:18.558 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 11.2/s 로 낮춤
+2026-12-09 09:29:07.172 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 6·초과 7) → 8.9/s 로 낮춤
+2026-12-09 09:29:12.515 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.7건/s · 초과 38건 · 설정 9.8/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.9건/s
+2026-12-09 09:29:55.533 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 14.4/s 로 낮춤
+2026-12-09 09:30:16.156 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 1.0건/s · 초과 30건 · 설정 15.8/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.1건/s
+2026-12-09 09:30:57.912 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:466 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 8.5s · 디스크캐시 로드 0.0s (avgval 1389 · trend 195 · theme 238 · sector 1407)
+  [시총 주입] 캐시 2562종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [054920 한컴위드] 종합점수 89.4점 (raw 0.581)  (상대순위)
+     거래대금 0.51×50%  |  등락률 0.17×11%  |  회전율 1.00×17%  |  급증배수 0.64×22%
+  [264850 이랜시스] 종합점수 55.4점 (raw 0.360)  (상대순위)
+     거래대금 0.11×50%  |  등락률 0.29×11%  |  회전율 0.29×17%  |  급증배수 1.00×22%
+  [012330 현대모비스] 종합점수 57.1점 (raw 0.371)  (상대순위)
+     거래대금 0.43×50%  |  등락률 0.14×11%  |  회전율 0.01×17%  |  급증배수 0.62×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 15
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.256 (pick 0.128/0.500) → raw 51억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 23,457억 / 완결20일avg160,411억×frac0.08=12,624억 = raw1.858→1.500 | KOSDAQ kosdaq 오늘 16,414억 / 완결20일avg45,804억×frac0.08=3,605억 = raw4.553→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총13 → 거래대금83 → 등락89 → 평소대비0
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **한컴위드** (054920)  +9.2%  거래대금 720억  평소대비 8.9x
+　　　섹터: 보안주(정보) · 섹터점수 100.0점 · 종목점수 89.4점 (상승 3종목)
+`2위` **이랜시스** (264850)  +12.3%  거래대금 155억  평소대비 60.9x
+　　　섹터: 로봇(산업용/협동로봇 등) · 섹터점수 66.0점 · 종목점수 55.4점 (상승 5종목)
+`3위` **현대모비스** (012330)  +8.6%  거래대금 545억  평소대비 8.2x
+　　　섹터: 전기차 · 섹터점수 54.2점 · 종목점수 57.1점 (상승 3종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 보안주(정보)**
+　　✅ 한컴위드(054920) +9.2% · 거래대금720억 · 평소×8.9 [점수:89.4점]
+　　✅ 에스투더블유(488280) +23.4% · 거래대금271억 · 평소×27.6 [점수:83.4점]
+　　⚖️ 윈스테크넷(136540) +5.8% · 거래대금435억 · 평소×16.6 — 스톡봇과 겹침(점유락: 먼저 잡는 봇)
+
+**🔥 핫섹터**
+• 보안주(정보)  상승 3종목  Top3평균 +12.8%  Top3거래대금 1426억
+　　에스투더블유(+23.4%), 한컴위드(+9.2%), 윈스테크넷(+5.8%)
+• 로봇(산업용/협동로봇 등)  상승 5종목  Top3평균 +9.7%  Top3거래대금 454억
+　　이랜시스(+12.3%), 디아이씨(+9.3%), 클로봇(+7.5%), 코스모로보틱스(+6.4%), 현대무벡스(+5.7%)
+• 전기차  상승 3종목  Top3평균 +7.7%  Top3거래대금 801억
+　　디아이씨(+9.3%), 현대모비스(+8.6%), 삼화콘덴서(+5.3%)
+  [단계별 소요] 합계 15.0s = 랭킹수집 0.6s · 시총주입 0.0s · 테마목록 0.3s · 자격판정 0.1s · 업종라벨 3.0s · 테마집계 5.5s · 선정 0.0s · 출력·저장 5.4s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 57.9s · 정시~완료 57.9s
+2026-12-09 09:30:57.931 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-09 바스켓 한컴위드(054920), 에스투더블유(488280), 윈스테크넷(136540) [섹터 보안주(정보)] (선별 09:30, 60%룰 종목점수 기준 53.6점 / raw 0.348)
+2026-12-09 09:30:58.477 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 054920 한컴위드 선별 전 5분봉 최대 몸통 +10.5%
+2026-12-09 09:30:58.480 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 054920 한컴위드 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +10.5% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-09 09:31:04.253 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 488280 에스투더블유 선별 전 5분봉 최대 몸통 +8.9%
+2026-12-09 09:31:04.257 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 488280 에스투더블유 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +8.9% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-09 09:31:06.873 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 136540 윈스테크넷 선별 전 5분봉 최대 몸통 +3.2%
+2026-12-09 09:31:16.172 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.5건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.6건/s
+2026-12-09 09:31:21.862 | INFO     | stock_bot.live.leader_flow_probe:snapshot:141 - flow_probe: 2026-12-09 1등 섹터 보안주(정보) 3종목 기록 (15초) — 한컴위드 체결강도 96.36 잔량비 1.947 프로그램 -946213725.0 외국계 0.0 · 에스투더블유 체결강도 128.67 잔량비 1.131 프로그램 -127132780.0 외국계 0.0 · 윈스테크넷 체결강도 109.59 잔량비 2.262 프로그램 -534237170.0 외국계 -43782.0
+2026-12-09 09:31:23.074 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 10·초과 11) → 14.4/s 로 낮춤
+2026-12-09 09:32:04.917 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:32] → 2026-12-09_public.jsonl
+2026-12-09 09:32:16.615 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.8건/s · 초과 28건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.9건/s
+2026-12-09 09:33:01.291 | INFO     | stock_bot.live.leader_trader:_scan_entries:932 - leader_trader: 136540 윈스테크넷 미진입 — VWAP 터치 19,380≤19,705 확정, 되받음 미충족 (종가 19,420 < VWAP 19,705) — 다음 봉 재평가
+2026-12-09 09:33:09.249 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 14.4/s 로 낮춤
+2026-12-09 09:33:11.419 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 9) → 11.5/s 로 낮춤
+2026-12-09 09:33:15.635 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 6·초과 8) → 9.2/s 로 낮춤
+2026-12-09 09:33:16.730 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.9건/s · 초과 46건 · 설정 9.2/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 1.1건/s
+2026-12-09 09:34:17.186 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 14건 · 설정 12.3/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.7건/s
+2026-12-09 09:36:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 103초: 성공 0.4건/s · 초과 10건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.5건/s
+2026-12-09 09:36:03.063 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0933 · 직전봉 종가 19,420 ≤ 직전봉 VWAP 19,705 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:36:11.429 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 8) → 14.4/s 로 낮춤
+2026-12-09 09:36:19.415 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 1·초과 3) → 11.5/s 로 낮춤
+2026-12-09 09:37:00.724 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.7건/s · 초과 28건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.8건/s
+2026-12-09 09:38:02.589 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-09 09:39:03.076 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.8건/s · 초과 15건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.9건/s
+2026-12-09 09:39:03.111 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0936 · 직전봉 종가 18,850 ≤ 직전봉 VWAP 19,649 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:40:05.183 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.3건/s · 초과 7건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-09 09:40:07.283 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 6) → 14.4/s 로 낮춤
+2026-12-09 09:40:10.969 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 8·초과 9) → 12.7/s 로 낮춤
+2026-12-09 09:40:13.609 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 10.1/s 로 낮춤
+2026-12-09 09:40:56.435 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:40] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(90.6) · 2위 자율주행차(67.5) · 3위 전기차(61.1)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 09:41:08.153 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.8건/s · 초과 33건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.9건/s
+2026-12-09 09:42:01.383 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0939 · 직전봉 종가 18,760 ≤ 직전봉 VWAP 19,603 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:45:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 232초: 성공 0.1건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-09 09:45:03.099 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0942 · 직전봉 종가 18,560 ≤ 직전봉 VWAP 19,558 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:45:44.500 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(94.7 -) · 2위 자율주행차(74.5 -) · 3위 전기차(63.4 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 09:48:00.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 09:48:00.743 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0945 · 직전봉 종가 18,720 ≤ 직전봉 VWAP 19,539 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:50:43.530 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:50] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(97.2 -) · 2위 자율주행차(77.3 -) · 3위 전기차(63.6 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 09:51:00.150 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 09:51:01.061 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0948 · 직전봉 종가 18,830 ≤ 직전봉 VWAP 19,528 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:54:00.129 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 09:54:01.562 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0951 · 직전봉 종가 18,800 ≤ 직전봉 VWAP 19,520 — 상승추세 아님(VWAP 아래)
+2026-12-09 09:55:58.283 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [09:55] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(97.7 -) · 2위 자율주행차(77.4 -) · 3위 전기차(63.5 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 · 3등 LG화학(신규) — 기록 전용(전환 매수 OFF)
+2026-12-09 09:57:01.352 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 181초: 성공 0.0건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 09:57:03.579 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0954 · 직전봉 종가 18,660 ≤ 직전봉 VWAP 19,511 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:00:00.347 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:00:02.247 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 0957 · 직전봉 종가 18,660 ≤ 직전봉 VWAP 19,502 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:02:04.966 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:02] → 2026-12-09_public.jsonl
+2026-12-09 10:02:31.798 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:00] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(78.2 -) · 3위 전기차(64.5 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 · 3등 LG화학 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:03:00.183 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:03:01.731 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1000 · 직전봉 종가 18,780 ≤ 직전봉 VWAP 19,493 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:05:47.242 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:05] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(79.5 -) · 3위 전기차(65.3 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 KH바텍(신규) | 빠짐: 디아이씨
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 · 3등 LG화학 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:06:00.138 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:06:01.138 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1003 · 직전봉 종가 18,760 ≤ 직전봉 VWAP 19,487 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:09:00.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:09:02.903 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1006 · 직전봉 종가 18,790 ≤ 직전봉 VWAP 19,484 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:10:44.555 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:10] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(79.0 -) · 3위 전기차(65.4 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍(3등→2등) · 3등 삼현(신규) | 빠짐: 이랜시스
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 | 빠짐: LG화학 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:12:00.126 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:12:00.794 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1009 · 직전봉 종가 18,790 ≤ 직전봉 VWAP 19,481 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:15:00.145 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:15:01.374 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1012 · 직전봉 종가 18,870 ≤ 직전봉 VWAP 19,470 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:15:43.607 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:15] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 신규) · 3위 자율주행차(78.4 ↓1)
+    섹터 이탈: 전기차
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스(신규) · 3등 KH바텍(2등→3등) | 빠짐: 삼현
+      핀테크(FinTech): 1등 한컴위드 · 2등 한국정보통신 · 3등 아톤
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:18:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:18:03.525 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1015 · 직전봉 종가 19,060 ≤ 직전봉 VWAP 19,464 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:20:50.188 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:20] 순위계산 완료(exit=0)
+    섹터: 1위 핀테크(FinTech)(100.0 ↑1) · 2위 로봇(산업용/협동로봇 등)(100.0 ↓1) · 3위 자율주행차(80.1 -)
+      핀테크(FinTech): 1등 아톤(3등→1등) · 2등 한컴위드(1등→2등) · 3등 한국정보통신(2등→3등)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스 · 3등 KH바텍
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:21:00.124 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:21:02.053 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1018 · 직전봉 종가 19,040 ≤ 직전봉 VWAP 19,447 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:24:00.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:24:01.102 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1021 · 직전봉 종가 19,000 ≤ 직전봉 VWAP 19,439 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:25:44.989 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:25] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 ↑1) · 2위 핀테크(FinTech)(100.0 ↓1) · 3위 자율주행차(80.5 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍(3등→2등) · 3등 삼현(신규) | 빠짐: 이랜시스
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:27:00.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:27:01.948 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1024 · 직전봉 종가 18,940 ≤ 직전봉 VWAP 19,434 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:30:00.213 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:30:01.876 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1027 · 직전봉 종가 18,960 ≤ 직전봉 VWAP 19,432 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:30:44.052 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:30] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(80.7 ↑1) · 3위 전기차(64.8 신규)
+    섹터 이탈: 핀테크(FinTech)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버 · 3등 삼현
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:32:04.336 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:32] → 2026-12-09_public.jsonl
+2026-12-09 10:33:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:33:01.829 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1030 · 직전봉 종가 19,000 ≤ 직전봉 VWAP 19,429 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:35:43.485 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:35] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(81.6 -) · 3위 전기차(65.1 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      자율주행차: 1등 현대모비스 · 2등 삼현(3등→2등) · 3등 현대오토에버(2등→3등)
+      전기차: 1등 디아이씨 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:36:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:36:01.057 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1033 · 직전봉 종가 18,760 ≤ 직전봉 VWAP 19,422 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:39:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:39:01.156 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1036 · 직전봉 종가 18,750 ≤ 직전봉 VWAP 19,416 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:40:43.844 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:40] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 신규) · 3위 자율주행차(81.4 ↓1)
+    섹터 이탈: 전기차
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      자율주행차: 1등 현대모비스 · 2등 삼현 · 3등 현대오토에버 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:42:00.150 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:42:01.411 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1039 · 직전봉 종가 18,740 ≤ 직전봉 VWAP 19,413 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:45:00.112 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:45:01.205 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1042 · 직전봉 종가 18,760 ≤ 직전봉 VWAP 19,411 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:45:47.479 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 -) · 3위 자율주행차(81.1 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 이랜시스(신규) · 3등 KH바텍(2등→3등) | 빠짐: 삼현
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      자율주행차: 1등 현대모비스 · 2등 현대오토에버(3등→2등) · 3등 삼현(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-09 10:48:00.091 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:48:02.533 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1045 · 직전봉 종가 18,750 ≤ 직전봉 VWAP 19,406 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:50:51.732 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 -) · 3위 자율주행차(81.3 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍(3등→2등) · 3등 삼현(신규) | 빠짐: 이랜시스
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      자율주행차: 1등 현대모비스 · 2등 삼현(3등→2등) · 3등 현대오토에버(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-09 10:51:00.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:51:01.150 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1048 · 직전봉 종가 18,700 ≤ 직전봉 VWAP 19,404 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:54:00.296 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:54:01.195 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1051 · 직전봉 종가 18,710 ≤ 직전봉 VWAP 19,402 — 상승추세 아님(VWAP 아래)
+2026-12-09 10:55:47.231 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 -) · 3위 전기차(66.9 신규)
+    섹터 이탈: 자율주행차
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      전기차: 1등 현대모비스 · 2등 디아이씨 · 3등 LG화학 — 기록 전용(전환 매수 OFF)
+2026-12-09 10:57:02.646 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 182초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 10:57:11.643 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1054 · 직전봉 종가 18,650 ≤ 직전봉 VWAP 19,396 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:00:00.166 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 178초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:00:02.196 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1057 · 직전봉 종가 18,650 ≤ 직전봉 VWAP 19,393 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:00:49.505 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 핀테크(FinTech)(100.0 -) · 3위 자율주행차(81.5 신규)
+    섹터 이탈: 전기차
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      핀테크(FinTech): 1등 아톤 · 2등 한컴위드 · 3등 한국정보통신
+      자율주행차: 1등 현대모비스 · 2등 삼현 · 3등 현대오토에버 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:02:04.418 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:02] → 2026-12-09_public.jsonl
+2026-12-09 11:03:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:03:02.328 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 4·초과 7) → 14.4/s 로 낮춤
+2026-12-09 11:03:02.442 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1100 · 직전봉 종가 18,600 ≤ 직전봉 VWAP 19,389 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:05:56.996 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(82.3 ↑1) · 3위 전기차(60.8 신규)
+    섹터 이탈: 핀테크(FinTech)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      자율주행차: 1등 현대모비스 · 2등 삼현 · 3등 현대오토에버
+      전기차: 1등 LG화학 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:06:00.122 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 7건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:06:04.555 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1103 · 직전봉 종가 18,640 ≤ 직전봉 VWAP 19,381 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:09:00.117 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:09:01.230 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1106 · 직전봉 종가 18,600 ≤ 직전봉 VWAP 19,378 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:10:49.127 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 -) · 2위 자율주행차(82.8 -) · 3위 전기차(60.7 -)
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      자율주행차: 1등 현대모비스 · 2등 삼현 · 3등 현대오토에버
+      전기차: 1등 LG화학 · 2등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:12:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:12:06.139 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1109 · 직전봉 종가 18,380 ≤ 직전봉 VWAP 19,356 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:15:00.150 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:15:02.214 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 7) → 14.4/s 로 낮춤
+2026-12-09 11:15:02.294 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1112 · 직전봉 종가 18,420 ≤ 직전봉 VWAP 19,350 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:15:41.746 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 신규) · 2위 전기차(60.8 ↑1)
+    섹터 이탈: 로봇(산업용/협동로봇 등), 자율주행차
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스(신규) · 2등 LG화학(1등→2등) · 3등 삼화콘덴서(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-09 11:18:00.152 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 7건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:18:01.342 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1115 · 직전봉 종가 18,330 ≤ 직전봉 VWAP 19,343 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:20:41.678 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 로봇(산업용/협동로봇 등)(100.0 신규) · 2위 전기차(60.4 -)
+    섹터 이탈: 피지컬 AI/휴머노이드 로봇
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 KH바텍 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:21:00.214 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:21:01.537 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1118 · 직전봉 종가 18,320 ≤ 직전봉 VWAP 19,334 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:24:00.109 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:24:02.175 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 8) → 13.9/s 로 낮춤
+2026-12-09 11:24:02.259 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1121 · 직전봉 종가 18,450 ≤ 직전봉 VWAP 19,319 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:25:42.735 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 신규) · 2위 전기차(60.6 -)
+    섹터 이탈: 로봇(산업용/협동로봇 등)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:27:00.087 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 8건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:27:01.863 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1124 · 직전봉 종가 18,430 ≤ 직전봉 VWAP 19,317 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:30:00.135 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:30:11.870 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1127 · 직전봉 종가 18,390 ≤ 직전봉 VWAP 19,314 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:30:42.838 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(60.5 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:32:04.409 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:32] → 2026-12-09_public.jsonl
+2026-12-09 11:33:00.105 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:33:02.163 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1130 · 직전봉 종가 18,590 ≤ 직전봉 VWAP 19,310 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:35:42.397 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(60.1 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:36:00.109 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 6·초과 7) → 13.9/s 로 낮춤
+2026-12-09 11:36:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 7건 · 설정 13.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:36:07.137 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1133 · 직전봉 종가 18,430 ≤ 직전봉 VWAP 19,307 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:39:00.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:39:04.881 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1136 · 직전봉 종가 18,310 ≤ 직전봉 VWAP 19,302 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:40:45.847 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(60.2 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:42:00.368 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 16.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:42:01.812 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1139 · 직전봉 종가 18,210 ≤ 직전봉 VWAP 19,290 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:45:00.137 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 16.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:45:01.530 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1142 · 직전봉 종가 18,070 ≤ 직전봉 VWAP 19,279 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:45:42.954 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+    섹터 이탈: 전기차
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:48:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:48:00.910 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1145 · 직전봉 종가 18,010 ≤ 직전봉 VWAP 19,264 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:50:45.271 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(60.4 신규)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:51:00.095 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:51:01.763 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1148 · 직전봉 종가 18,030 ≤ 직전봉 VWAP 19,257 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:54:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:54:08.263 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1151 · 직전봉 종가 17,970 ≤ 직전봉 VWAP 19,247 — 상승추세 아님(VWAP 아래)
+2026-12-09 11:55:55.588 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(60.6 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 11:57:00.148 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 11:57:01.541 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1154 · 직전봉 종가 17,960 ≤ 직전봉 VWAP 19,239 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:00:31.372 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 211초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:00:33.648 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1157 · 직전봉 종가 17,920 ≤ 직전봉 VWAP 19,230 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:00:42.828 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+    섹터 이탈: 전기차
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:02:04.597 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:02] → 2026-12-09_public.jsonl
+2026-12-09 12:03:00.107 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 149초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:03:01.748 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1200 · 직전봉 종가 17,980 ≤ 직전봉 VWAP 19,225 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:05:42.681 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -) · 2위 전기차(61.2 신규)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현
+      전기차: 1등 현대모비스 · 2등 LG화학 · 3등 삼화콘덴서 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:06:00.107 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:06:03.221 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1203 · 직전봉 종가 18,120 ≤ 직전봉 VWAP 19,218 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:09:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:09:00.840 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1206 · 직전봉 종가 18,060 ≤ 직전봉 VWAP 19,213 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:10:43.246 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+    섹터 이탈: 전기차
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:12:00.101 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:12:02.195 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 7) → 14.4/s 로 낮춤
+2026-12-09 12:12:02.308 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1209 · 직전봉 종가 18,000 ≤ 직전봉 VWAP 19,210 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:15:00.121 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 7건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:15:05.336 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1212 · 직전봉 종가 18,020 ≤ 직전봉 VWAP 19,205 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:15:42.801 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:18:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:18:01.449 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1215 · 직전봉 종가 17,840 ≤ 직전봉 VWAP 19,200 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:20:43.092 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:20] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:21:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:21:01.520 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1218 · 직전봉 종가 17,760 ≤ 직전봉 VWAP 19,180 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:24:00.118 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:24:01.884 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1221 · 직전봉 종가 18,080 ≤ 직전봉 VWAP 19,174 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:25:41.978 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:25] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:27:00.583 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:27:03.123 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 6) → 13.9/s 로 낮춤
+2026-12-09 12:27:03.237 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1224 · 직전봉 종가 18,020 ≤ 직전봉 VWAP 19,173 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:30:00.141 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:30:01.948 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1227 · 직전봉 종가 18,030 ≤ 직전봉 VWAP 19,171 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:30:44.381 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:30] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:32:04.460 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:32] → 2026-12-09_public.jsonl
+2026-12-09 12:33:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 16.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:33:02.341 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1230 · 직전봉 종가 17,990 ≤ 직전봉 VWAP 19,169 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:35:42.418 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:35] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:36:00.123 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:36:01.540 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1233 · 직전봉 종가 18,040 ≤ 직전봉 VWAP 19,168 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:39:00.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:39:01.331 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1236 · 직전봉 종가 18,200 ≤ 직전봉 VWAP 19,166 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:40:42.011 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:40] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:42:00.136 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:42:01.171 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1239 · 직전봉 종가 18,270 ≤ 직전봉 VWAP 19,163 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:45:00.128 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:45:01.344 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1242 · 직전봉 종가 18,080 ≤ 직전봉 VWAP 19,162 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:45:42.483 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:45] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:48:00.142 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:48:06.680 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1245 · 직전봉 종가 18,230 ≤ 직전봉 VWAP 19,160 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:50:42.320 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:50] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:51:00.332 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:51:01.653 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1248 · 직전봉 종가 18,210 ≤ 직전봉 VWAP 19,160 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:54:00.112 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:54:03.464 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1251 · 직전봉 종가 18,150 ≤ 직전봉 VWAP 19,158 — 상승추세 아님(VWAP 아래)
+2026-12-09 12:55:41.890 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [12:55] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 12:57:00.130 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 12:57:04.831 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1254 · 직전봉 종가 18,200 ≤ 직전봉 VWAP 19,155 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:00:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:00:01.678 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1257 · 직전봉 종가 18,100 ≤ 직전봉 VWAP 19,152 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:00:42.172 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:687 - leader reval [13:00] 순위계산 완료(exit=0)
+    섹터: 1위 피지컬 AI/휴머노이드 로봇(100.0 -)
+      피지컬 AI/휴머노이드 로봇: 1등 에이엘로봇 · 2등 현대모비스 · 3등 삼현 — 기록 전용(전환 매수 OFF)
+2026-12-09 13:02:04.588 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:02] → 2026-12-09_public.jsonl
+2026-12-09 13:03:00.092 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:03:09.356 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1300 · 직전봉 종가 18,030 ≤ 직전봉 VWAP 19,149 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:06:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:06:07.122 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1303 · 직전봉 종가 17,840 ≤ 직전봉 VWAP 19,142 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:09:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:09:01.449 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1306 · 직전봉 종가 17,800 ≤ 직전봉 VWAP 19,135 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:12:00.095 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:12:02.221 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 7) → 14.4/s 로 낮춤
+2026-12-09 13:12:02.323 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1309 · 직전봉 종가 17,730 ≤ 직전봉 VWAP 19,131 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:15:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 7건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:15:01.293 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1312 · 직전봉 종가 17,890 ≤ 직전봉 VWAP 19,124 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:18:00.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:18:07.143 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1315 · 직전봉 종가 17,880 ≤ 직전봉 VWAP 19,121 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:21:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:21:02.249 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 8) → 13.9/s 로 낮춤
+2026-12-09 13:21:02.331 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1318 · 직전봉 종가 17,780 ≤ 직전봉 VWAP 19,118 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:24:00.092 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 8건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:24:01.769 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1321 · 직전봉 종가 17,720 ≤ 직전봉 VWAP 19,113 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:27:00.066 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:27:01.822 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1324 · 직전봉 종가 17,600 ≤ 직전봉 VWAP 19,096 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:30:00.146 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 15.3/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:30:02.109 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1327 · 직전봉 종가 17,600 ≤ 직전봉 VWAP 19,083 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:32:04.309 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:32] → 2026-12-09_public.jsonl
+2026-12-09 13:33:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 16.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:33:05.308 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1330 · 직전봉 종가 17,570 ≤ 직전봉 VWAP 19,076 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:36:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:36:01.017 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1333 · 직전봉 종가 17,600 ≤ 직전봉 VWAP 19,073 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:39:00.085 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:39:03.431 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1336 · 직전봉 종가 17,630 ≤ 직전봉 VWAP 19,069 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:42:00.076 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 14.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:42:01.024 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1339 · 직전봉 종가 17,840 ≤ 직전봉 VWAP 19,062 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:45:00.156 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 14.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:45:06.329 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1342 · 직전봉 종가 17,860 ≤ 직전봉 VWAP 19,059 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:48:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:48:03.530 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1345 · 직전봉 종가 17,920 ≤ 직전봉 VWAP 19,057 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:51:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:51:03.401 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1348 · 직전봉 종가 18,060 ≤ 직전봉 VWAP 19,048 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:54:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:54:05.109 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1351 · 직전봉 종가 18,190 ≤ 직전봉 VWAP 19,043 — 상승추세 아님(VWAP 아래)
+2026-12-09 13:57:00.083 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 13:57:04.324 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1354 · 직전봉 종가 18,470 ≤ 직전봉 VWAP 19,034 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:00:00.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:00:01.597 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1357 · 직전봉 종가 18,300 ≤ 직전봉 VWAP 19,030 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:02:04.339 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:02] → 2026-12-09_public.jsonl
+2026-12-09 14:03:00.327 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:03:01.609 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1400 · 직전봉 종가 18,300 ≤ 직전봉 VWAP 19,027 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:06:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:06:04.159 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1403 · 직전봉 종가 18,250 ≤ 직전봉 VWAP 19,024 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:09:00.133 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:09:03.380 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1406 · 직전봉 종가 18,500 ≤ 직전봉 VWAP 19,022 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:12:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:12:00.835 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1409 · 직전봉 종가 18,340 ≤ 직전봉 VWAP 19,019 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:15:00.129 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:15:01.445 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1412 · 직전봉 종가 18,720 ≤ 직전봉 VWAP 19,013 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:18:00.097 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 14.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:18:02.148 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1415 · 직전봉 종가 18,700 ≤ 직전봉 VWAP 19,000 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:21:00.123 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 14.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:21:08.507 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1418 · 직전봉 종가 18,600 ≤ 직전봉 VWAP 18,994 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:24:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:24:01.479 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1421 · 직전봉 종가 18,480 ≤ 직전봉 VWAP 18,990 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:27:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:27:01.160 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1424 · 직전봉 종가 18,620 ≤ 직전봉 VWAP 18,987 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:30:00.150 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:30:01.309 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1427 · 직전봉 종가 18,630 ≤ 직전봉 VWAP 18,986 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:32:04.316 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:32] → 2026-12-09_public.jsonl
+2026-12-09 14:33:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:33:01.364 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1430 · 직전봉 종가 18,650 ≤ 직전봉 VWAP 18,985 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:36:00.100 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:36:01.712 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1433 · 직전봉 종가 18,710 ≤ 직전봉 VWAP 18,982 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:39:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:39:01.760 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1436 · 직전봉 종가 18,750 ≤ 직전봉 VWAP 18,981 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:42:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:42:01.476 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1439 · 직전봉 종가 18,680 ≤ 직전봉 VWAP 18,980 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:45:00.114 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:45:02.811 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 5·초과 6) → 14.4/s 로 낮춤
+2026-12-09 14:45:02.924 | INFO     | stock_bot.live.leader_trader:_scan_entries:932 - leader_trader: 136540 윈스테크넷 미진입 — VWAP 터치 18,670≤18,978 확정, 되받음 미충족 (종가 18,760 < VWAP 18,978) — 다음 봉 재평가
+2026-12-09 14:48:00.321 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 17.4/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:48:01.461 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1445 · 직전봉 종가 18,760 ≤ 직전봉 VWAP 18,978 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:51:00.084 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:51:01.150 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1448 · 직전봉 종가 18,740 ≤ 직전봉 VWAP 18,978 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:54:00.083 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 14:54:01.251 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 136540 윈스테크넷 관망(vwap) — 확정봉 1451 · 직전봉 종가 18,810 ≤ 직전봉 VWAP 18,977 — 상승추세 아님(VWAP 아래)
+2026-12-09 14:57:00.092 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:00:00.111 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:02:04.299 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:02] → 2026-12-09_public.jsonl
+2026-12-09 15:03:00.101 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:06:00.325 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:09:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:12:02.010 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 182초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:15:00.089 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 178초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:18:00.082 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:21:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:24:00.091 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:27:00.085 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:30:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:30:02.325 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 4·초과 7) → 14.4/s 로 낮춤
+2026-12-09 15:32:04.439 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:32] → 2026-12-09_public.jsonl
+2026-12-09 15:40:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 600초: 성공 0.0건/s · 초과 7건 · 설정 15.8/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-09 15:40:00.623 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:173 - flow_probe: 2026-12-09 추정가집계 3/3종목
+2026-12-09 15:40:04.126 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 12.7/s 로 낮춤
+2026-12-09 15:40:10.333 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 10.1/s 로 낮춤
+2026-12-09 15:40:14.378 | INFO     | stock_bot.broker.kis:_account:362 - 실전 시세 초과 많음(2초 성공 7·초과 8) → 8.1/s 로 낮춤
+2026-12-09 15:40:17.339 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=151 왕복=0 llm=False (표본 부족 — 미리뷰 체결 0/1 · 당일 신호판정 4/8 — 팩트시트만)
+2026-12-09 15:50:00.203 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 600초: 성공 0.1건/s · 초과 58건 · 설정 3.9/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-09 15:50:23.041 | INFO     | stock_bot.live.leader_0905:attach_post:406 - 0905 shadow 결과: {'G1': {'cap5000_skip': None}, 'G2': {'cap5000_skip': None}}
+2026-12-09 15:50:23.586 | INFO     | stock_bot.live.leader_runner:_leader_0905:318 - 0905 장 마감 후 체결강도·1분봉 첨부 18종목
+2026-12-09 16:02:07.118 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:02] → 2026-12-09_public.jsonl
+2026-12-09 16:32:27.097 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:32] → 2026-12-09_public.jsonl
+2026-12-09 17:02:04.980 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:02] → 2026-12-09_public.jsonl
+2026-12-09 17:29:40.907 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=대장주봇)
+2026-12-09 17:29:42.343 | INFO     | stock_bot.live.leader_runner:run_leader:94 - leader runner started (trade_enabled=False, budget=50,000,000)
+2026-12-09 17:29:42.346 | INFO     | stock_bot.live.leader_runner:run_leader:142 - leader market_flow prefetch scheduled: mon-fri 08:30 (pykrx KRX × 어제 r, 20d top-N)
+2026-12-09 17:29:42.348 | INFO     | stock_bot.live.leader_runner:run_leader:214 - leader avgval prefetch scheduled: mon-fri 02:00 (시총≥1000억 전수(매경캐시, 다움교집합없음) → KIS KRX 순차 + 업종 캐시 이어서)
+2026-12-09 17:29:42.351 | INFO     | stock_bot.live.leader_runner:run_leader:274 - leader theme prefetch scheduled: mon-fri 09:05 (네이버 테마 263개 구성종목 → 디스크 캐시)
+2026-12-09 17:29:42.353 | INFO     | stock_bot.live.leader_runner:run_leader:301 - public theme snapshot scheduled: mon-fri 09:02~19:32 every 30min (관측 전용, 16시 이후는 애프터마켓)
+2026-12-09 17:29:42.370 | INFO     | stock_bot.live.leader_runner:run_leader:331 - 0905 sector observer scheduled: 09:05 snap · 09:06~09:40 매분 수급 · 15:50 사후 첨부 (관측 전용)
+2026-12-09 17:29:42.372 | INFO     | stock_bot.live.leader_runner:run_leader:391 - leader 캐시 부팅 백필 예약: 기동 +20초 (장중이면 자동 스킵)
+2026-12-09 17:29:42.373 | INFO     | stock_bot.live.leader_runner:run_leader:398 - leader market_flow 부팅 직후 백필 1회 실행 (최근 5영업일 강제 덮어쓰기)
+2026-12-09 17:30:30.452 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-09 → 거래일 (출처: exchange_calendars)
+2026-12-09 17:30:55.258 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [17:29] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 0일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 73일 · KRX-only (요청 20일 · top 100)
+    · 20261209: 코스피 6.81조 · 코스닥 3.82조
+    · 20261208: 코스피 13.55조 · 코스닥 5.15조
+    · 20261207: 코스피 14.35조 · 코스닥 5.57조
+    · 20261204: 코스피 24.46조 · 코스닥 6.97조
+    · 20261203: 코스피 17.75조 · 코스닥 5.19조
+  · … 이전 68일 생략
+2026-12-09 17:30:55.266 | INFO     | stock_bot.live.leader_runner:run_leader:533 - leader pick scheduled: mon-fri 9:30:00 → 10min retry until 13:00 (theme mode)
+2026-12-09 17:30:55.268 | INFO     | stock_bot.live.leader_runner:run_leader:706 - leader reval scheduled: mon-fri 9-13 every minute (gated by interval; switch OFF = record only)
+2026-12-09 17:30:55.271 | INFO     | stock_bot.live.leader_runner:run_leader:730 - leader trade scheduled: mon-fri 9-15 every minute (enabled=False)
+2026-12-09 17:30:55.272 | INFO     | stock_bot.live.leader_runner:run_leader:757 - leader exit-fast scheduled: mon-fri 9-15 every 5s (holding 시 stop/tp 체크, priority gate)
+2026-12-09 17:30:55.275 | INFO     | stock_bot.live.leader_runner:run_leader:792 - leader review scheduled: mon-fri 15:40 (enabled=True, llm_min_trades=1)
+2026-12-09 17:30:55.340 | INFO     | stock_bot.live.leader_runner:_leader_boot_cache_backfill:370 - leader 캐시 부팅 백필 스킵: avgval(오늘자) 1231건 · 업종 1407건
+2026-12-09 17:32:04.889 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:32] → 2026-12-09_public.jsonl
+2026-12-09 18:02:04.388 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:02] → 2026-12-09_public.jsonl
+2026-12-09 18:32:04.465 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:32] → 2026-12-09_public.jsonl
+2026-12-09 19:02:04.414 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:02] → 2026-12-09_public.jsonl
+2026-12-09 19:32:04.489 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:32] → 2026-12-09_public.jsonl

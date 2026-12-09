@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-09",
+  "selected_at": "13:00:37",
+  "session_fraction": 0.617,
+  "params": {
+    "rise_min": 5.0,
+    "hot_min": 3,
+    "vol_mult": 2.0,
+    "top": 100
+  },
+  "criteria": "유니버스 200 → 자격통과 10\n기준: 등락≥5% · 거래대금≥(KOSPI 275억 · KOSDAQ 500억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑\n거래대금 소스: anchor 200억@11:00 × time_scale 2.000 (pick 1.000/0.500) → raw 400억 · KOSPI×0.688→275억 · KOSDAQ×1.353→500억 [floor 80억 · cap 500억] ([유량 13:00] KOSPI kospi 오늘 68,131억 / 완결20일avg160,411억×frac0.62=98,971억 = raw0.688→0.688 | KOSDAQ kosdaq 오늘 38,246억 / 완결20일avg45,804억×frac0.62=28,260억 = raw1.353→1.353)\nfunnel 탈락(첫 관문에서만 카운트): 시총12 → 거래대금117 → 등락57 → 평소대비4",
+  "flow_ok": false,
+  "flow_tier": "OFF",
+  "leaders": [
+    {
+      "code": "471800",
+      "name": "에이엘로봇",
+      "sector": "피지컬 AI/휴머노이드 로봇",
+      "change_pct": 19.43,
+      "price": 20650.0,
+      "value_won": 300789207635.0,
+      "vol_ratio": 4.0,
+      "sector_risers": 5,
+      "sector_score": 0.6463,
+      "stock_score": 0.7565,
+      "sector_score_100": 100.0,
+      "stock_score_100": 100.0,
+      "netbuy": 0.0,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "471800",
+          "name": "에이엘로봇",
+          "change_pct": 19.43,
+          "price": 20650.0,
+          "value_won": 300789207635.0,
+          "vol_ratio": 4.0,
+          "stock_score": 0.7565,
+          "stock_score_100": 100.0,
+          "score_parts": {
+            "lv": 0.87,
+            "nb": 0.5,
+            "chg": 0.577,
+            "to": 1.0,
+            "vr": 0.408,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 2,
+          "code": "012330",
+          "name": "현대모비스",
+          "change_pct": 10.72,
+          "price": 382000.0,
+          "value_won": 199216838000.0,
+          "vol_ratio": 3.82,
+          "stock_score": 0.4991,
+          "stock_score_100": 76.8,
+          "score_parts": {
+            "lv": 0.765,
+            "nb": 0.5,
+            "chg": 0.229,
+            "to": 0.022,
+            "vr": 0.394,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 3,
+          "code": "437730",
+          "name": "삼현",
+          "change_pct": 13.42,
+          "price": 69300.0,
+          "value_won": 80304301750.0,
+          "vol_ratio": 2.64,
+          "stock_score": 0.3909,
+          "stock_score_100": 60.1,
+          "score_parts": {
+            "lv": 0.533,
+            "nb": 0.5,
+            "chg": 0.337,
+            "to": 0.142,
+            "vr": 0.286,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        }
+      ],
+      "daily_trend": null
+    }
+  ]
+}

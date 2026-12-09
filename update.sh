@@ -23,7 +23,9 @@ fi
 # 봇은 옛 inode 에 계속 쓰고 웹은 git 스냅샷을 읽어 "database disk image is malformed"·
 # 보유 종목 수 미갱신이 났다(2026-10-06). skip-worktree 로 stash·reset 대상에서 뺀다.
 # (.gitignore 에도 추가했으므로 다음 백업 때 추적 해제되면 이 루프는 자연히 할 일이 없어진다.)
-for f in $(git ls-files -- 'data/*.db-wal' 'data/*.db-shm' 'data/*.db-journal'); do
+# 실전 시세 런타임 파일(data/.kis_quote_*)도 같은 이유로 제외 — 12/09 autostash 충돌로 웹 상한 18이
+# git 값 3으로 되돌아갔다. .gitignore 에 넣었으니 다음 자정 백업이 추적 해제한다.
+for f in $(git ls-files -- 'data/*.db-wal' 'data/*.db-shm' 'data/*.db-journal' 'data/.kis_quote_*'); do
   git update-index --skip-worktree -- "$f" 2>/dev/null || true
 done
 

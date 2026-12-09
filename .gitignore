@@ -38,6 +38,11 @@ data/backtest_history.json
 data/.last_build_hash
 # KIS 유량 게이트 (모든 KIS 호출마다 갱신되는 런타임 파일 — 절대 추적 금지)
 data/.kis_rate_gate
+# 실전 시세 채널 런타임(게이트·현재속도·웹 상한) — 봇이 수시로 씀. 추적하면 update.sh autostash
+# 충돌 시 웹 상한이 git 값(3)으로 되돌아가고 게이트 파일 inode 가 바뀐다(2026-12-09)
+data/.kis_quote_rate_gate
+data/.kis_quote_rps
+data/.kis_quote_runtime.json
 # 대장주봇 매매 상태 (런타임 생성, 봇이 덮어씀)
 data/leader_trade_state/
 # 스크리너 런타임 파일

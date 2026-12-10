@@ -2981,6 +2981,117 @@ def create_app() -> FastAPI:
                 "minutes": mins, "post_at": snap.get("post_at"), "selections": sel,
                 "shadow": shadow, "pick0930": pick}
 
+    # ── 파이 파일 열람 (읽기 전용 · 허용 목록만, 2026-12-11) ───────────────
+    # 웹은 Funnel 로 외부에 열려 있다 → logs/ 와 data/ 의 텍스트 파일만, 비밀이 들 수 있는
+    # 경로(점파일·coord·caddy·토큰)는 목록에서도 빼고, 내용은 비밀 패턴을 가린 뒤 보낸다.
+    _FILE_ROOT = ENV_PATH.parent
+    _FILE_DIRS = ("logs", "data")
+    _FILE_EXT = {".json", ".jsonl", ".log", ".txt", ".csv", ".md"}
+    _FILE_DENY = {"coord", "caddy", "caddy_config", ".kis_tokens", "kis_tokens", ".git"}
+
+    def _file_ok(rel: str) -> Path | None:
+        rel = (rel or "").replace("\\", "/").strip("/")
+        parts = rel.split("/")
+        if not rel or parts[0] not in _FILE_DIRS or any(x in ("", ".", "..") for x in parts):
+            return None
+        if any(x.startswith(".") or x.lower() in _FILE_DENY for x in parts):
+            return None
+        low = rel.lower()
+        if any(k in low for k in ("token", "secret", "credential", "password", ".env")):
+            return None
+        fp = (_FILE_ROOT / rel).resolve()
+        base = (_FILE_ROOT / parts[0]).resolve()
+        if base not in fp.parents or fp.suffix.lower() not in _FILE_EXT or not fp.is_file():
+            return None
+        return fp
+
+    import re as _re_f
+    _MASKS = [
+        (_re_f.compile(r"https://(?:discord(?:app)?\.com|canary\.discord\.com)/api/webhooks/\S+"), "[웹훅 가림]"),
+        (_re_f.compile(r"(?i)bearer\s+[A-Za-z0-9._\-]+"), "Bearer ***"),
+        (_re_f.compile(r'(?i)("?(?:app_?key|app_?secret|appsecret|access_token|approval_key|authorization|'
+                       r'api[_-]?key|token|secret|password|passwd|krx_pw|krx_id)"?\s*[:=]\s*"?)([^"\s,}]+)'),
+         r"\1***"),
+        (_re_f.compile(r"(?i)bearer\s+[A-Za-z0-9._\-]+"), "Bearer ***"),
+        (_re_f.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "gh*_***"),
+        (_re_f.compile(r"sk-ant-[A-Za-z0-9_\-]{10,}"), "sk-ant-***"),
+        (_re_f.compile(r"\b\d{8}-\d{2}\b"), "********-**"),  # 계좌번호 형태
+    ]
+
+    def _mask_text(t: str) -> str:
+        out = []
+        for ln in t.splitlines(keepends=True):
+            if "로그인" in ln and ("KRX" in ln or "krx" in ln):
+                _ts = _re_f.match(r"\s*\d{4}-\d{2}-\d{2}[ T][\d:.]+", ln)
+                out.append((_ts.group(0) + " " if _ts else "") + "[KRX 로그인 줄 가림]\n")
+                continue
+            for rx, rep in _MASKS:
+                ln = rx.sub(rep, ln)
+            out.append(ln)
+        return "".join(out)
+
+    @app.get("/files", response_class=HTMLResponse)
+    def files_page(request: Request):
+        template_path = Path(__file__).parent / "templates" / "files.html"
+        resp = HTMLResponse(template_path.read_text(encoding="utf-8-sig"))
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    @app.get("/api/files/list")
+    def api_files_list():
+        items = []
+        for d in _FILE_DIRS:
+            base = _FILE_ROOT / d
+            if not base.is_dir():
+                continue
+            for fp in base.rglob("*"):
+                try:
+                    rel = fp.relative_to(_FILE_ROOT).as_posix()
+                except ValueError:
+                    continue
+                if rel.count("/") > 3 or _file_ok(rel) is None:
+                    continue
+                st = fp.stat()
+                items.append({"path": rel, "size": st.st_size, "mtime": int(st.st_mtime)})
+                if len(items) >= 5000:
+                    break
+        items.sort(key=lambda x: -x["mtime"])
+        return JSONResponse({"files": items})
+
+    @app.get("/api/files/view")
+    def api_files_view(path: str, mode: str = "tail", kb: int = 512, q: str = ""):
+        fp = _file_ok(path)
+        if fp is None:
+            return JSONResponse({"ok": False, "error": "열 수 없는 경로"}, status_code=404)
+        size = fp.stat().st_size
+        cap = max(16, min(int(kb or 512), 4096)) * 1024
+        with fp.open("rb") as fh:
+            if size <= cap:
+                raw, part = fh.read(), "전체"
+            elif mode == "head":
+                raw, part = fh.read(cap), f"앞 {cap // 1024}KB"
+            else:
+                fh.seek(size - cap)
+                raw = fh.read()
+                raw = raw[raw.find(b"\n") + 1:] if b"\n" in raw else raw
+                part = f"끝 {cap // 1024}KB"
+        text = raw.decode("utf-8", errors="replace")
+        if q:
+            ql = q.lower()
+            lines = [ln for ln in text.splitlines() if ql in ln.lower()]
+            text = "\n".join(lines[-3000:])
+            part += f" · '{q}' 포함 {len(lines)}줄"
+        pretty = False
+        if fp.suffix.lower() == ".json" and size <= cap and not q:
+            try:
+                import json as _json
+                text = _json.dumps(_json.loads(text), ensure_ascii=False, indent=1)
+                pretty = True
+            except Exception:
+                pass
+        return JSONResponse({"ok": True, "path": path, "size": size, "part": part, "pretty": pretty,
+                             "text": _mask_text(text)})
+
     @app.get("/observer", response_class=HTMLResponse)
     def observer_page(request: Request):
         template_path = Path(__file__).parent / "templates" / "observer.html"

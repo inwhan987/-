@@ -77,6 +77,14 @@ async function loadSummary() {
   document.getElementById('sumTbl').innerHTML = h;
 }
 
+function newsCell(n) {
+  if (!n) return '<span class="zero" title="장 마감 후 기록">–</span>';
+  const tip = (n.items || []).map(x => `${x[0]} ${x[3]==='early'?'[09:05후]':''}${x[4]?'★':''} ${x[1]} | ${x[2]}`).join('\n') || '기사 없음';
+  const s = n.sent_pre == null ? '' : ` ${f(n.sent_pre,1)}`;
+  const txt = `직접 ${n.n_pre_direct||0}/전체 ${n.n_pre||0}` + (n.n_pre_feat ? ` · 특징주 ${n.n_pre_feat}` : '') + s;
+  return `<span title="${esc(tip)}" style="cursor:help;border-bottom:1px dotted #94a3b8">${txt}</span>`;
+}
+
 function stockTable(rows) {
   let h = '<table class="t"><tr><th class="l">순위</th><th class="l">종목</th><th>09:05 등락</th><th>5분 대금(억)</th>'
         + '<th>시총(억)</th><th>평소대비</th><th>회전율%</th><th>현행점수</th><th>대금제외</th>'
@@ -86,6 +94,7 @@ function stockTable(rows) {
         + '<th title="매도잔량 ÷ 매수잔량 (09:06) — 1보다 크면 매도벽">잔량비</th>'
         + '<th title="09:15 누적대금 ÷ 09:05 대금">대금가속</th>'
         + '<th title="09:15 누적대금 ÷ 시총">15분 회전%</th>'
+        + '<th title="장 전 뉴스(전일 15:30~09:05) — 직접=제목에 종목명, 숫자는 키워드 감성(-1~+1). 마우스를 올리면 제목 목록(★=직접)">장전 뉴스</th>'
         + '<th>09:30</th><th>11:00</th><th>종가</th></tr>';
   for (const r of rows) {
     const prog = (r.prog06 == null && r.prog15 == null) ? '<span class="zero">–</span>' : `${f(r.prog06,1)}→${f(r.prog15,1)}`;
@@ -94,6 +103,7 @@ function stockTable(rows) {
        + `<td>${n0(r.sc_cur,3)}</td><td>${n0(r.sc_noval,3)}</td>`
        + `<td>${n0(r.cttr,1)}</td><td>${prog}</td><td>${f(r.glob06,0)}</td><td>${n0(r.book06,2)}</td>`
        + `<td>${r.accel == null ? '–' : n0(r.accel,2) + '배'}</td><td>${n0(r.val15_cap,2)}</td>`
+       + `<td>${newsCell(r.news)}</td>`
        + `<td>${f(r.r0930)}</td><td>${f(r.r1100)}</td><td>${f(r.rclose)}</td></tr>`;
   }
   return h + '</table>';
@@ -116,7 +126,7 @@ async function loadDay(day) {
   h += '<div><h3 class="font-semibold text-sm mb-2">09:30 실제 선별 (참고)</h3>';
   if (p.leaders && p.leaders.length) {
     h += '<div class="flex flex-wrap gap-2 text-sm">' + p.leaders.map(l =>
-      `<span class="chip">${esc(l.name)} ${f(l.change_pct,1)}% · ${esc(l.sector)}</span>`).join('') + '</div>';
+      `<span class="chip">${esc(l.name)} ${f(l.change_pct,1)}% · ${esc(l.sector)} · 뉴스 ${newsCell(l.news)}</span>`).join('') + '</div>';
   } else h += '<div class="zero text-sm">미선별 또는 기록 없음</div>';
   h += '</div>';
   // 섹터 판별 5종

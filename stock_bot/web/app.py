@@ -2944,6 +2944,14 @@ def create_app() -> FastAPI:
         except Exception:
             pass
         post = snap.get("post") or {}
+        news = snap.get("news") or {}
+
+        def news_cols(code: str) -> dict:
+            n = news.get(code)
+            if not n:
+                return {"news": None}
+            return {"news": {k: n.get(k) for k in ("n_pre", "n_pre_direct", "n_pre_feat", "n_early",
+                                                   "n_early_direct", "sent_pre", "pos", "neg", "items")}}
 
         def flow_cols(code: str, cap_eok: float | None, val0905: float | None) -> dict:
             ser = mins.get(code) or {}
@@ -2992,7 +3000,7 @@ def create_app() -> FastAPI:
                                   "sc_noval": m.get("sc_noval"),
                                   "r0930": (rt or {}).get("r0930"), "r1100": (rt or {}).get("r1100"),
                                   "rclose": (rt or {}).get("rclose"),
-                                  **flow_cols(c, m.get("cap_eok"), m.get("val_eok"))})
+                                  **flow_cols(c, m.get("cap_eok"), m.get("val_eok")), **news_cols(c)})
                     return o
                 out_secs.append({"rank": sec.get("rank"), "name": sec.get("name"), "score": sec.get("score"),
                                  "qual": sec.get("qual"),
@@ -3004,8 +3012,9 @@ def create_app() -> FastAPI:
         try:
             pj = _json.loads((_OBS_DIR / f"{day}.json").read_text(encoding="utf-8"))
             pick = {"at": pj.get("selected_at"),
-                    "leaders": [{k: l.get(k) for k in ("code", "name", "sector", "change_pct", "price",
-                                                        "stock_score_100", "sector_score_100")}
+                    "leaders": [{**{k: l.get(k) for k in ("code", "name", "sector", "change_pct", "price",
+                                                           "stock_score_100", "sector_score_100")},
+                                 **news_cols(l.get("code"))}
                                 for l in (pj.get("leaders") or [])[:6]]}
         except Exception:
             pass

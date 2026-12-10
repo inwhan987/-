@@ -423,6 +423,74 @@ def poll_minute(now: datetime, broker=None) -> int:
 
 
 # ── 3) 장 마감 후 ───────────────────────────────────────────────────
+def news_for(snap: dict, now: datetime) -> dict:
+    """장 마감 후, 추적·그림자·09:30 선별 종목의 '장 전 뉴스'를 기록(2026-12-11, 관측 전용).
+
+    창: 직전 평일 15:30 ~ 당일 09:05 = pre(09:05 판단 때 알 수 있던 뉴스),
+        09:05 ~ 09:30 = early(선별 전 추가 뉴스). 발행 시각으로 나누므로 미래참조 없음.
+    '특징주' 기사는 가격이 오른 뒤 쓰는 사후 기사라 따로 센다(재료 뉴스와 구분).
+    감성은 기존 키워드 사전(score_sentiment_keyword) — LLM 비용 없음.
+    """
+    from datetime import timedelta
+
+    import httpx
+
+    import html as _html
+
+    from stock_bot.news.crawler import USER_AGENT, fetch_naver_news
+    from stock_bot.news.sentiment import score_sentiment_keyword
+    try:
+        from stock_bot.names import get_name
+    except Exception:
+        get_name = lambda c: ""
+    day = now.replace(tzinfo=None)
+    prev = day - timedelta(days=1)
+    while prev.weekday() >= 5:
+        prev -= timedelta(days=1)
+    t_from = prev.replace(hour=15, minute=30, second=0, microsecond=0)
+    t_0905 = day.replace(hour=9, minute=5, second=0, microsecond=0)
+    t_0930 = day.replace(hour=9, minute=30, second=0, microsecond=0)
+    codes = list(dict.fromkeys(list(_shadow_codes(snap)) + list(snap.get("poll_codes") or [])))
+    try:
+        pk = _load_json(_path(f"{now:%Y-%m-%d}", ".json"))
+        codes += [l["code"] for l in (pk.get("leaders") or []) if l.get("code") not in codes]
+    except Exception:
+        pass
+    out: dict[str, dict] = {"_window": {"from": f"{t_from:%m-%d %H:%M}", "pre_to": "09:05", "early_to": "09:30"}}
+    with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=10.0) as cli:
+        for c in codes:
+            try:
+                items = fetch_naver_news(c, pages=3, delay_sec=0.3, client=cli, since=t_from)
+            except Exception as e:
+                out[c] = {"err": str(e)[:80]}
+                continue
+            for it in items:
+                it.title = _html.unescape(it.title)
+            try:
+                nm = (get_name(c) or "").strip()
+            except Exception:
+                nm = ""
+            # 제목에 종목명이 있으면 '직접' 기사, 없으면 시장·업종 기사에 언급된 것
+            direct = (lambda it: bool(nm) and nm in it.title)
+            pre = [it for it in items if t_from <= it.published_at < t_0905]
+            early = [it for it in items if t_0905 <= it.published_at < t_0930]
+            feat = lambda xs: [it for it in xs if "특징주" in it.title]
+            mat = [it for it in pre if "특징주" not in it.title and direct(it)]
+            s = score_sentiment_keyword(" ".join(it.title for it in mat)) if mat else None
+            out[c] = {"name": nm, "n_pre": len(pre), "n_pre_direct": sum(map(direct, pre)),
+                      "n_pre_feat": len(feat(pre)), "n_early": len(early),
+                      "n_early_direct": sum(map(direct, early)), "n_early_feat": len(feat(early)),
+                      "sent_pre": round(s.score, 3) if s else None,
+                      "pos": (s.positives if s else [])[:6], "neg": (s.negatives if s else [])[:6],
+                      "items": [[f"{it.published_at:%m-%d %H:%M}", it.publisher, it.title[:90],
+                                 "pre" if it.published_at < t_0905 else "early", int(direct(it))]
+                                for it in sorted(pre + early, key=lambda x: x.published_at)][-15:]}
+            time.sleep(0.2)
+    logger.info("0905 뉴스 기록: {}종목 · 장전 직접 기사 있는 종목 {}", len(codes),
+                sum(1 for c in codes if (out.get(c) or {}).get("n_pre_direct")))
+    return out
+
+
 def attach_post(now: datetime, broker=None) -> int:
     day = f"{now:%Y-%m-%d}"
     p = _path(day)
@@ -459,6 +527,10 @@ def attach_post(now: datetime, broker=None) -> int:
             b.close()
     snap["post"] = post
     snap["post_at"] = f"{now:%H:%M:%S}"
+    try:
+        snap["news"] = news_for(snap, now)
+    except Exception as e:  # 관측 전용 — 뉴스 실패해도 나머지는 남긴다
+        logger.warning("0905 뉴스 기록 실패: {}", e)
     try:
         snap["shadow_result"] = shadow_result(snap)
         logger.info("0905 shadow 결과: {}", snap["shadow_result"])

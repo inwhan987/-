@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>09:05 관측 | 주식투자프로그램</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html, body { font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .card { background:#fff; border:1px solid rgba(15,23,42,.06); border-radius:14px;
+          box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 20px -8px rgba(15,23,42,.06); }
+  .up { color:#c92a2a; } .dn { color:#1864ab; } .zero { color:#64748b; }
+  table.t { width:100%; font-size:12.5px; border-collapse:collapse; }
+  table.t th { text-align:right; font-weight:600; color:#64748b; padding:6px 8px; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+  table.t td { text-align:right; padding:5px 8px; border-bottom:1px solid #f1f5f9; white-space:nowrap; }
+  table.t th:first-child, table.t td:first-child, table.t td.l, table.t th.l { text-align:left; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:9999px; font-size:11px; background:#eef2ff; color:#4338ca; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+<div class="max-w-6xl mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+  <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="flex items-center gap-4 flex-wrap min-w-0">
+      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight"><span class="text-indigo-600">●</span> 주식투자프로그램</h1>
+      <nav class="text-sm flex items-center gap-1 bg-white rounded-full px-1 py-1 border border-slate-200 overflow-x-auto max-w-full whitespace-nowrap" style="scrollbar-width:none">
+        <a href="/" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100">대시보드</a>
+        <a href="/reasons" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100">거래 이유</a>
+        <a href="/charts" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100">차트</a>
+        <a href="/observer" class="px-3 py-1 rounded-full font-semibold bg-indigo-600 text-white">09:05 관측</a>
+        <a href="/logs" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100">실시간 로그</a>
+        <a href="/params" class="px-3 py-1 rounded-full text-slate-700 hover:bg-slate-100">파라미터</a>
+      </nav>
+    </div>
+    <span class="text-xs text-slate-500">기록 전용 · 매매·09:30 선별과 무관</span>
+  </header>
+
+  <section class="card">
+    <h2 class="px-5 py-4 font-semibold border-b border-slate-100">누적 성적 — 그림자 규칙 (09:05 매수 가정, 비용 0.23% 차감, 슬리피지 미반영)</h2>
+    <div class="px-5 py-3 text-xs text-slate-500" id="sumHead">불러오는 중…</div>
+    <div class="overflow-x-auto px-2 pb-4"><table class="t" id="sumTbl"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center gap-3 flex-wrap">
+      <h2 class="font-semibold">일별 기록</h2>
+      <select id="daySel" class="border border-slate-300 rounded-lg px-2 py-1 text-sm"></select>
+      <span id="dayMeta" class="text-xs text-slate-500"></span>
+    </div>
+    <div id="dayBody" class="p-4 space-y-5"></div>
+  </section>
+</div>
+<script>
+const f = (x, d=2) => (x === null || x === undefined) ? '<span class="zero">–</span>'
+  : `<span class="${x>0?'up':x<0?'dn':'zero'}">${x>0?'+':''}${Number(x).toFixed(d)}</span>`;
+const n0 = (x, d=0) => (x === null || x === undefined) ? '–' : Number(x).toLocaleString('ko-KR', {maximumFractionDigits:d});
+const KIND = {cur:'현행 점수', noval:'대금 제외'};
+const SELNAME = {c2_0:'평균상승 1등', c2_20:'평균상승 1등(대금20억↑)', c2_50:'평균상승 1등(대금50억↑)',
+                 c1_80:'현행 관문 3종목↑(80억)', c1_20:'현행 관문 3종목↑(20억)'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadSummary() {
+  const j = await (await fetch('/api/observer/summary')).json();
+  const ns = Object.entries(j.no_sector_days || {}).map(([g,n]) => `${g} 섹터없음 ${n}일`).join(' · ');
+  document.getElementById('sumHead').innerHTML =
+    `기록 ${j.days}일 ${ns ? '· ' + ns : ''} · 표본이 적을 때는 참고만 (1~2달 뒤 평가)`;
+  const rows = (j.rows || []).filter(r => r.n > 0);
+  if (!rows.length) { document.getElementById('sumTbl').innerHTML = '<tr><td class="l zero">아직 성적이 붙은 날이 없습니다</td></tr>'; return; }
+  let h = '<tr><th class="l">규칙</th><th class="l">섹터</th><th class="l">순위 기준</th><th>종목</th><th>표본</th>'
+        + '<th>09:30</th><th>승률</th><th>11:00</th><th>승률</th><th>종가</th><th>승률</th></tr>';
+  for (const r of rows) {
+    h += `<tr><td class="l">${r.g}</td><td class="l">${r.sec}등</td><td class="l">${KIND[r.kind]}</td><td>${r.stock}등</td><td>${r.n}</td>`
+       + `<td>${f(r.r0930)}</td><td>${n0(r.r0930_win)}%</td><td>${f(r.r1100)}</td><td>${n0(r.r1100_win)}%</td>`
+       + `<td>${f(r.rclose)}</td><td>${n0(r.rclose_win)}%</td></tr>`;
+  }
+  document.getElementById('sumTbl').innerHTML = h;
+}
+
+function stockTable(rows) {
+  let h = '<table class="t"><tr><th class="l">순위</th><th class="l">종목</th><th>09:05 등락</th><th>5분 대금(억)</th>'
+        + '<th>시총(억)</th><th>평소대비</th><th>회전율%</th><th>현행점수</th><th>대금제외</th><th>09:30</th><th>11:00</th><th>종가</th></tr>';
+  for (const r of rows) {
+    h += `<tr><td class="l">${r.rank}</td><td class="l">${esc(r.name)} <span class="mono text-slate-400">${r.code}</span></td>`
+       + `<td>${f(r.chg)}%</td><td>${n0(r.val_eok)}</td><td>${n0(r.cap_eok)}</td><td>${n0(r.vr5,1)}배</td><td>${n0(r.to,2)}</td>`
+       + `<td>${n0(r.sc_cur,3)}</td><td>${n0(r.sc_noval,3)}</td><td>${f(r.r0930)}</td><td>${f(r.r1100)}</td><td>${f(r.rclose)}</td></tr>`;
+  }
+  return h + '</table>';
+}
+
+function gateText(g) {
+  if (!g) return '';
+  return `등락≥${g.rise}% · 대금≥${g.val}억 · 배수≥${g.vr} · 12%↑ 제외(<${g.maxchg}%) · 섹터 자격 ${g.hot}종목↑`;
+}
+
+async function loadDay(day) {
+  const v = await (await fetch('/api/observer/day/' + day)).json();
+  const body = document.getElementById('dayBody');
+  if (!v.ok) { body.innerHTML = '<div class="zero text-sm">기록 없음</div>'; return; }
+  document.getElementById('dayMeta').textContent =
+    `스냅샷 ${v.at} (${v.took_sec}초 · 테마 ${v.themes_seen}) · 추적 ${v.poll_n}종목 · 매분 기록 ${v.minutes}/35분 · 장마감 ${v.post_at || '대기'}`;
+  let h = '';
+  // 09:30 실제 선별
+  const p = v.pick0930 || {};
+  h += '<div><h3 class="font-semibold text-sm mb-2">09:30 실제 선별 (참고)</h3>';
+  if (p.leaders && p.leaders.length) {
+    h += '<div class="flex flex-wrap gap-2 text-sm">' + p.leaders.map(l =>
+      `<span class="chip">${esc(l.name)} ${f(l.change_pct,1)}% · ${esc(l.sector)}</span>`).join('') + '</div>';
+  } else h += '<div class="zero text-sm">미선별 또는 기록 없음</div>';
+  h += '</div>';
+  // 섹터 판별 5종
+  h += '<div><h3 class="font-semibold text-sm mb-2">섹터 판별 규칙 5종 (09:05)</h3><table class="t"><tr><th class="l">규칙</th><th class="l">선택 테마</th><th>구성</th><th>평균등락</th><th>대금합(억)</th><th>관문80</th><th>관문20</th></tr>';
+  for (const [k, s] of Object.entries(v.selections || {})) {
+    h += s ? `<tr><td class="l">${SELNAME[k]||k}</td><td class="l">${esc(s.name)}</td><td>${s.n}</td><td>${f(s.avg_chg)}%</td><td>${n0(s.val_eok)}</td><td>${s.q80}</td><td>${s.q20}</td></tr>`
+           : `<tr><td class="l">${SELNAME[k]||k}</td><td class="l zero" colspan="6">해당 테마 없음</td></tr>`;
+  }
+  h += '</table></div>';
+  // 그림자 G1·G2
+  for (const [g, r] of Object.entries(v.shadow || {})) {
+    h += `<div class="border-t border-slate-100 pt-4"><h3 class="font-semibold text-sm">그림자 ${g} <span class="text-xs font-normal text-slate-500">${gateText(r.gate)}</span></h3>`;
+    if (!r.sectors || !r.sectors.length) {
+      const d = r.diag || {};
+      h += '<div class="text-sm mt-1"><b>섹터 없음</b> — 이날은 규칙상 안 사는 날</div>';
+      if (d.fail_first) h += `<div class="text-xs text-slate-500 mt-1">관문 첫 탈락: ${Object.entries(d.fail_first).map(([k,x])=>`${k} ${x}`).join(' · ')}</div>`;
+      if (d.near && d.near.length) {
+        h += '<table class="t mt-2"><tr><th class="l">근접 테마</th><th>구성</th><th>자격</th><th class="l">사유</th><th class="l">자격 종목</th><th class="l">등락 상위</th></tr>';
+        for (const n of d.near) {
+          h += `<tr><td class="l">${esc(n.name)}</td><td>${n.members}</td><td>${n.qual}</td><td class="l">${esc(n.why)}</td>`
+             + `<td class="l">${(n.qual_stocks||[]).map(x=>`${esc(x.name)} ${x.chg.toFixed(1)}%`).join(', ') || '–'}</td>`
+             + `<td class="l">${(n.top_chg||[]).map(x=>`${esc(x.name)} ${x.chg.toFixed(1)}%`).join(', ')}</td></tr>`;
+        }
+        h += '</table>';
+      } else if (!d.fail_first) h += '<div class="text-xs text-slate-400 mt-1">(12/11 이전 기록은 탈락 사유가 없습니다)</div>';
+    } else {
+      if (r.cap5000_skip) h += '<div class="text-xs text-amber-600 mt-1">1등 섹터 현행 1등 시총 5000억 미만 → 규칙상 건너뜀 표시</div>';
+      for (const sec of r.sectors) {
+        h += `<div class="mt-3"><div class="text-sm mb-1"><span class="chip">섹터 ${sec.rank}등</span> <b>${esc(sec.name)}</b> <span class="text-xs text-slate-500">섹터점수 ${n0(sec.score,3)} · 자격 ${sec.qual}종목</span></div>`;
+        for (const kind of ['cur', 'noval']) {
+          if (!sec[kind] || !sec[kind].length) continue;
+          h += `<div class="text-xs text-slate-500 mt-2 mb-1">섹터 안 순위: ${KIND[kind]}</div><div class="overflow-x-auto">${stockTable(sec[kind])}</div>`;
+        }
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+  }
+  body.innerHTML = h;
+}
+
+(async () => {
+  loadSummary();
+  const d = await (await fetch('/api/observer/days')).json();
+  const sel = document.getElementById('daySel');
+  sel.innerHTML = (d.days || []).map(x => `<option value="${x}">${x}</option>`).join('');
+  sel.onchange = () => loadDay(sel.value);
+  if (d.days && d.days.length) loadDay(d.days[0]);
+  else document.getElementById('dayBody').innerHTML = '<div class="zero text-sm">기록 없음</div>';
+})();
+</script>
+</body>
+</html>

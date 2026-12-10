@@ -2904,6 +2904,134 @@ def create_app() -> FastAPI:
             "swing_regime_ma": settings.swing_regime_ma,
         })
 
+    # ── 09:05 관측기 기록 열람 (읽기 전용, 2026-12-11) ─────────────────────
+    _OBS_DIR = ENV_PATH.parent / "data" / "leader_picks"
+
+    def _obs_load(day: str) -> dict:
+        import json as _json
+        import re as _re2
+        if not _re2.fullmatch(r"\d{4}-\d{2}-\d{2}", day or ""):
+            return {}
+        p = _OBS_DIR / f"{day}_0905.json"
+        try:
+            return _json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+
+    def _obs_days() -> list[str]:
+        return sorted((p.name[:10] for p in _OBS_DIR.glob("????-??-??_0905.json")), reverse=True)
+
+    def _obs_day_view(day: str) -> dict:
+        import json as _json
+        snap = _obs_load(day)
+        if not snap:
+            return {"date": day, "ok": False}
+        sel = {k: ({kk: v.get(kk) for kk in ("no", "name", "n", "avg_chg", "val_eok", "q80", "q20")} if v else None)
+               for k, v in (snap.get("selections") or {}).items()}
+        res = snap.get("shadow_result") or {}
+        shadow = {}
+        for g, r in (snap.get("shadow") or {}).items():
+            rr = res.get(g) or {}
+            secs = r.get("sectors")
+            if secs is None and r.get("sector"):   # 12/11 이전 기록: 1등 섹터·1·2등만
+                secs = [{"rank": 1, **r["sector"], "rank_cur": [c for c in (r.get("pick_cur"), r.get("pick_cur2")) if c],
+                         "rank_noval": [c for c in (r.get("pick_noval"),) if c], "cands": r.get("cands") or []}]
+                rsec = [{"rank": 1, "cur": [rr.get("pick_cur"), rr.get("pick_cur2")], "noval": [rr.get("pick_noval")]}]
+            else:
+                rsec = rr.get("sectors") or []
+            out_secs = []
+            for sec in secs or []:
+                cm = {c["code"]: c for c in sec.get("cands") or []}
+                rs = next((x for x in rsec if x.get("rank") == sec.get("rank")), {})
+
+                def rows(codes, rets):
+                    o = []
+                    for i, c in enumerate(codes or []):
+                        m = cm.get(c, {})
+                        rt = (rets or [None] * 9)[i] if i < len(rets or []) else None
+                        o.append({"rank": i + 1, "code": c, "name": m.get("name") or (rt or {}).get("name"),
+                                  "chg": m.get("chg"), "val_eok": m.get("val_eok"), "cap_eok": m.get("cap_eok"),
+                                  "vr5": m.get("vr5"), "to": m.get("to"), "sc_cur": m.get("sc_cur"),
+                                  "sc_noval": m.get("sc_noval"),
+                                  "r0930": (rt or {}).get("r0930"), "r1100": (rt or {}).get("r1100"),
+                                  "rclose": (rt or {}).get("rclose")})
+                    return o
+                out_secs.append({"rank": sec.get("rank"), "name": sec.get("name"), "score": sec.get("score"),
+                                 "qual": sec.get("qual"),
+                                 "cur": rows(sec.get("rank_cur"), rs.get("cur")),
+                                 "noval": rows(sec.get("rank_noval"), rs.get("noval"))})
+            shadow[g] = {"gate": r.get("gate"), "sectors": out_secs, "cap5000_skip": r.get("cap5000_skip"),
+                         "diag": r.get("diag")}
+        pick = {}
+        try:
+            pj = _json.loads((_OBS_DIR / f"{day}.json").read_text(encoding="utf-8"))
+            pick = {"at": pj.get("selected_at"),
+                    "leaders": [{k: l.get(k) for k in ("code", "name", "sector", "change_pct", "price",
+                                                        "stock_score_100", "sector_score_100")}
+                                for l in (pj.get("leaders") or [])[:6]]}
+        except Exception:
+            pass
+        mins = 0
+        try:
+            mins = sum(1 for _ in open(_OBS_DIR / f"{day}_0905_min.jsonl", encoding="utf-8"))
+        except Exception:
+            pass
+        return {"date": day, "ok": True, "at": snap.get("at"), "took_sec": snap.get("took_sec"),
+                "themes_seen": snap.get("themes_seen"), "poll_n": len(snap.get("poll_codes") or []),
+                "minutes": mins, "post_at": snap.get("post_at"), "selections": sel,
+                "shadow": shadow, "pick0930": pick}
+
+    @app.get("/observer", response_class=HTMLResponse)
+    def observer_page(request: Request):
+        template_path = Path(__file__).parent / "templates" / "observer.html"
+        resp = HTMLResponse(template_path.read_text(encoding="utf-8-sig"))
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    @app.get("/api/observer/days")
+    def api_observer_days():
+        return JSONResponse({"days": _obs_days()})
+
+    @app.get("/api/observer/day/{day}")
+    def api_observer_day(day: str):
+        return JSONResponse(_obs_day_view(day))
+
+    @app.get("/api/observer/summary")
+    def api_observer_summary():
+        """그림자 누적: G × 섹터순위 × 종목순위 × (현행/대금제외) 별 평균 수익·승률."""
+        agg: dict = {}
+        days_n, nosec = 0, {}
+        for day in _obs_days():
+            v = _obs_day_view(day)
+            if not v.get("ok"):
+                continue
+            days_n += 1
+            for g, r in (v.get("shadow") or {}).items():
+                if not r.get("sectors"):
+                    nosec[g] = nosec.get(g, 0) + 1
+                for sec in r.get("sectors") or []:
+                    for kind in ("cur", "noval"):
+                        for row in sec.get(kind) or []:
+                            key = f"{g}|{sec['rank']}|{kind}|{row['rank']}"
+                            a = agg.setdefault(key, {"g": g, "sec": sec["rank"], "kind": kind, "stock": row["rank"],
+                                                     "n": 0, "r0930": [], "r1100": [], "rclose": []})
+                            if row.get("rclose") is None and row.get("r0930") is None:
+                                continue
+                            a["n"] += 1
+                            for h in ("r0930", "r1100", "rclose"):
+                                if row.get(h) is not None:
+                                    a[h].append(row[h])
+        out = []
+        for a in agg.values():
+            o = {k: a[k] for k in ("g", "sec", "kind", "stock", "n")}
+            for h in ("r0930", "r1100", "rclose"):
+                xs = a[h]
+                o[h] = round(sum(xs) / len(xs), 3) if xs else None
+                o[h + "_win"] = round(sum(1 for x in xs if x > 0) / len(xs) * 100) if xs else None
+            out.append(o)
+        out.sort(key=lambda o: (o["g"], o["sec"], o["kind"], o["stock"]))
+        return JSONResponse({"days": days_n, "no_sector_days": nosec, "rows": out})
+
     @app.get("/api/swing/today")
     def api_swing_today():
         """📈 스윙봇 오늘 현황 — swing.db 읽기 전용 (5초 캐시)."""

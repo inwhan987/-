@@ -267,6 +267,14 @@ def shadow_picks(mem: list) -> dict:
             out[g] = {"sector": None, "gate": P, "diag": diag}
             continue
         acc.sort(key=lambda z: z[0], reverse=True)
+        # 2026-12-11: 섹터 1~3등 × 섹터 안 1~3등(현행·대금제외)을 모두 기록 → 성적도 전부 붙인다.
+        sectors = []
+        for i, (ss_i, no_i, name_i, n_i, cand_i) in enumerate(acc[:3], 1):
+            rc = sorted(cand_i, key=lambda c: -stocks[c]["sc_cur"])
+            rn = sorted(cand_i, key=lambda c: -stocks[c]["sc_noval"])
+            sectors.append({"rank": i, "no": no_i, "name": name_i, "score": round(ss_i, 4), "qual": n_i,
+                            "rank_cur": rc[:3], "rank_noval": rn[:3],
+                            "cands": [stocks[c] for c in dict.fromkeys(rc[:3] + rn[:3])]})
         ss, no, name, n, cand = acc[0]
         by_cur = sorted(cand, key=lambda c: -stocks[c]["sc_cur"])
         by_nov = sorted(cand, key=lambda c: -stocks[c]["sc_noval"])
@@ -278,6 +286,7 @@ def shadow_picks(mem: list) -> dict:
             "pick_cur": by_cur[0], "pick_cur2": by_cur[1] if len(by_cur) > 1 else None,
             "pick_noval": by_nov[0],
             "cap5000_skip": bool(0 < top["cap_eok"] < 5000),
+            "sectors": sectors,
             "diag": diag,
         }
     return out
@@ -312,8 +321,12 @@ def record_snapshot(now: datetime) -> Path:
 
 
 def _shadow_codes(snap: dict) -> set[str]:
-    return {c for r in (snap.get("shadow") or {}).values()
-            for c in (r.get("pick_cur"), r.get("pick_cur2"), r.get("pick_noval")) if c}
+    out = set()
+    for r in (snap.get("shadow") or {}).values():
+        out |= {c for c in (r.get("pick_cur"), r.get("pick_cur2"), r.get("pick_noval")) if c}
+        for sec in r.get("sectors") or []:
+            out |= set(sec.get("rank_cur") or []) | set(sec.get("rank_noval") or [])
+    return out
 
 
 def _bar_close(m1: list, hhmm: str) -> float | None:
@@ -328,21 +341,31 @@ def _bar_close(m1: list, hhmm: str) -> float | None:
 def shadow_result(snap: dict) -> dict:
     """그림자 픽 성적(09:05 크롤 가격 진입, 수수료·세금 0.23% 차감, 슬리피지 미반영)."""
     post = snap.get("post") or {}
+
+    def one(c: str, cands: dict) -> dict | None:
+        if not c or c not in cands or c not in post:
+            return None
+        e, pp = cands[c]["px"], post[c]
+        ret = lambda x: round((x / e - 1) * 100 - 0.23, 3) if (x and e) else None
+        return {"code": c, "name": cands[c]["name"], "entry": e,
+                "r0930": ret(_bar_close(pp.get("m1") or [], "0930")),
+                "r1100": ret(_bar_close(pp.get("m1") or [], "1100")),
+                "rclose": ret(pp.get("close"))}
     res = {}
     for g, r in (snap.get("shadow") or {}).items():
         cands = {s["code"]: s for s in r.get("cands") or []}
         row = {}
         for k in ("pick_cur", "pick_cur2", "pick_noval"):
-            c = r.get(k)
-            if not c or c not in cands or c not in post:
-                continue
-            e, pp = cands[c]["px"], post[c]
-            ret = lambda x: round((x / e - 1) * 100 - 0.23, 3) if (x and e) else None
-            row[k] = {"code": c, "name": cands[c]["name"], "entry": e,
-                      "r0930": ret(_bar_close(pp.get("m1") or [], "0930")),
-                      "r1100": ret(_bar_close(pp.get("m1") or [], "1100")),
-                      "rclose": ret(pp.get("close"))}
-        res[g] = {"cap5000_skip": r.get("cap5000_skip"), **row}
+            x = one(r.get(k), cands)
+            if x:
+                row[k] = x
+        secs = []
+        for sec in r.get("sectors") or []:
+            sc = {s["code"]: s for s in sec.get("cands") or []}
+            secs.append({"rank": sec["rank"], "name": sec["name"],
+                         "cur": [one(c, sc) for c in sec.get("rank_cur") or []],
+                         "noval": [one(c, sc) for c in sec.get("rank_noval") or []]})
+        res[g] = {"cap5000_skip": r.get("cap5000_skip"), **row, "sectors": secs}
     return res
 
 

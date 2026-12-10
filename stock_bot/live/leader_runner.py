@@ -442,8 +442,11 @@ def run_leader() -> None:
         picks = _ROOT / "data" / "leader_picks" / f"{now:%Y-%m-%d}.json"
         if picks.exists():
             return  # 오늘 선별 완료 → 종료
+        # --ignore-hours: 거래일 판정은 위에서 러너가 이미 했다. 서브프로세스 쪽
+        # 판정(exchange_calendars XKRX 달력 생성)이 파이에서 30초+ 걸려 09:30 선별
+        # 왕복 61초 중 33초를 차지했다(2026-12-11 실측). 선별 내용은 무변경.
         cmd = [sys.executable, str(_ROOT / "leader_finder.py"),
-               "--once", "--theme", "--summary-only", *_selection_args()]
+               "--once", "--ignore-hours", "--theme", "--summary-only", *_selection_args()]
         # 미선별 '없음' 알림은 마지막 시도(13:00 직전)에만 — 그 전 재시도는 억제해
         # 디스코드 스팸 방지. 다음 발화(+10분)가 13:00 을 넘으면 이번이 마지막 시도.
         if (now + timedelta(minutes=10)).time() <= dtime(13, 0):
@@ -644,7 +647,7 @@ def run_leader() -> None:
             return
         _last_reval["t"] = now
         cmd = [sys.executable, str(_ROOT / "leader_finder.py"),
-               "--once", "--theme", "--summary-only", "--reval", *_selection_args()]
+               "--once", "--ignore-hours", "--theme", "--summary-only", "--reval", *_selection_args()]
         try:
             r = subprocess.run(
                 cmd, capture_output=True, text=True,

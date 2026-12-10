@@ -429,8 +429,12 @@ def run_leader() -> None:
         # 37초가 계측 밖이라 러너 쪽에서 셋으로 쪼갠다 — 발화지연(스레드풀
         # 큐 대기) · 준비(spawn 전) · 서브프로세스(왕복). 서브프로세스에서
         # 내부 보고분을 빼면 인터프리터 부팅 비용이 남는다.
+        # 2026-12-11: 정시 20초 전(:x9:40)에 미리 띄운다. 서브프로세스 기동(파이썬·pandas
+        # 임포트 9~12초)을 정시 전에 끝내고, leader_finder 가 --at 으로 정시까지 기다렸다가
+        # 선별한다 → 선별 시각은 그대로 정시, 결과는 기동 시간만큼 빨리 나온다.
         _t_enter = time.time()
-        now = datetime.now(tz=_KST)
+        _fire = datetime.now(tz=_KST)
+        now = (_fire + timedelta(minutes=1)).replace(second=0, microsecond=0)  # 목표 정시
         if not _is_trading_day(now):
             return
         t = now.time()
@@ -446,7 +450,8 @@ def run_leader() -> None:
         # 판정(exchange_calendars XKRX 달력 생성)이 파이에서 30초+ 걸려 09:30 선별
         # 왕복 61초 중 33초를 차지했다(2026-12-11 실측). 선별 내용은 무변경.
         cmd = [sys.executable, str(_ROOT / "leader_finder.py"),
-               "--once", "--ignore-hours", "--theme", "--summary-only", *_selection_args()]
+               "--at", f"{now:%H:%M}", "--ignore-hours", "--theme", "--summary-only",
+               *_selection_args()]
         # 미선별 '없음' 알림은 마지막 시도(13:00 직전)에만 — 그 전 재시도는 억제해
         # 디스코드 스팸 방지. 다음 발화(+10분)가 13:00 을 넘으면 이번이 마지막 시도.
         if (now + timedelta(minutes=10)).time() <= dtime(13, 0):
@@ -459,11 +464,11 @@ def run_leader() -> None:
                 timeout=540, cwd=str(_ROOT),
             )
             _t_done = time.time()
-            # 크론은 second=0 발화 → now 의 초가 곧 스레드풀 큐 대기시간.
-            _lag = now.second + now.microsecond / 1e6
+            # 크론은 :40 초 발화 → 그 뒤 초가 곧 스레드풀 큐 대기시간.
+            _lag = max(0.0, _fire.second + _fire.microsecond / 1e6 - 40)
             _wall = (f"  [벽시계] 발화지연 {_lag:.1f}s · 준비 {_t_ready - _t_enter:.1f}s"
-                     f" · 서브프로세스 {_t_done - _t_ready:.1f}s"
-                     f" · 정시~완료 {_lag + _t_done - _t_enter:.1f}s")
+                     f" · 서브프로세스 {_t_done - _t_ready:.1f}s (정시 전 기동 포함)"
+                     f" · 정시~완료 {_t_done - now.timestamp():.1f}s")
             tail = (r.stdout or r.stderr or "").strip().splitlines() + [_wall]
             if picks.exists():
                 logger.info(
@@ -482,7 +487,8 @@ def run_leader() -> None:
                 # 기록만 한다(leader_flow_probe). 매매 tick 과 broker 를 공유하지
                 # 않도록 별도 인스턴스로, 스케줄러 잡으로 5초 뒤 따로 돈다.
                 scheduler.add_job(
-                    _leader_flow_snapshot, DateTrigger(run_date=now + timedelta(seconds=5)),
+                    _leader_flow_snapshot,
+                    DateTrigger(run_date=datetime.now(tz=_KST) + timedelta(seconds=5)),
                     args=[f"{now:%Y-%m-%d}"], id="leader_flow_snapshot",
                     replace_existing=True, misfire_grace_time=300,
                 )
@@ -526,9 +532,9 @@ def run_leader() -> None:
 
     scheduler.add_job(
         _leader_pick_tick,
-        # minute="0-50/10" = 0,10,20,30,40,50 분 정시 → 9:30, 9:40, ... 13:00.
-        # 9:00·9:10·9:20 발화는 위 게이트(< 9:30)가 막아 첫 실행은 9:30:00.
-        CronTrigger(day_of_week="mon-fri", hour="9-13", minute="0-50/10", second=0),
+        # :x9:40 발화 → 목표 정시 9:30, 9:40, ... 13:00 (12:59:40 → 13:00).
+        # 목표 9:00·9:10·9:20 은 위 게이트(< 9:30)가 막아 첫 실행은 9:29:40(목표 9:30:00).
+        CronTrigger(day_of_week="mon-fri", hour="9-12", minute="9-59/10", second=40),
         id="leader_pick",
         max_instances=1,
         coalesce=True,

@@ -213,13 +213,28 @@ def shadow_picks(mem: list) -> dict:
             themes.append((t["no"], t["name"], codes))
     out = {}
     for g, P in SHADOW_GATES.items():
-        ok = {c for c, s in stocks.items()
-              if (s["cap_eok"] == 0 or s["cap_eok"] >= 1000) and s["val_eok"] >= P["val"]
-              and s["chg"] >= P["rise"] and s["vr5"] >= P["vr"]}
+        # 2026-12-11: 섹터 없음인 날도 왜 없었는지 남긴다(진단 기록 — 판정 로직 무변경).
+        #   fail: 테마 소속 전 종목의 첫 탈락 관문 집계 / near: 자격 종목 많은 테마 상위 5
+        fail = {"시총": 0, "대금": 0, "등락": 0, "배수": 0, "통과": 0}
+        ok = set()
+        for c, s in stocks.items():
+            if not (s["cap_eok"] == 0 or s["cap_eok"] >= 1000):
+                fail["시총"] += 1
+            elif s["val_eok"] < P["val"]:
+                fail["대금"] += 1
+            elif s["chg"] < P["rise"]:
+                fail["등락"] += 1
+            elif s["vr5"] < P["vr"]:
+                fail["배수"] += 1
+            else:
+                fail["통과"] += 1
+                ok.add(c)
+        why: dict[str, str] = {}
         pool = []
         for no, name, codes in themes:
             memb = [c for c in codes if c in ok]
             if len(memb) < P["hot"]:
+                why[no] = f"자격 {len(memb)} < {P['hot']}"
                 continue
             cand = [c for c in memb if stocks[c]["chg"] < P["maxchg"]]
             pool.append((len(memb), sum(stocks[c]["chg"] for c in memb) / len(memb), no, name, memb, cand))
@@ -227,16 +242,29 @@ def shadow_picks(mem: list) -> dict:
         acc, seen = [], []
         for n, ac, no, name, memb, cand in pool:
             if not cand:
+                why[no] = f"자격 {n}개 전부 등락 {P['maxchg']:g}%↑"
                 continue
             cs = set(cand)
             if any(len(cs & s) / min(len(cs), len(s)) >= 0.5 for s in seen):
+                why[no] = "앞 섹터와 후보 50%↑ 겹침"
                 continue
+            why[no] = "채택 후보"
             v = sorted((stocks[c]["sc_cur"] for c in memb), reverse=True)[:3]
             mn, mx = sum(v) / len(v), max(v)
             acc.append((mn * (0.65 + 0.35 * (mn / mx if mx > 0 else 1)), no, name, n, cand))
             seen.append(cs)
+        near = []
+        for no, name, codes in sorted(themes, key=lambda z: (-sum(c in ok for c in z[2]),
+                                                              -max(stocks[c]["chg"] for c in z[2])))[:5]:
+            q = sorted((c for c in codes if c in ok), key=lambda c: -stocks[c]["chg"])
+            near.append({"no": no, "name": name, "members": len(codes), "qual": len(q), "why": why.get(no, ""),
+                         "qual_stocks": [{k: stocks[c][k] for k in ("code", "name", "chg", "val_eok", "vr5")}
+                                         for c in q[:8]],
+                         "top_chg": [{k: stocks[c][k] for k in ("code", "name", "chg", "val_eok", "vr5")}
+                                     for c in sorted(codes, key=lambda c: -stocks[c]["chg"])[:3]]})
+        diag = {"fail_first": fail, "near": near}
         if not acc:
-            out[g] = {"sector": None, "gate": P}
+            out[g] = {"sector": None, "gate": P, "diag": diag}
             continue
         acc.sort(key=lambda z: z[0], reverse=True)
         ss, no, name, n, cand = acc[0]
@@ -250,6 +278,7 @@ def shadow_picks(mem: list) -> dict:
             "pick_cur": by_cur[0], "pick_cur2": by_cur[1] if len(by_cur) > 1 else None,
             "pick_noval": by_nov[0],
             "cap5000_skip": bool(0 < top["cap_eok"] < 5000),
+            "diag": diag,
         }
     return out
 
@@ -275,6 +304,10 @@ def record_snapshot(now: datetime) -> Path:
         sec = r.get("sector")
         logger.info("0905 shadow {}: {} · 현행1등 {} · 대금제외1등 {} · 5000억건너뜀 {}",
                     g, (sec or {}).get("name"), r.get("pick_cur"), r.get("pick_noval"), r.get("cap5000_skip"))
+        if not sec:
+            d = r.get("diag") or {}
+            logger.info("0905 shadow {} 섹터 없음 — 관문 첫탈락 {} · 근접 {}", g, d.get("fail_first"),
+                        [f"{n['name']}({n['qual']}·{n['why']})" for n in (d.get("near") or [])[:3]])
     return p
 
 

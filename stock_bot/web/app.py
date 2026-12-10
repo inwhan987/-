@@ -2929,6 +2929,43 @@ def create_app() -> FastAPI:
         sel = {k: ({kk: v.get(kk) for kk in ("no", "name", "n", "avg_chg", "val_eok", "q80", "q20")} if v else None)
                for k, v in (snap.get("selections") or {}).items()}
         res = snap.get("shadow_result") or {}
+        # 매분 기록(09:06~) → 종목별 {hhmm: row}. 그림자 표에 수급·호가 열로 붙인다.
+        mins: dict[str, dict] = {}
+        try:
+            with open(_OBS_DIR / f"{day}_0905_min.jsonl", encoding="utf-8") as fh:
+                for ln in fh:
+                    try:
+                        rec = _json.loads(ln)
+                    except Exception:
+                        continue
+                    hm = str(rec.get("at") or "")[:5]
+                    for x in rec.get("rows") or []:
+                        mins.setdefault(x.get("code"), {})[hm] = x
+        except Exception:
+            pass
+        post = snap.get("post") or {}
+
+        def flow_cols(code: str, cap_eok: float | None, val0905: float | None) -> dict:
+            ser = mins.get(code) or {}
+            keys = sorted(ser)
+            first = ser[keys[0]] if keys else {}
+            k15 = [k for k in keys if k <= "09:15"]
+            at15 = ser[k15[-1]] if k15 else {}
+
+            def ratio(x: dict):
+                a, b = x.get("ask_tot"), x.get("bid_tot")
+                return round(a / b, 2) if a and b else None
+
+            def eok(v):
+                return round(v / 1e8, 1) if v is not None else None
+            v15 = eok(at15.get("acml_val"))
+            t0 = (post.get(code) or {}).get("t0905") or {}
+            return {"cttr": t0.get("cttr"),
+                    "prog06": eok(first.get("prog_ntby_won")), "prog15": eok(at15.get("prog_ntby_won")),
+                    "glob06": first.get("glob_ntby"), "book06": ratio(first),
+                    "val15": v15, "val15_cap": round(v15 / cap_eok * 100, 2) if v15 and cap_eok else None,
+                    "accel": round(v15 / val0905, 2) if v15 and val0905 else None,
+                    "min_n": len(keys)}
         shadow = {}
         for g, r in (snap.get("shadow") or {}).items():
             rr = res.get(g) or {}
@@ -2954,7 +2991,8 @@ def create_app() -> FastAPI:
                                   "vr5": m.get("vr5"), "to": m.get("to"), "sc_cur": m.get("sc_cur"),
                                   "sc_noval": m.get("sc_noval"),
                                   "r0930": (rt or {}).get("r0930"), "r1100": (rt or {}).get("r1100"),
-                                  "rclose": (rt or {}).get("rclose")})
+                                  "rclose": (rt or {}).get("rclose"),
+                                  **flow_cols(c, m.get("cap_eok"), m.get("val_eok"))})
                     return o
                 out_secs.append({"rank": sec.get("rank"), "name": sec.get("name"), "score": sec.get("score"),
                                  "qual": sec.get("qual"),

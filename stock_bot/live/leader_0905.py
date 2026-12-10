@@ -136,8 +136,6 @@ def snapshot(now: datetime) -> dict:
     strong = sorted([m for m in track.values() if (m["flow"] or 0) >= 0.10 and m["chg"] > 0],
                     key=lambda m: -(m["flow"] or 0))
     rest = sorted([m for m in track.values() if m not in strong], key=lambda m: -m["val_eok"])
-    poll = [m["code"] for m in (strong + rest)][:_MAX_TRACK]
-
     def brief(r: dict) -> dict:
         return {k: v for k, v in r.items() if k != "_m"}
     ranked = sorted(rows, key=lambda r: -r["avg_chg"])[:20]
@@ -146,6 +144,10 @@ def snapshot(now: datetime) -> dict:
     except Exception as e:  # 관측 전용 — 실패해도 스냅샷은 남긴다
         logger.warning("0905 shadow 실패: {}", e)
         shadow = {}
+    # 2026-12-11: 그림자 종목(섹터 1~3등 × 1~3등)은 매분 수급·호가를 반드시 받도록 맨 앞에 둔다.
+    sh_codes = list(dict.fromkeys(c for r in shadow.values() for sec in (r.get("sectors") or [])
+                                  for c in (sec.get("rank_cur") or []) + (sec.get("rank_noval") or [])))
+    poll = list(dict.fromkeys(sh_codes + [m["code"] for m in (strong + rest)]))[:_MAX_TRACK + len(sh_codes)]
     return {
         "date": f"{now:%Y-%m-%d}", "at": f"{now:%H:%M:%S}", "took_sec": round(time.time() - t0, 1),
         "themes_seen": len(rows),

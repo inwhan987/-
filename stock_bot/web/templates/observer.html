@@ -79,11 +79,22 @@ async function loadSummary() {
 
 function stockTable(rows) {
   let h = '<table class="t"><tr><th class="l">순위</th><th class="l">종목</th><th>09:05 등락</th><th>5분 대금(억)</th>'
-        + '<th>시총(억)</th><th>평소대비</th><th>회전율%</th><th>현행점수</th><th>대금제외</th><th>09:30</th><th>11:00</th><th>종가</th></tr>';
+        + '<th>시총(억)</th><th>평소대비</th><th>회전율%</th><th>현행점수</th><th>대금제외</th>'
+        + '<th title="09:05 체결강도 (장 마감 후 붙음)">체결강도</th>'
+        + '<th title="프로그램 순매수 억 — 09:06 / 09:15">프로그램 06→15</th>'
+        + '<th title="외국계 창구 순매수 주 (09:06)">외국계</th>'
+        + '<th title="매도잔량 ÷ 매수잔량 (09:06) — 1보다 크면 매도벽">잔량비</th>'
+        + '<th title="09:15 누적대금 ÷ 09:05 대금">대금가속</th>'
+        + '<th title="09:15 누적대금 ÷ 시총">15분 회전%</th>'
+        + '<th>09:30</th><th>11:00</th><th>종가</th></tr>';
   for (const r of rows) {
+    const prog = (r.prog06 == null && r.prog15 == null) ? '<span class="zero">–</span>' : `${f(r.prog06,1)}→${f(r.prog15,1)}`;
     h += `<tr><td class="l">${r.rank}</td><td class="l">${esc(r.name)} <span class="mono text-slate-400">${r.code}</span></td>`
        + `<td>${f(r.chg)}%</td><td>${n0(r.val_eok)}</td><td>${n0(r.cap_eok)}</td><td>${n0(r.vr5,1)}배</td><td>${n0(r.to,2)}</td>`
-       + `<td>${n0(r.sc_cur,3)}</td><td>${n0(r.sc_noval,3)}</td><td>${f(r.r0930)}</td><td>${f(r.r1100)}</td><td>${f(r.rclose)}</td></tr>`;
+       + `<td>${n0(r.sc_cur,3)}</td><td>${n0(r.sc_noval,3)}</td>`
+       + `<td>${n0(r.cttr,1)}</td><td>${prog}</td><td>${f(r.glob06,0)}</td><td>${n0(r.book06,2)}</td>`
+       + `<td>${r.accel == null ? '–' : n0(r.accel,2) + '배'}</td><td>${n0(r.val15_cap,2)}</td>`
+       + `<td>${f(r.r0930)}</td><td>${f(r.r1100)}</td><td>${f(r.rclose)}</td></tr>`;
   }
   return h + '</table>';
 }

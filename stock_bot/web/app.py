@@ -2951,7 +2951,8 @@ def create_app() -> FastAPI:
             if not n:
                 return {"news": None}
             return {"news": {k: n.get(k) for k in ("n_pre", "n_pre_direct", "n_pre_feat", "n_early",
-                                                   "n_early_direct", "sent_pre", "pos", "neg", "items")}}
+                                                   "n_early_direct", "sent_pre", "pos", "neg", "items",
+                                                   "llm", "llm_items")}}
 
         def flow_cols(code: str, cap_eok: float | None, val0905: float | None) -> dict:
             ser = mins.get(code) or {}

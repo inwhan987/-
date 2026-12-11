@@ -79,21 +79,34 @@ async function loadSummary() {
 
 // 뉴스: 셀을 누르면 기사 목록이 펼쳐진다(휴대폰에서도 동작). NEWS[i] 에 목록 보관.
 const NEWS = [];
+// 펼친 목록 맨 위에 AI 종합 한 줄
+function aiHead(n) {
+  const L = n && n.llm; if (!L) return '';
+  return `<div class="text-xs py-1"><b>AI 종합</b>: ${L.material ? '이 종목만의 새 재료 있음' : '이 종목만의 새 재료 없음'} · 방향 ${L.tone>0?'+':''}${L.tone} · ${esc(L.why||'')}</div>`;
+}
 function newsList(n) {
   const it = (n && n.items) || [];
   if (!it.length) return '<div class="zero text-xs py-1">이 기간 기사 없음</div>';
-  return '<ul class="text-xs space-y-1 py-1">' + it.slice().reverse().map(x => {
+  return aiHead(n) + '<ul class="text-xs space-y-1 py-1">' + it.slice().reverse().map(x => {
     const t = esc(x[2]);
     const title = x[5] ? `<a href="${esc(x[5])}" target="_blank" rel="noopener" class="text-indigo-700 hover:underline">${t}</a>` : t;
     return `<li><span class="mono text-slate-400">${esc(x[0])}</span> `
          + `${x[3]==='early'?'<span class="chip" style="background:#fef3c7;color:#92400e">09:05 이후</span> ':''}`
-         + `${x[4]?'<span class="chip">직접</span> ':''}<span class="text-slate-500">${esc(x[1])}</span> · ${title}</li>`;
+         + `${x[4]?'<span class="chip">직접</span> ':''}${aiTag((n.llm_items||{})[x[2]])}<span class="text-slate-500">${esc(x[1])}</span> · ${title}</li>`;
   }).join('') + '</ul>';
+}
+function aiTag(t) {   // [rel, kind, tone, fresh]
+  if (!t) return '';
+  const tone = t[2] > 0 ? `+${t[2]}` : `${t[2]}`;
+  const col = t[2] > 0 ? '#dcfce7;color:#166534' : t[2] < 0 ? '#fee2e2;color:#991b1b' : '#f1f5f9;color:#475569';
+  return `<span class="chip" style="background:${col}" title="AI 분류: 관계·종류·주가영향(-2~+2)·새 정보 여부">AI ${esc(t[0])}·${esc(t[1])} ${tone}${t[3]?' 새정보':''}</span> `;
 }
 function newsCell(n) {
   if (!n) return '<span class="zero" title="장 마감 후 기록">–</span>';
-  const s = n.sent_pre == null ? '' : ` · 감성 ${f(n.sent_pre,1)}`;
-  const txt = `직접 ${n.n_pre_direct||0} / 전체 ${n.n_pre||0}` + (n.n_pre_feat ? ` · 특징주 ${n.n_pre_feat}` : '') + s;
+  const L = n.llm;
+  const ai = L ? (L.material ? ` · <b style="color:${L.mat_tone<0?'#b91c1c':'#15803d'}">재료 ${L.mat_tone>0?'+':''}${L.mat_tone}</b>` : ' · 재료 없음') : '';
+  const s = (!L && n.sent_pre != null) ? ` · 감성 ${f(n.sent_pre,1)}` : '';
+  const txt = `직접 ${n.n_pre_direct||0} / 전체 ${n.n_pre||0}` + (n.n_pre_feat ? ` · 특징주 ${n.n_pre_feat}` : '') + ai + s;
   const i = NEWS.push(n) - 1;
   return `<button type="button" class="newsbtn text-indigo-700 underline decoration-dotted" data-i="${i}">${txt} ▾</button>`;
 }
@@ -123,7 +136,7 @@ function stockTable(rows) {
         + '<th title="매도잔량 ÷ 매수잔량 (09:06) — 1보다 크면 매도벽">잔량비</th>'
         + '<th title="09:15 누적대금 ÷ 09:05 대금">대금가속</th>'
         + '<th title="09:15 누적대금 ÷ 시총">15분 회전%</th>'
-        + '<th title="장 전 뉴스(전일 15:30~09:05). 직접=제목에 종목명이 있는 기사, 전체=종목 뉴스로 잡힌 모든 기사, 특징주=가격이 오른 뒤 쓰는 사후 기사, 감성=직접 기사 제목의 호재(+)·악재(-) 키워드 점수. 누르면 기사 목록">장전 뉴스 (누르면 목록)</th>'
+        + '<th title="장 전 뉴스(전일 15:30~09:05). 직접=제목에 종목명이 있는 기사, 전체=종목 뉴스로 잡힌 모든 기사, 특징주=가격이 오른 뒤 쓰는 사후 기사, 감성=직접 기사 제목의 호재(+)·악재(-) 키워드 점수. 재료=AI가 판단한 이 종목만의 새 재료(실적·수주·리포트 등) 기사 유무와 강도. 누르면 기사 목록">장전 뉴스 (누르면 목록)</th>'
         + '<th>09:30</th><th>11:00</th><th>종가</th></tr>';
   for (const r of rows) {
     const prog = (r.prog06 == null && r.prog15 == null) ? '<span class="zero">–</span>' : `${f(r.prog06,1)}→${f(r.prog15,1)}`;

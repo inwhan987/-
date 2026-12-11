@@ -423,6 +423,97 @@ def poll_minute(now: datetime, broker=None) -> int:
 
 
 # ── 3) 장 마감 후 ───────────────────────────────────────────────────
+_LLM_SYS = ("너는 한국 주식 단타 트레이더 관점의 뉴스 분류기다. 오직 JSON 만 출력한다. "
+            "설명·마크다운 펜스 금지.")
+_LLM_KINDS = ["실적", "수주·계약", "신사업·기술", "정책·테마", "증권사 리포트", "자본·지배구조",
+              "수급", "시황·업종", "특징주(사후)", "무관", "기타"]
+
+
+# 기사에서 다르게 쓰는 회사 이름(영문↔한글)
+_NAME_ALIAS = {"S-Oil": ["에쓰오일", "S-OIL"], "NAVER": ["네이버"], "KT&G": ["케이티앤지"],
+               "LG": ["엘지"], "SK": ["에스케이"], "POSCO홀딩스": ["포스코홀딩스", "포스코"],
+               "HD현대": ["에이치디현대"]}
+
+
+def news_llm_tag(news: dict, model: str = "sonnet", chunk: int = 8) -> int:
+    """장 전 기사를 AI 로 분류해 news[code]['llm'] 에 붙인다(2026-12-11, 기록 전용).
+
+    기사별: rel(직접/업종/무관), kind(_LLM_KINDS), tone(-2~+2, 이 종목 주가 기준), fresh(새 정보 여부).
+    종목별: material(이 종목만의 새 재료가 있었나), tone(종합), why(한 줄).
+    실패해도 기존 키워드 기록은 그대로 둔다. 구독 CLI(LLM_BACKEND=claude_code)일 때만 동작.
+    """
+    from stock_bot import llm_cli
+    if not llm_cli.use_cli():
+        return 0
+    todo = [(c, v) for c, v in news.items()
+            if c != "_window" and isinstance(v, dict) and any(x[3] == "pre" for x in (v.get("items") or []))]
+    done = 0
+    for i in range(0, len(todo), chunk):
+        part = todo[i:i + chunk]
+        blocks = []
+        for c, v in part:
+            arts = [x for x in v["items"] if x[3] == "pre"][-10:]
+            lines = "\n".join(
+                f"  {j}. [{x[0]} {x[1]}]{' (제목에 종목명)' if x[4] else ''} {x[2]}"
+                + (f"\n      요약: {x[6]}" if len(x) > 6 and x[6] else "")
+                for j, x in enumerate(arts))
+            blocks.append(f"종목 {c} {v.get('name') or ''}\n{lines}")
+        prompt = (
+            "아래는 종목별로 '전일 장 마감 ~ 당일 09:05' 사이에 그 종목 뉴스 목록에 걸린 기사 제목이다.\n"
+            "각 기사가 그 종목 주가에 어떤 의미인지 분류하라. 제목과 요약만 근거로 하고 추측하지 마라.\n"
+            "- rel: '직접' = 그 회사가 기사의 주인공(제목이나 요약에 그 회사 이름이 주체로 나옴). "
+            "'업종' = 업종·테마·시장 기사에 여러 종목 중 하나로 걸림(회사 이름이 안 보여도 같은 업종 이야기면 업종). "
+            "'무관' = 그 회사·업종과 관계없는 기사. 회사 이름이 제목·요약에 없으면 절대 '직접'으로 두지 마라. "
+            "같은 기사는 종목이 달라도 같은 기준으로 판단하라.\n"
+            f"- kind: {_LLM_KINDS} 중 하나. '[특징주]'·'급등'처럼 가격이 오른 뒤 쓴 기사는 '특징주(사후)'\n"
+            "- tone: 그 종목 주가 기준 -2(강한 악재) -1 0(중립·정보없음) +1 +2(강한 호재). 업종 기사는 업종 방향을 약하게(±1까지)\n"
+            "- fresh: 시장이 처음 접하는 새 사실(공시·계약·실적·신제품·리포트 발표 등)이면 true, "
+            "여러 종목 묶음 소개·전망 기사·재탕·시황 요약·사후 기사면 false\n"
+            "- 종목 종합: tone(-2~+2, 이 종목에 대한 장 전 뉴스의 종합 방향), why(20자 이내)\n"
+            "출력 형식(JSON 객체, 키=종목코드):\n"
+            '{"005930": {"arts": [{"i":0,"rel":"직접","kind":"실적","tone":2,"fresh":true}], '
+            '"tone": 2, "why": "분기 최대 실적"}}\n\n'
+            + "\n\n".join(blocks))
+        raw = llm_cli.call_cli(prompt, system=_LLM_SYS, model=model, timeout=180)
+        if not raw:
+            logger.warning("0905 뉴스 AI 분류 실패(응답 없음) {}~", i)
+            continue
+        try:
+            txt = raw.strip()
+            txt = txt[txt.find("{"): txt.rfind("}") + 1]
+            res = json.loads(txt)
+        except Exception as e:
+            logger.warning("0905 뉴스 AI 분류 파싱 실패: {} | {}", e, raw[:200])
+            continue
+        for c, v in part:
+            r = res.get(c)
+            if not isinstance(r, dict):
+                continue
+            arts = [x for x in v["items"] if x[3] == "pre"][-10:]
+            tags = {}
+            nm = (v.get("name") or "").strip()
+            alias = [nm, c] + _NAME_ALIAS.get(nm, []) + ([nm[:4]] if len(nm) >= 6 else [])
+            for a in r.get("arts") or []:
+                try:
+                    x = arts[int(a["i"])]
+                    rel = a.get("rel")
+                    # AI 가 묶음 기사를 '직접'으로 올리는 오류 방지: 제목·요약에 회사명이 없으면 업종으로 강등
+                    _txt = x[2] + " " + (x[6] if len(x) > 6 else "")
+                    if rel == "직접" and nm and not any(a_ and a_ in _txt for a_ in alias):
+                        rel = "업종"
+                    tags[x[2]] = [rel, a.get("kind"), a.get("tone"), a.get("fresh")]
+                except Exception:
+                    pass
+            _mat_kinds = {"실적", "수주·계약", "신사업·기술", "증권사 리포트", "자본·지배구조", "정책·테마"}
+            mats = [t for t in tags.values() if t[0] == "직접" and t[3] is True and t[1] in _mat_kinds]
+            v["llm"] = {"material": bool(mats), "mat_tone": max((t[2] or 0 for t in mats), key=abs, default=0),
+                        "tone": r.get("tone"), "why": r.get("why"), "model": model}
+            v["llm_items"] = tags   # 제목 → [rel, kind, tone, fresh]
+            done += 1
+    logger.info("0905 뉴스 AI 분류: {}/{}종목", done, len(todo))
+    return done
+
+
 def news_for(snap: dict, now: datetime) -> dict:
     """장 마감 후, 추적·그림자·09:30 선별 종목의 '장 전 뉴스'를 기록(2026-12-11, 관측 전용).
 
@@ -483,7 +574,8 @@ def news_for(snap: dict, now: datetime) -> dict:
                       "sent_pre": round(s.score, 3) if s else None,
                       "pos": (s.positives if s else [])[:6], "neg": (s.negatives if s else [])[:6],
                       "items": [[f"{it.published_at:%m-%d %H:%M}", it.publisher, it.title[:90],
-                                 "pre" if it.published_at < t_0905 else "early", int(direct(it)), it.url]
+                                 "pre" if it.published_at < t_0905 else "early", int(direct(it)), it.url,
+                                 (_html.unescape(it.summary or ""))[:160]]
                                 for it in sorted(pre + early, key=lambda x: x.published_at)][-15:]}
             time.sleep(0.2)
     logger.info("0905 뉴스 기록: {}종목 · 장전 직접 기사 있는 종목 {}", len(codes),
@@ -529,6 +621,7 @@ def attach_post(now: datetime, broker=None) -> int:
     snap["post_at"] = f"{now:%H:%M:%S}"
     try:
         snap["news"] = news_for(snap, now)
+        news_llm_tag(snap["news"])
     except Exception as e:  # 관측 전용 — 뉴스 실패해도 나머지는 남긴다
         logger.warning("0905 뉴스 기록 실패: {}", e)
     try:

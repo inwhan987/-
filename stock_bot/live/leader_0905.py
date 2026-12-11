@@ -483,7 +483,7 @@ def news_for(snap: dict, now: datetime) -> dict:
                       "sent_pre": round(s.score, 3) if s else None,
                       "pos": (s.positives if s else [])[:6], "neg": (s.negatives if s else [])[:6],
                       "items": [[f"{it.published_at:%m-%d %H:%M}", it.publisher, it.title[:90],
-                                 "pre" if it.published_at < t_0905 else "early", int(direct(it))]
+                                 "pre" if it.published_at < t_0905 else "early", int(direct(it)), it.url]
                                 for it in sorted(pre + early, key=lambda x: x.published_at)][-15:]}
             time.sleep(0.2)
     logger.info("0905 뉴스 기록: {}종목 · 장전 직접 기사 있는 종목 {}", len(codes),

@@ -18,7 +18,9 @@ Blocked 를 던져 배치를 멈춘다(우회하지 않는다).
 from __future__ import annotations
 
 import os
+import threading
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable
@@ -35,6 +37,9 @@ from .config import ROOT, cfg
 
 IDX_CODE = "IDX0001"          # KOSPI — daily 테이블에 종목처럼 넣는다
 _MAX_FAIL_RATIO = 0.20
+# 일봉 수집 동시 요청 수(2026-12-11). KIS 응답이 1건 0.3~0.8초로 느려지는 구간이 잦아
+# 순차 수집은 초당 2건까지 떨어졌다. 8개 동시면 실측 17.8건/s(실전 18 한도는 공용 관문이 지킨다).
+COLLECT_WORKERS = int(os.environ.get("SWING_COLLECT_WORKERS", "8") or 8)
 
 
 class Blocked(RuntimeError):
@@ -80,10 +85,13 @@ class DataBroker(KISBroker):
         return TOKEN_CACHE_DIR / ("data_real.json" if self.env == "real" else "paper.json")
 
     def _throttle(self, priority: bool = False) -> None:  # noqa: ARG002
-        wait = self._last_ts + 1.0 / self._rps - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last_ts = time.monotonic()
+        # 동시 수집(COLLECT_WORKERS) 대비 잠금 — 간격 계산이 스레드끼리 겹치지 않게
+        lk = self.__dict__.setdefault("_dthr_lock", threading.Lock())
+        with lk:
+            wait = self._last_ts + 1.0 / self._rps - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last_ts = time.monotonic()
 
     def get_json(self, path: str, tr_id: str, params: dict[str, Any], label: str = "") -> dict:
         # OPSQ0003 '서비스 라우팅 오류' 는 KIS 쪽 순간 장애(HTTP 200 + rt_cd≠0) — 야간 수집 2,700종목 중
@@ -453,54 +461,88 @@ def collect_daily(codes: list[str], count: int = 300, rps: float = 1.0,
     failed: list[str] = []
     skipped = 0
     t0 = time.time()
+    def _fetch(code: str, ld: str | None) -> dict:
+        """네트워크만(스레드). DB 쓰기는 메인 스레드에서 — sqlite 동시 쓰기 회피."""
+        start = ((datetime.strptime(ld, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+                 if ld else (datetime.now() - timedelta(days=int(count * 1.6) + 10)).strftime("%Y%m%d"))
+        rows, meta = fetch_daily(b, code, start, today)
+        flow = fetch_investor(b, code) if with_investor else None
+        prog = None
+        if with_program:
+            pstart = start if ld else (datetime.now() - timedelta(days=60)).strftime("%Y%m%d")
+            prog = fetch_program(b, code, pstart, today)
+        return {"rows": rows, "meta": meta, "flow": flow, "prog": prog}
+
+    def _save(code: str, r: dict) -> None:
+        rows, meta = r["rows"], r["meta"]
+        store.upsert_daily(rows)
+        if meta:
+            store.upsert_meta([{"code": code, "name": meta.get("name") or None,
+                                "mktcap": int(meta["mktcap"]) if meta.get("mktcap") else None,
+                                "shares": int(meta["shares"]) if meta.get("shares") else None}])
+            if rows and meta.get("per") is not None:
+                # output1 밸류는 조회 시점(당일) 값 → 마지막 봉 날짜에 붙인다
+                store.upsert_fund([{"code": code, "date": rows[-1]["date"],
+                                    "per": meta["per"], "pbr": meta["pbr"],
+                                    "eps": meta["eps"]}])
+        if r["flow"] is not None:
+            store.upsert_flow(r["flow"])
+        if r["prog"] is not None:
+            store.upsert_program(r["prog"])
+
+    _errs = (httpx.HTTPStatusError, httpx.TransportError, RuntimeError, ValueError, KeyError)
+    nw = max(1, COLLECT_WORKERS)
+    todo = []
+    for code in codes:
+        ld = last.get(code)
+        if ld and ld >= today:
+            n_ok += 1
+        else:
+            todo.append((code, ld))
+    logger.info("collect_daily: 대상 {} (이미 최신 {}) · 동시 {}", len(todo), n_ok, nw)
+    pool = ThreadPoolExecutor(max_workers=nw, thread_name_prefix="collect")
     try:
-        for i, code in enumerate(codes, 1):
-            if budget_sec and time.time() - t0 > budget_sec:
-                skipped = len(codes) - i + 1
-                logger.warning("collect_daily: 시간 예산 초과 — {}종목 미수집", skipped)
+        it = iter(todo)
+        pending: dict = {}
+        stop_submit = False
+        while True:
+            while not stop_submit and len(pending) < nw * 2:
+                nxt = next(it, None)
+                if nxt is None:
+                    break
+                if budget_sec and time.time() - t0 > budget_sec:
+                    stop_submit = True
+                    break
+                pending[pool.submit(_fetch, *nxt)] = nxt[0]
+            if not pending:
                 break
-            ld = last.get(code)
-            if ld and ld >= today:
-                n_ok += 1
-                continue
-            start = ((datetime.strptime(ld, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
-                     if ld else (datetime.now() - timedelta(days=int(count * 1.6) + 10)).strftime("%Y%m%d"))
-            try:
-                rows, meta = fetch_daily(b, code, start, today)
-                store.upsert_daily(rows)
-                if meta:
-                    store.upsert_meta([{"code": code, "name": meta.get("name") or None,
-                                        "mktcap": int(meta["mktcap"]) if meta.get("mktcap") else None,
-                                        "shares": int(meta["shares"]) if meta.get("shares") else None}])
-                    if rows and meta.get("per") is not None:
-                        # output1 밸류는 조회 시점(당일) 값 → 마지막 봉 날짜에 붙인다
-                        store.upsert_fund([{"code": code, "date": rows[-1]["date"],
-                                            "per": meta["per"], "pbr": meta["pbr"],
-                                            "eps": meta["eps"]}])
-                if with_investor:
-                    store.upsert_flow(fetch_investor(b, code))
-                if with_program:
-                    pstart = start if ld else (datetime.now() - timedelta(days=60)).strftime("%Y%m%d")
-                    store.upsert_program(fetch_program(b, code, pstart, today))
-                n_ok += 1
-            except (httpx.HTTPStatusError, httpx.TransportError,
-                    RuntimeError, ValueError, KeyError) as e:
-                # TransportError = 타임아웃·연결 끊김·DNS. _get_with_retry 가 재시도를 다 쓴 뒤에도
-                # 남으면 그 종목만 실패로 세고 다음 종목으로 — 예전엔 한 종목 타임아웃이 시도 전체를
-                # 죽여 900s 대기 후 처음부터 다시 돌았다(11/17 program 037370). 서버 전체 장애면
-                # 아래 실패율 20% 가드가 Blocked 로 끊는다.
-                n_fail += 1
-                failed.append(code)
-                logger.warning("collect_daily {} 실패: {}", code, str(e)[:160])
-            done = n_ok + n_fail
-            if progress:
-                progress(done, len(codes))
-            elif done % 100 == 0:
-                logger.info("collect_daily {}/{} ok={} fail={} {:.0f}s", done, len(codes),
-                            n_ok, n_fail, time.time() - t0)
-            if done >= 50 and n_fail / done > _MAX_FAIL_RATIO:
-                raise Blocked(f"KIS 수집 실패율 {n_fail}/{done} — 중단")
+            done_set, _ = wait(list(pending), return_when=FIRST_COMPLETED)
+            for fu in done_set:
+                code = pending.pop(fu)
+                try:
+                    _save(code, fu.result())
+                    n_ok += 1
+                except _errs as e:
+                    # TransportError = 타임아웃·연결 끊김·DNS. 재시도를 다 쓴 뒤에도 남으면 그 종목만
+                    # 실패로 세고 계속(11/17 program 037370). 서버 전체 장애면 실패율 20% 가드가 끊는다.
+                    n_fail += 1
+                    failed.append(code)
+                    logger.warning("collect_daily {} 실패: {}", code, str(e)[:160])
+                done = n_ok + n_fail
+                if progress:
+                    progress(done, len(codes))
+                elif done % 100 == 0:
+                    logger.info("collect_daily {}/{} ok={} fail={} {:.0f}s", done, len(codes),
+                                n_ok, n_fail, time.time() - t0)
+                if done >= 50 and n_fail / done > _MAX_FAIL_RATIO:
+                    for f2 in pending:
+                        f2.cancel()
+                    raise Blocked(f"KIS 수집 실패율 {n_fail}/{done} — 중단")
+        if stop_submit:
+            skipped = len(codes) - n_ok - n_fail
+            logger.warning("collect_daily: 시간 예산 초과 — {}종목 미수집", skipped)
     finally:
+        pool.shutdown(wait=True, cancel_futures=True)
         if own:
             b.close()
     return {"ok": n_ok, "fail": n_fail, "skipped": skipped, "failed": failed}

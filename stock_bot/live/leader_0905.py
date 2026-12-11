@@ -499,7 +499,7 @@ def news_llm_tag(news: dict, model: str = "sonnet", chunk: int = 8) -> int:
                     rel = a.get("rel")
                     # AI 가 묶음 기사를 '직접'으로 올리는 오류 방지: 제목·요약에 회사명이 없으면 업종으로 강등
                     _txt = x[2] + " " + (x[6] if len(x) > 6 else "")
-                    if rel == "직접" and nm and not any(a_ and a_ in _txt for a_ in alias):
+                    if rel == "직접" and (not nm or not any(a_ and a_ in _txt for a_ in alias)):
                         rel = "업종"
                     tags[x[2]] = [rel, a.get("kind"), a.get("tone"), a.get("fresh")]
                 except Exception:
@@ -547,6 +547,22 @@ def news_for(snap: dict, now: datetime) -> dict:
         codes += [l["code"] for l in (pk.get("leaders") or []) if l.get("code") not in codes]
     except Exception:
         pass
+    snap_names: dict[str, str] = {}
+
+    def _walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("code"), str) and isinstance(o.get("name"), str) and o["name"].strip():
+                snap_names.setdefault(o["code"], o["name"].strip())
+            for x in o.values():
+                _walk(x)
+        elif isinstance(o, list):
+            for x in o:
+                _walk(x)
+    _walk(snap)
+    try:
+        _walk(_load_json(_path(f"{now:%Y-%m-%d}", ".json")))
+    except Exception:
+        pass
     out: dict[str, dict] = {"_window": {"from": f"{t_from:%m-%d %H:%M}", "pre_to": "09:05", "early_to": "09:30"}}
     with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=10.0) as cli:
         for c in codes:
@@ -557,10 +573,13 @@ def news_for(snap: dict, now: datetime) -> dict:
                 continue
             for it in items:
                 it.title = _html.unescape(it.title)
-            try:
-                nm = (get_name(c) or "").strip()
-            except Exception:
-                nm = ""
+            # 스냅샷에 이미 있는 이름 우선(네이버 이름 조회가 리다이렉트로 실패한 일 있음 12/10 058610)
+            nm = snap_names.get(c, "")
+            if not nm:
+                try:
+                    nm = (get_name(c) or "").strip()
+                except Exception:
+                    nm = ""
             # 제목에 종목명이 있으면 '직접' 기사, 없으면 시장·업종 기사에 언급된 것
             direct = (lambda it: bool(nm) and nm in it.title)
             pre = [it for it in items if t_from <= it.published_at < t_0905]

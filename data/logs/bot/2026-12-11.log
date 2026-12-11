@@ -1,0 +1,1945 @@
+2026-12-11 00:00:00.003 | DEBUG    | stock_bot.live.runner:_send_cost_report:612 - claude_code 백엔드 — API 비용 리포트 생략
+2026-12-11 00:00:00.005 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:00:00.145 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:00:00.145 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:00:00.151 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:00:00.288 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:00:00.289 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:00:00.357 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:05:01.729 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: bot 로그 2026-12-10 추출 169KB
+2026-12-11 00:05:10.632 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: web 로그 2026-12-10 추출 8410KB
+2026-12-11 00:05:10.916 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: leader 로그 2026-12-10 추출 63KB
+2026-12-11 00:05:11.088 | DEBUG    | stock_bot.live.backup:_export_logs:185 - backup: swing 로그 2026-12-10 추출 56KB
+2026-12-11 00:05:15.178 | DEBUG    | stock_bot.live.backup:_export_swing:252 - backup: 스윙 2026-12-10 증분 6개 153KB
+2026-12-11 00:05:19.959 | DEBUG    | stock_bot.live.backup:_git_push:377 - backup: origin 정렬됨(behind=0) → reset 생략, 바로 push
+2026-12-11 00:05:27.068 | INFO     | stock_bot.live.backup:run_backup:458 - backup 완료: trades=190 reviews=152 news=3 log=8700KB swing=6f/153KB → git push
+2026-12-11 00:20:44.193 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:20:44.200 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:20:45.462 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:20:45.469 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:20:45.471 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:20:45.473 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:20:45.476 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:21:23.059 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:21:23.280 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:21:23.281 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:21:23.299 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:21:23.488 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:21:23.489 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:21:23.499 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:25:42.329 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:25:42.336 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:25:43.667 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:25:43.677 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:25:43.684 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:25:43.688 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:25:43.692 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:26:23.705 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:26:23.952 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:26:23.955 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:26:23.972 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:26:24.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:26:24.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:26:24.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:40:50.449 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:40:50.458 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:40:51.569 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:40:51.576 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:40:51.579 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:40:51.581 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:40:51.584 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:41:30.123 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:41:30.379 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:41:30.381 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:41:30.399 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:41:30.598 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:41:30.599 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:41:30.609 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:44:48.944 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:44:48.953 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:44:50.281 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:44:50.290 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:44:50.292 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:44:50.295 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:44:50.297 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:45:27.566 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:45:27.753 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:45:27.754 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:45:27.768 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:45:27.900 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:45:27.901 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:45:27.910 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:50:40.016 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:50:40.021 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:50:42.060 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:50:42.068 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:50:42.070 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:50:42.073 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:50:42.075 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:51:19.106 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:51:19.362 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:51:19.363 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:51:19.386 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:51:19.606 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:51:19.615 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:51:19.642 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 00:56:25.959 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 00:56:25.977 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 00:56:27.828 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 00:56:27.870 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 00:56:27.874 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 00:56:27.878 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 00:56:27.881 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 00:57:05.301 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 00:57:05.577 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 00:57:05.578 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 00:57:05.593 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 00:57:05.759 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 00:57:05.761 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 00:57:05.770 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 01:00:00.296 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 01:00:00.302 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 01:00:00.340 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 01:00:00.486 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 01:00:00.487 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 01:00:00.493 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 01:02:58.089 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 01:02:58.098 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 01:02:59.306 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 01:02:59.317 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 01:02:59.320 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 01:02:59.323 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 01:02:59.326 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 01:03:36.563 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 01:03:36.801 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 01:03:36.803 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 01:03:36.824 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 01:03:37.030 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 01:03:37.032 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 01:03:37.043 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 01:06:42.181 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 01:06:42.187 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 01:06:43.508 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 01:06:43.515 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 01:06:43.518 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 01:06:43.520 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 01:06:43.522 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 01:07:20.111 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 01:07:20.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 01:07:20.323 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 01:07:20.337 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 01:07:20.475 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 18 → 1 (제외 17건) [136540]
+2026-12-11 01:07:20.476 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 136540
+2026-12-11 01:07:20.485 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 136540 new=0/1 (모두 중복)
+2026-12-11 01:38:16.433 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[스톡봇]: trade_symbols: 053800,136540 → 053800,030520
+2026-12-11 02:00:00.414 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 02:00:00.417 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 02:00:00.471 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 02:00:00.728 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 02:00:01.884 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 03:00:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 03:00:00.137 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 03:00:00.143 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 03:00:00.272 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 03:00:00.278 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 04:00:00.138 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 04:00:00.139 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 04:00:00.144 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 04:00:00.282 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 04:00:00.287 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 05:00:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 05:00:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 05:00:00.189 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 05:00:00.320 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 05:00:00.325 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 06:00:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 06:00:00.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 06:00:00.249 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 06:00:00.389 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 06:00:00.394 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 07:00:00.113 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 07:00:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 07:00:00.121 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 07:00:00.258 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 07:00:00.264 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 08:00:00.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 08:00:00.167 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 08:00:00.172 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 08:00:00.279 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 08:00:00.284 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 08:55:40.206 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 08:55:40.213 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 08:55:41.664 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 08:55:41.672 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 08:55:41.675 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 08:55:41.677 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 08:55:41.679 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 08:56:22.371 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 08:56:22.815 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 08:56:22.817 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 08:56:22.846 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 08:56:23.041 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 08:56:23.051 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:00:00.335 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:00:00.339 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:00:00.346 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:00:00.486 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:00:00.493 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:00:00.919 | INFO     | stock_bot.broker.kis:quote_channel:408 - KIS 시세 조회: 실전 키 전용 채널 (18.0/s) · 주문·계좌는 모의 키
+2026-12-11 09:00:02.350 | INFO     | stock_bot.broker.kis:_ensure_token:192 - KIS 실전 시세 전용 토큰 발급 (주문 불가 채널)
+2026-12-11 09:00:08.717 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 213,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.6 (기준 30/74) ─홀드 (+0.000)
+    BB 211,526~217,474원 현재 213,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 33%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:00:09.401 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 20,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (1/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 67.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,659~19,894원 현재 20,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 145%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+2026-12-11 09:05:00.175 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:05:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:05:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:05:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 2 → 1 (제외 1건) [030520]
+2026-12-11 09:05:00.338 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:05:00.351 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:05:01.201 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:05:01.869 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.25 B1/S0 | 현재가 211,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 42.9 (기준 30/74) ─홀드 (+0.000)
+    BB 210,407~217,893원 현재 211,000원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  157주  MA25대비 0.09x  [거래 저조 (≤0.7x)]  ← 필터 활성 중 (봉 부족 135/26)
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:05:02.718 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 18,900원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (2/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 20.5 (기준 30/74) ▲매수 (+0.235)
+    BB 19,140~20,215원 현재 18,900원 ─홀드 (+0.000)  ← 하단근접 [●───────────] -22%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  3,828주  MA25대비 3.42x  [거래 활발 (≥1.2x)]  ← 필터 활성 중 (봉 부족 135/26)
+2026-12-11 09:10:00.393 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:10:00.413 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:10:00.423 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:10:00.581 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 09:10:02.836 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:10:06.101 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.30 B1/S0 | 현재가 219,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 58.3 (기준 30/74) ─홀드 (+0.000)
+    BB 210,236~219,214원 현재 219,500원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 103%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:10:06.993 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 18,560원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (3/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 16.1 (기준 30/74) ▲매수 (+0.235)
+    BB 18,793~20,405원 현재 18,560원 ─홀드 (+0.000)  ← 하단근접 [●──────────] -14%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA1(봉부족,설정25)대비 1.00x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 09:11:23.159 | INFO     | stock_bot.live.runner:_news_tick:891 - news 030520 new=1/2 critical=0 llm_batch=1
+2026-12-11 09:15:00.869 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:15:00.947 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:15:00.956 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:15:01.086 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:15:01.120 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:15:04.254 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:15:07.408 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 215,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.7 (기준 30/74) ─홀드 (+0.000)
+    BB 210,616~218,334원 현재 215,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 57%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 1.18x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:15:08.117 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.40 B2/S0 | 현재가 18,730원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (4/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 23.9 (기준 30/74) ▲매수 (+0.235)
+    BB 18,680~20,422원 현재 18,730원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA2(봉부족,설정25)대비 0.48x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:20:00.837 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:20:00.873 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:20:00.883 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:20:01.021 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:20:01.045 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:20:09.511 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:20:12.581 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 213,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.3 (기준 30/74) ─홀드 (+0.000)
+    BB 210,527~218,023원 현재 213,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 40%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:20:13.321 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.19 B1/S0 | 현재가 18,740원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (5/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 24.8 (기준 30/74) ▲매수 (+0.235)
+    BB 18,591~20,421원 현재 18,740원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 8%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA3(봉부족,설정25)대비 0.45x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:25:00.544 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:25:00.561 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:25:00.569 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:25:00.683 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:25:00.700 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:25:02.050 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 293초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:25:06.064 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 219,500원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.9 (기준 30/74) ─홀드 (+0.000)
+    BB 209,894~219,506원 현재 219,500원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 100%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 0.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:25:06.651 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.19 B1/S0 | 현재가 18,670원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (6/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 23.7 (기준 30/74) ▲매수 (+0.235)
+    BB 18,462~20,436원 현재 18,670원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA4(봉부족,설정25)대비 0.25x  ▼(penalty) (-0.0500)  ← 점수 조정 -0.0500
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:30:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:30:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:30:00.192 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:30:00.328 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 09:30:00.354 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 09:30:02.185 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:30:02.868 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 215,000원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.3 (기준 30/74) ─홀드 (+0.000)
+    BB 210,336~218,364원 현재 215,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 58%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.84x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:30:03.675 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.24 B1/S0 | 현재가 18,530원 | 손절 -4.00%(ATR)
+    VWAP 워밍업 중 (7/8봉)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 23.9 (기준 30/74) ▲매수 (+0.235)
+    BB 18,290~20,465원 현재 18,530원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA5(봉부족,설정25)대비 0.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:35:00.125 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:35:00.126 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:35:00.131 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:35:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:35:00.255 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:35:04.519 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:35:05.039 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 216,000원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.6 (기준 30/74) ─홀드 (+0.000)
+    BB 210,318~218,532원 현재 216,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:35:05.711 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,090원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (0/5봉)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 41.6 (기준 30/74) ─홀드 (+0.000)
+    BB 18,373~20,382원 현재 19,090원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA6(봉부족,설정25)대비 1.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:40:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:40:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:40:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:40:00.325 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 09:40:00.350 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 09:40:02.916 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:40:04.281 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 211,000원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 45.2 (기준 30/74) ─홀드 (+0.000)
+    BB 209,638~218,462원 현재 211,000원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 15%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:40:07.272 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.36 B1/S0 | 현재가 19,290원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (1/5봉)
+    ST 하락→상승전환 ▲매수 (+0.259)
+    RSI 46.4 (기준 30/74) ─홀드 (+0.000)
+    BB 18,380~20,346원 현재 19,290원 ─홀드 (+0.000)  ← 중간 [────●─────] 46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA7(봉부족,설정25)대비 1.24x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:45:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:45:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:45:00.211 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:45:00.365 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:45:00.381 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:45:01.885 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:45:02.472 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 213,500원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.5 (기준 30/74) ─홀드 (+0.000)
+    BB 209,969~218,331원 현재 213,500원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 0.54x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:45:03.273 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,530원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (2/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 18,391~20,326원 현재 19,530원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA8(봉부족,설정25)대비 1.17x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:50:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:50:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:50:00.190 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:50:00.332 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:50:00.347 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:50:01.903 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:50:02.562 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 216,500원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.3 (기준 30/74) ─홀드 (+0.000)
+    BB 210,081~218,769원 현재 216,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 74%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:50:04.047 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,640원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (3/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.9 (기준 30/74) ─홀드 (+0.000)
+    BB 18,394~20,307원 현재 19,640원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA9(봉부족,설정25)대비 0.80x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 09:55:00.208 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 09:55:00.209 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 09:55:00.215 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 09:55:00.363 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 09:55:00.378 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 09:55:01.535 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 09:55:02.275 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.04 B0/S0 | 현재가 216,000원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 210,317~218,833원 현재 216,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.040 (3건)
+2026-12-11 09:55:03.000 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,730원 | 손절 -4.00%(ATR)
+    VWAP 수집중 (4/5봉)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.5 (기준 30/74) ─홀드 (+0.000)
+    BB 18,393~20,327원 현재 19,730원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA10(봉부족,설정25)대비 0.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:00:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:00:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:00:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:00:00.369 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:00:00.388 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:00:03.470 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:00:07.035 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 216,000원 | 손절 -4.00%(ATR)
+    VWAP 214,109원 +0.88% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 210,564~218,936원 현재 216,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:00:22.620 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,490원 | 손절 -4.00%(ATR)
+    VWAP 19,519원 -0.15% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.3 (기준 30/74) ─홀드 (+0.000)
+    BB 18,398~20,269원 현재 19,490원 ─홀드 (+0.000)  ← 중간 [─────●────] 58%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA11(봉부족,설정25)대비 0.83x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:05:00.220 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:05:00.222 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:05:00.228 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:05:00.355 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:05:00.370 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:05:03.459 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:05:09.795 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,000원 | 손절 -4.00%(ATR)
+    VWAP 215,070원 +1.83% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.6 (기준 30/74) ─홀드 (+0.000)
+    BB 210,372~220,028원 현재 219,000원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 0.54x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:05:10.571 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,620원 | 손절 -4.00%(ATR)
+    VWAP 19,524원 +0.49% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.8 (기준 30/74) ─홀드 (+0.000)
+    BB 18,401~20,267원 현재 19,620원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA12(봉부족,설정25)대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:10:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:10:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:10:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:10:00.345 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:10:00.360 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:10:03.986 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:10:04.683 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 215,317원 +0.78% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.6 (기준 30/74) ─홀드 (+0.000)
+    BB 210,538~219,762원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [───────●──] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:10:09.579 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,500원 | 손절 -4.00%(ATR)
+    VWAP 19,523원 -0.12% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.4 (기준 30/74) ─홀드 (+0.000)
+    BB 18,406~20,223원 현재 19,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA13(봉부족,설정25)대비 0.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:15:00.206 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:15:00.207 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:15:00.216 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:15:00.365 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:15:00.381 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:15:10.147 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 306초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:15:10.778 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 215,464원 +0.94% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.2 (기준 30/74) ─홀드 (+0.000)
+    BB 210,675~220,075원 현재 217,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.21x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:15:18.328 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,450원 | 손절 -4.00%(ATR)
+    VWAP 19,519원 -0.36% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.4 (기준 30/74) ─홀드 (+0.000)
+    BB 18,411~20,183원 현재 19,450원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA14(봉부족,설정25)대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:20:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:20:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:20:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:20:00.318 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:20:00.333 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:20:01.986 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 292초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:20:02.612 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 215,566원 +0.90% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.1 (기준 30/74) ─홀드 (+0.000)
+    BB 210,860~220,315원 현재 217,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.13x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:20:04.062 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,470원 | 손절 -4.00%(ATR)
+    VWAP 19,516원 -0.24% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.8 (기준 30/74) ─홀드 (+0.000)
+    BB 18,417~20,152원 현재 19,470원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA15(봉부족,설정25)대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:25:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:25:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:25:00.206 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:25:00.345 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:25:00.361 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:25:01.407 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:25:02.056 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,000원 | 손절 -4.00%(ATR)
+    VWAP 215,897원 +1.44% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.3 (기준 30/74) ─홀드 (+0.000)
+    BB 210,938~220,912원 현재 219,000원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.43x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:25:02.852 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,490원 | 손절 -4.00%(ATR)
+    VWAP 19,515원 -0.13% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.1 (기준 30/74) ─홀드 (+0.000)
+    BB 18,427~20,115원 현재 19,490원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA16(봉부족,설정25)대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:30:00.193 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:30:00.194 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:30:00.202 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:30:00.363 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:30:00.379 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:30:02.997 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:30:03.599 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,500원 | 손절 -4.00%(ATR)
+    VWAP 216,315원 +1.47% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.9 (기준 30/74) ─홀드 (+0.000)
+    BB 211,131~221,319원 현재 219,500원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 82%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:30:08.664 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,480원 | 손절 -4.00%(ATR)
+    VWAP 19,513원 -0.17% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.1 (기준 30/74) ─홀드 (+0.000)
+    BB 18,438~20,078원 현재 19,480원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA17(봉부족,설정25)대비 0.36x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:35:00.170 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:35:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:35:00.178 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:35:00.322 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:35:00.336 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:35:04.177 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:35:04.751 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 218,500원 | 손절 -4.00%(ATR)
+    VWAP 216,433원 +0.95% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.3 (기준 30/74) ─홀드 (+0.000)
+    BB 211,488~221,412원 현재 218,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 71%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:35:07.672 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,440원 | 손절 -4.00%(ATR)
+    VWAP 19,510원 -0.36% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.1 (기준 30/74) ─홀드 (+0.000)
+    BB 18,461~20,010원 현재 19,440원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA18(봉부족,설정25)대비 0.37x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:40:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:40:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:40:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:40:00.334 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:40:00.349 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:40:01.742 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:40:02.382 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,000원 | 손절 -4.00%(ATR)
+    VWAP 216,525원 +1.14% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.1 (기준 30/74) ─홀드 (+0.000)
+    BB 212,650~221,125원 현재 219,000원 ─홀드 (+0.000)  ← 중간 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 0.21x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:40:03.267 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,510원 | 손절 -4.00%(ATR)
+    VWAP 19,510원 +0.00% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.7 (기준 30/74) ─홀드 (+0.000)
+    BB 18,499~20,040원 현재 19,510원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA19(봉부족,설정25)대비 0.26x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:45:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:45:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:45:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:45:00.344 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:45:00.359 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:45:10.300 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 309초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:45:14.100 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 218,500원 | 손절 -4.00%(ATR)
+    VWAP 216,579원 +0.89% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.3 (기준 30/74) ─홀드 (+0.000)
+    BB 212,671~221,054원 현재 218,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 0.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:45:19.927 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,460원 | 손절 -4.00%(ATR)
+    VWAP 19,508원 -0.25% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.5 (기준 30/74) ─홀드 (+0.000)
+    BB 18,614~20,012원 현재 19,460원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA20(봉부족,설정25)대비 0.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:50:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:50:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:50:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:50:00.344 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:50:00.359 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:50:01.447 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 291초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:50:02.231 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,630원 +0.17% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.5 (기준 30/74) ─홀드 (+0.000)
+    BB 212,786~220,939원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 52%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:50:03.234 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,500원 | 손절 -4.00%(ATR)
+    VWAP 19,508원 -0.04% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.5 (기준 30/74) ─홀드 (+0.000)
+    BB 18,705~20,001원 현재 19,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA21(봉부족,설정25)대비 0.45x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 10:55:00.222 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 10:55:00.224 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 10:55:00.230 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 10:55:00.356 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 10:55:00.371 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 10:55:03.519 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 10:55:04.122 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 215,250원 | 손절 -4.00%(ATR)
+    VWAP 216,461원 -0.56% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.3 (기준 30/74) ─홀드 (+0.000)
+    BB 212,872~220,828원 현재 215,250원 ─홀드 (+0.000)  ← 중간 [──●───────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 0.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 10:55:09.472 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,510원 | 손절 -4.00%(ATR)
+    VWAP 19,507원 +0.02% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.7 (기준 30/74) ─홀드 (+0.000)
+    BB 18,803~19,978원 현재 19,510원 ─홀드 (+0.000)  ← 중간 [──────●───] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA22(봉부족,설정25)대비 0.36x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:00:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:00:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:00:00.211 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:00:00.363 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:00:00.377 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:00:08.194 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:00:08.718 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 215,500원 | 손절 -4.00%(ATR)
+    VWAP 216,405원 -0.42% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.9 (기준 30/74) ─홀드 (+0.000)
+    BB 212,800~220,475원 현재 215,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 35%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:00:17.658 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,550원 | 손절 -4.00%(ATR)
+    VWAP 19,508원 +0.21% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 18,944~19,927원 현재 19,550원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA23(봉부족,설정25)대비 0.48x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:05:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:05:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:05:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:05:00.341 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:05:00.356 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:05:04.992 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:05:06.591 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 215,500원 | 손절 -4.00%(ATR)
+    VWAP 216,370원 -0.40% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.9 (기준 30/74) ─홀드 (+0.000)
+    BB 212,800~220,475원 현재 215,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 35%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.28x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:05:12.985 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,580원 | 손절 -4.00%(ATR)
+    VWAP 19,511원 +0.35% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.7 (기준 30/74) ─홀드 (+0.000)
+    BB 19,240~19,738원 현재 19,580원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA24(봉부족,설정25)대비 0.55x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:10:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:10:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:10:00.188 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:10:00.305 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:10:00.321 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:10:02.854 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:10:03.448 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 215,500원 | 손절 -4.00%(ATR)
+    VWAP 216,333원 -0.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.9 (기준 30/74) ─홀드 (+0.000)
+    BB 212,752~220,473원 현재 215,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:10:05.401 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,620원 | 손절 -4.00%(ATR)
+    VWAP 19,515원 +0.54% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,317~19,713원 현재 19,620원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:15:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:15:00.192 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:15:00.200 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:15:00.321 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:15:00.337 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:15:05.691 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:15:06.315 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 216,000원 | 손절 -4.00%(ATR)
+    VWAP 216,314원 -0.15% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.0 (기준 30/74) ─홀드 (+0.000)
+    BB 213,597~220,028원 현재 216,000원 ─홀드 (+0.000)  ← 중간 [───●──────] 37%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.24x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:15:11.421 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,680원 | 손절 -4.00%(ATR)
+    VWAP 19,522원 +0.81% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.7 (기준 30/74) ─홀드 (+0.000)
+    BB 19,360~19,718원 현재 19,680원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 89%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.79x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:20:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:20:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:20:00.204 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:20:00.348 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:20:00.363 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:20:01.610 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 296초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:20:02.357 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 218,000원 | 손절 -4.00%(ATR)
+    VWAP 216,335원 +0.77% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.0 (기준 30/74) ─홀드 (+0.000)
+    BB 214,155~220,070원 현재 218,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.29x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:20:03.241 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,780원 | 손절 -4.00%(ATR)
+    VWAP 19,528원 +1.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,346~19,773원 현재 19,780원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 102%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.39x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:25:00.195 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:25:00.196 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:25:00.203 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:25:00.344 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:25:00.361 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:25:02.590 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:25:03.606 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 216,500원 | 손절 -4.00%(ATR)
+    VWAP 216,346원 +0.07% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.8 (기준 30/74) ─홀드 (+0.000)
+    BB 214,189~219,986원 현재 216,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 40%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.22x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:25:04.476 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,860원 | 손절 -4.00%(ATR)
+    VWAP 19,545원 +1.61% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 60.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,305~19,847원 현재 19,860원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 102%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.01x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:30:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:30:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:30:00.206 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:30:00.351 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:30:00.366 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:30:01.500 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:30:02.136 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,355원 +0.30% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 214,324~220,001원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 47%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.20x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:30:02.965 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,960원 | 손절 -4.00%(ATR)
+    VWAP 19,576원 +1.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 62.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,251~19,938원 현재 19,960원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 103%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:35:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:35:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:35:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:35:00.330 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:35:00.345 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:35:03.127 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:35:03.839 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,363원 +0.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 214,425~220,000원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:35:06.898 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,890원 | 손절 -4.00%(ATR)
+    VWAP 19,593원 +1.52% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.6 (기준 30/74) ─홀드 (+0.000)
+    BB 19,263~19,961원 현재 19,890원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 90%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.93x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:40:00.197 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:40:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:40:00.204 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:40:00.347 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:40:00.362 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:40:01.919 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:40:02.671 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,368원 +0.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 214,358~219,767원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 49%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.37x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:40:03.578 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,880원 | 손절 -4.00%(ATR)
+    VWAP 19,598원 +1.44% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,255~19,996원 현재 19,880원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 84%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.39x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:45:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:45:00.174 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:45:00.181 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:45:00.342 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:45:00.357 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:45:04.065 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:45:05.176 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 216,000원 | 손절 -4.00%(ATR)
+    VWAP 216,367원 -0.17% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.5 (기준 30/74) ─홀드 (+0.000)
+    BB 214,213~219,762원 현재 216,000원 ─홀드 (+0.000)  ← 중간 [───●──────] 32%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.37x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:45:09.223 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,880원 | 손절 -3.86%(ATR)
+    VWAP 19,606원 +1.40% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,268~20,022원 현재 19,880원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 81%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.68x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:50:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:50:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:50:00.198 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:50:00.340 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:50:00.355 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:50:02.352 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:50:03.806 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 215,500원 | 손절 -4.00%(ATR)
+    VWAP 216,359원 -0.40% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.2 (기준 30/74) ─홀드 (+0.000)
+    BB 213,981~219,744원 현재 215,500원 ─홀드 (+0.000)  ← 중간 [──●───────] 26%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:50:09.822 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,860원 | 손절 -3.73%(ATR)
+    VWAP 19,614원 +1.26% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,291~20,036원 현재 19,860원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.74x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 11:55:00.189 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 11:55:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 11:55:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 11:55:00.317 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 11:55:00.332 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 11:55:08.866 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 307초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 11:55:09.458 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,359원 +0.30% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.1 (기준 30/74) ─홀드 (+0.000)
+    BB 214,037~219,688원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 52%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 11:55:14.140 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,890원 | 손절 -3.56%(ATR)
+    VWAP 19,619원 +1.38% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,310~20,064원 현재 19,890원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 77%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.65x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:00:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:00:00.204 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:00:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:00:00.371 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:00:00.386 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:00:04.002 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 295초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:00:04.804 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 216,370원 +0.52% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.2 (기준 30/74) ─홀드 (+0.000)
+    BB 214,133~219,492원 현재 217,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:00:05.738 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,890원 | 손절 -3.35%(ATR)
+    VWAP 19,627원 +1.34% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 59.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,331~20,084원 현재 19,890원 ─홀드 (+0.000)  ← 중간 [───────●──] 74%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.76x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:05:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:05:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:05:00.207 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:05:00.336 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:05:00.351 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:05:08.367 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:05:08.965 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,379원 +0.29% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 214,235~219,190원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 56%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:05:13.426 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,840원 | 손절 -3.24%(ATR)
+    VWAP 19,633원 +1.05% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.1 (기준 30/74) ─홀드 (+0.000)
+    BB 19,360~20,086원 현재 19,840원 ─홀드 (+0.000)  ← 중간 [──────●───] 66%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.11x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:10:00.209 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:10:00.211 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:10:00.217 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:10:00.339 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:10:00.354 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:10:01.729 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 293초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:10:02.452 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 216,389원 +0.51% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.1 (기준 30/74) ─홀드 (+0.000)
+    BB 214,369~218,906원 현재 217,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 69%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.34x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:10:03.324 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,820원 | 손절 -3.15%(ATR)
+    VWAP 19,638원 +0.93% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,403~20,079원 현재 19,820원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.91x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:15:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:15:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:15:00.209 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:15:00.354 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:15:00.369 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:15:04.511 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:15:05.146 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 216,406원 +0.51% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.1 (기준 30/74) ─홀드 (+0.000)
+    BB 214,491~218,659원 현재 217,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 72%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.68x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:15:09.228 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,860원 | 손절 -3.08%(ATR)
+    VWAP 19,642원 +1.11% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,434~20,088원 현재 19,860원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.59x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:20:00.179 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:20:00.180 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:20:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:20:00.312 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:20:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:20:03.509 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:20:04.252 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,431원 +0.26% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.6 (기준 30/74) ─홀드 (+0.000)
+    BB 214,593~218,457원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 62%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.73x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:20:08.117 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,880원 | 손절 -2.95%(ATR)
+    VWAP 19,647원 +1.19% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,476~20,083원 현재 19,880원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:25:00.217 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:25:00.218 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:25:00.224 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:25:00.368 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:25:00.383 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:25:02.665 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:25:03.389 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 216,434원 +0.49% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.1 (기준 30/74) ─홀드 (+0.000)
+    BB 214,593~218,457원 현재 217,500원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 75%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.38x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:25:05.567 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,830원 | 손절 -2.81%(ATR)
+    VWAP 19,651원 +0.91% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,525~20,066원 현재 19,830원 ─홀드 (+0.000)  ← 중간 [─────●────] 56%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.82x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:30:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:30:00.203 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:30:00.212 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:30:00.362 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:30:00.377 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:30:05.144 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:30:06.111 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,444원 +0.26% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.5 (기준 30/74) ─홀드 (+0.000)
+    BB 214,719~218,481원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.36x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:30:07.238 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,890원 | 손절 -2.71%(ATR)
+    VWAP 19,655원 +1.20% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,581~20,053원 현재 19,890원 ─홀드 (+0.000)  ← 중간 [──────●───] 65%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:35:00.190 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:35:00.191 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:35:00.197 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:35:00.314 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:35:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:35:00.817 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 296초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:35:01.434 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,453원 +0.25% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.7 (기준 30/74) ─홀드 (+0.000)
+    BB 214,981~218,369원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 60%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.51x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:35:02.397 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,880원 | 손절 -2.62%(ATR)
+    VWAP 19,660원 +1.12% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,633~20,035원 현재 19,880원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.91x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:40:00.183 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:40:00.184 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:40:00.191 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:40:00.314 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:40:00.329 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:40:05.324 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:40:05.941 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 217,000원 | 손절 -4.00%(ATR)
+    VWAP 216,468원 +0.25% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.6 (기준 30/74) ─홀드 (+0.000)
+    BB 215,271~218,279원 현재 217,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 57%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.02x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:40:12.979 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,870원 | 손절 -2.48%(ATR)
+    VWAP 19,664원 +1.05% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,690~20,009원 현재 19,870원 ─홀드 (+0.000)  ← 중간 [─────●────] 56%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:45:00.200 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:45:00.202 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:45:00.210 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:45:00.368 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:45:00.383 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:45:03.863 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:45:04.526 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 218,500원 | 손절 -4.00%(ATR)
+    VWAP 216,501원 +0.92% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.3 (기준 30/74) ─홀드 (+0.000)
+    BB 215,283~218,717원 현재 218,500원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 94%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.10x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:45:08.261 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,850원 | 손절 -2.38%(ATR)
+    VWAP 19,668원 +0.93% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,743~19,976원 현재 19,850원 ─홀드 (+0.000)  ← 중간 [────●─────] 46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:50:00.165 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:50:00.166 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:50:00.173 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:50:00.296 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 12:50:00.324 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 12:50:15.281 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 311초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:50:18.416 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 221,500원 | 손절 -4.00%(ATR)
+    VWAP 216,864원 +2.14% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 64.0 (기준 30/74) ─홀드 (+0.000)
+    BB 214,340~220,560원 현재 221,500원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 115%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.56x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:50:23.800 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,860원 | 손절 -2.26%(ATR)
+    VWAP 19,672원 +0.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,789~19,949원 현재 19,860원 ─홀드 (+0.000)  ← 중간 [────●─────] 44%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.93x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 12:55:00.198 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 12:55:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 12:55:00.205 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 12:55:00.349 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 12:55:00.364 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 12:55:01.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 286초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 12:55:01.768 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,000원 | 손절 -4.00%(ATR)
+    VWAP 217,447원 +2.55% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 67.0 (기준 30/74) ─홀드 (+0.000)
+    BB 213,453~222,097원 현재 223,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 110%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 4.90x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 12:55:02.645 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,870원 | 손절 -2.20%(ATR)
+    VWAP 19,674원 +0.99% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,806~19,941원 현재 19,870원 ─홀드 (+0.000)  ← 중간 [────●─────] 47%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.60x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:00:00.199 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:00:00.201 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:00:00.210 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:00:00.361 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:00:00.381 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:00:02.200 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:00:02.991 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 227,000원 | 손절 -4.00%(ATR)
+    VWAP 218,469원 +3.91% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 73.3 (기준 30/74) ─홀드 (+0.000)
+    BB 211,650~225,300원 현재 227,000원 ─홀드 (+0.000)  ← 상단근접 [─────────●] 112%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 6.32x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:00:03.891 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,820원 | 손절 -2.15%(ATR)
+    VWAP 19,678원 +0.72% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.1 (기준 30/74) ─홀드 (+0.000)
+    BB 19,796~19,944원 현재 19,820원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 16%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.03x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:05:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:05:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:05:00.178 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:05:00.283 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:05:00.296 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:05:04.009 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:05:05.535 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,000원 | 손절 -4.00%(ATR)
+    VWAP 218,768원 +1.48% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.6 (기준 30/74) ─홀드 (+0.000)
+    BB 212,471~224,479원 현재 222,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 79%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 3.04x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:05:09.444 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,780원 | 손절 -2.13%(ATR)
+    VWAP 19,680원 +0.51% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 51.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,786~19,928원 현재 19,780원 ─홀드 (+0.000)  ← 하단근접 [●─────────] -4%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.83x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:10:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:10:00.138 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:10:00.144 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:10:00.253 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:10:00.265 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:10:03.941 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:10:04.656 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,000원 | 손절 -4.00%(ATR)
+    VWAP 218,898원 +1.42% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.2 (기준 30/74) ─홀드 (+0.000)
+    BB 212,530~224,970원 현재 222,000원 ─홀드 (+0.000)  ← 상단근접 [───────●──] 76%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.23x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:10:05.565 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,750원 | 손절 -2.04%(ATR)
+    VWAP 19,682원 +0.35% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,761~19,937원 현재 19,750원 ─홀드 (+0.000)  ← 하단근접 [●─────────] -7%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.72x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:15:00.123 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:15:00.124 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:15:00.130 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:15:00.248 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:15:00.265 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:15:04.773 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:15:05.394 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,500원 | 손절 -4.00%(ATR)
+    VWAP 219,089원 +2.01% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 61.2 (기준 30/74) ─홀드 (+0.000)
+    BB 212,603~225,797원 현재 223,500원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 83%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 2.07x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:15:09.646 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,790원 | 손절 -2.02%(ATR)
+    VWAP 19,683원 +0.54% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,759~19,932원 현재 19,790원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 18%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.76x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:20:00.205 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:20:00.205 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:20:00.211 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:20:00.344 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:20:00.358 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:20:01.478 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:20:02.095 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 225,000원 | 손절 -4.00%(ATR)
+    VWAP 219,191원 +2.65% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 63.3 (기준 30/74) ─홀드 (+0.000)
+    BB 212,647~226,778원 현재 225,000원 ─홀드 (+0.000)  ← 상단근접 [────────●─] 87%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:20:03.135 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,800원 | 손절 -1.98%(ATR)
+    VWAP 19,685원 +0.58% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,756~19,928원 현재 19,800원 ─홀드 (+0.000)  ← 중간 [──●───────] 26%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.97x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:25:00.118 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:25:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:25:00.124 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:25:00.236 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:25:00.248 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:25:02.169 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:25:02.752 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,000원 | 손절 -4.00%(ATR)
+    VWAP 219,326원 +1.68% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.8 (기준 30/74) ─홀드 (+0.000)
+    BB 213,288~226,737원 현재 223,000원 ─홀드 (+0.000)  ← 중간 [───────●──] 72%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.52x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:25:03.585 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,730원 | 손절 -1.96%(ATR)
+    VWAP 19,686원 +0.22% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,730~19,937원 현재 19,730원 ─홀드 (+0.000)  ← 하단근접 [●─────────] -0%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:30:00.120 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:30:00.121 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:30:00.127 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:30:00.251 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:30:00.264 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:30:01.457 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:30:02.222 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,500원 | 손절 -4.00%(ATR)
+    VWAP 219,361원 +1.89% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 60.0 (기준 30/74) ─홀드 (+0.000)
+    BB 213,749~227,076원 현재 223,500원 ─홀드 (+0.000)  ← 중간 [───────●──] 73%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.31x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:30:03.510 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,740원 | 손절 -1.90%(ATR)
+    VWAP 19,687원 +0.27% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 49.7 (기준 30/74) ─홀드 (+0.000)
+    BB 19,711~19,939원 현재 19,740원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 13%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.52x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:35:00.110 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:35:00.111 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:35:00.116 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:35:00.214 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:35:00.226 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:35:03.139 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 302초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:35:03.708 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,000원 | 손절 -4.00%(ATR)
+    VWAP 219,410원 +1.64% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 58.7 (기준 30/74) ─홀드 (+0.000)
+    BB 214,092~227,233원 현재 223,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:35:06.812 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.21 B1/S0 | 현재가 19,800원 | 손절 -1.93%(ATR)
+    VWAP 19,688원 +0.57% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,722~19,924원 현재 19,800원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.77x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:40:00.127 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:40:00.128 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:40:00.133 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:40:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:40:00.254 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:40:02.461 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:40:03.142 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,500원 | 손절 -4.00%(ATR)
+    VWAP 219,458원 +1.39% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.4 (기준 30/74) ─홀드 (+0.000)
+    BB 214,475~227,300원 현재 222,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.79x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:40:04.442 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,790원 | 손절 -1.86%(ATR)
+    VWAP 19,690원 +0.51% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,718~19,921원 현재 19,790원 ─홀드 (+0.000)  ← 중간 [───●──────] 35%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.17x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:45:00.119 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:45:00.120 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:45:00.126 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:45:00.247 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:45:00.263 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:45:01.889 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:45:02.501 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,500원 | 손절 -4.00%(ATR)
+    VWAP 219,499원 +1.37% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.7 (기준 30/74) ─홀드 (+0.000)
+    BB 214,892~227,433원 현재 222,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.56x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:45:04.696 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,700원 | 손절 -1.90%(ATR)
+    VWAP 19,691원 +0.05% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 47.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,686~19,933원 현재 19,700원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 6%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.27x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:50:00.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:50:00.173 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:50:00.179 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:50:00.293 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:50:00.306 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:50:02.635 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:50:03.377 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 221,000원 | 손절 -4.00%(ATR)
+    VWAP 219,538원 +0.67% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.8 (기준 30/74) ─홀드 (+0.000)
+    BB 215,221~227,254원 현재 221,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 48%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.95x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:50:06.182 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.21 B1/S0 | 현재가 19,660원 | 손절 -1.91%(ATR)
+    VWAP 19,691원 -0.16% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,653~19,942원 현재 19,660원 ▲매수 (+0.212)
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.11x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 13:55:00.131 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 13:55:00.133 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 13:55:00.138 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 13:55:00.247 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 13:55:00.259 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 13:55:06.030 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 13:55:06.578 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 218,000원 | 손절 -4.00%(ATR)
+    VWAP 219,515원 -0.69% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 46.4 (기준 30/74) ─홀드 (+0.000)
+    BB 215,073~227,202원 현재 218,000원 ─홀드 (+0.000)  ← 하단근접 [──●───────] 24%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.69x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 13:55:10.654 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,670원 | 손절 -1.86%(ATR)
+    VWAP 19,690원 -0.10% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,637~19,937원 현재 19,670원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.07x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:00:00.133 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:00:00.134 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:00:00.140 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:00:00.262 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:00:00.278 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:00:01.334 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 295초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:00:01.943 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,000원 | 손절 -4.00%(ATR)
+    VWAP 219,500원 -0.23% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 48.7 (기준 30/74) ─홀드 (+0.000)
+    BB 215,478~227,047원 현재 219,000원 ─홀드 (+0.000)  ← 중간 [───●──────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.83x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:00:03.528 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,660원 | 손절 -1.77%(ATR)
+    VWAP 19,690원 -0.15% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.1 (기준 30/74) ─홀드 (+0.000)
+    BB 19,618~19,938원 현재 19,660원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 13%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.87x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:05:00.185 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:05:00.186 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:05:00.191 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:05:00.323 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:05:00.336 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:05:05.179 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 304초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:05:05.911 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,000원 | 손절 -4.00%(ATR)
+    VWAP 219,524원 +1.13% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.7 (기준 30/74) ─홀드 (+0.000)
+    BB 216,360~226,965원 현재 222,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 53%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:05:11.110 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,710원 | 손절 -1.74%(ATR)
+    VWAP 19,690원 +0.10% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,621~19,924원 현재 19,710원 ─홀드 (+0.000)  ← 중간 [──●───────] 29%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.76x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:10:00.181 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:10:00.182 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:10:00.187 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:10:00.302 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:10:00.315 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:10:02.304 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:10:02.933 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,000원 | 손절 -4.00%(ATR)
+    VWAP 219,542원 +1.12% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.6 (기준 30/74) ─홀드 (+0.000)
+    BB 217,019~226,706원 현재 222,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 51%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.61x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:10:04.954 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,710원 | 손절 -1.69%(ATR)
+    VWAP 19,690원 +0.10% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.3 (기준 30/74) ─홀드 (+0.000)
+    BB 19,622~19,904원 현재 19,710원 ─홀드 (+0.000)  ← 중간 [───●──────] 31%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.07x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:15:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:15:00.117 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:15:00.123 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:15:00.241 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:15:00.257 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:15:05.502 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:15:08.838 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,500원 | 손절 -4.00%(ATR)
+    VWAP 219,594원 +1.78% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 56.8 (기준 30/74) ─홀드 (+0.000)
+    BB 217,911~226,614원 현재 223,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 64%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.70x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:15:14.061 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,720원 | 손절 -1.72%(ATR)
+    VWAP 19,691원 +0.15% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,627~19,889원 현재 19,720원 ─홀드 (+0.000)  ← 중간 [───●──────] 35%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.81x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:20:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:20:00.117 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:20:00.122 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:20:00.227 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:20:00.240 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:20:03.991 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 298초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:20:04.786 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 224,000원 | 손절 -4.00%(ATR)
+    VWAP 219,689원 +1.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.9 (기준 30/74) ─홀드 (+0.000)
+    BB 218,504~226,571원 현재 224,000원 ─홀드 (+0.000)  ← 중간 [──────●───] 68%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.13x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:20:05.596 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,730원 | 손절 -1.60%(ATR)
+    VWAP 19,691원 +0.20% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 49.8 (기준 30/74) ─홀드 (+0.000)
+    BB 19,627~19,872원 현재 19,730원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:25:00.115 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:25:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:25:00.121 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:25:00.256 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:25:00.268 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:25:02.758 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:25:03.414 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,500원 | 손절 -4.00%(ATR)
+    VWAP 219,746원 +1.71% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 57.1 (기준 30/74) ─홀드 (+0.000)
+    BB 218,618~226,607원 현재 223,500원 ─홀드 (+0.000)  ← 중간 [──────●───] 61%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:25:05.830 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,750원 | 손절 -1.64%(ATR)
+    VWAP 19,693원 +0.29% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,634~19,859원 현재 19,750원 ─홀드 (+0.000)  ← 중간 [─────●────] 52%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.49x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:30:00.139 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:30:00.140 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:30:00.145 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:30:00.262 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 14:30:00.290 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 14:30:01.730 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:30:02.387 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 221,500원 | 손절 -4.00%(ATR)
+    VWAP 219,824원 +0.76% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.1 (기준 30/74) ─홀드 (+0.000)
+    BB 218,517~226,558원 현재 221,500원 ─홀드 (+0.000)  ← 중간 [───●──────] 37%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.79x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:30:03.294 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,760원 | 손절 -1.56%(ATR)
+    VWAP 19,694원 +0.34% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.5 (기준 30/74) ─홀드 (+0.000)
+    BB 19,645~19,839원 현재 19,760원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.66x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:35:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:35:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:35:00.142 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:35:00.270 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:35:00.283 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:35:01.448 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:35:02.141 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 223,000원 | 손절 -4.00%(ATR)
+    VWAP 219,851원 +1.43% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 55.4 (기준 30/74) ─홀드 (+0.000)
+    BB 218,939~225,786원 현재 223,000원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:35:03.025 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,710원 | 손절 -1.57%(ATR)
+    VWAP 19,694원 +0.08% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.5 (기준 30/74) ─홀드 (+0.000)
+    BB 19,645~19,822원 현재 19,710원 ─홀드 (+0.000)  ← 중간 [───●──────] 37%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.19x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:40:00.129 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:40:00.130 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:40:00.135 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:40:00.252 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:40:00.264 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:40:04.588 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:40:05.184 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 221,750원 | 손절 -4.00%(ATR)
+    VWAP 219,874원 +0.85% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 52.6 (기준 30/74) ─홀드 (+0.000)
+    BB 218,876~225,774원 현재 221,750원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.33x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:40:06.026 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,700원 | 손절 -1.75%(ATR)
+    VWAP 19,694원 +0.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,638~19,819원 현재 19,700원 ─홀드 (+0.000)  ← 중간 [───●──────] 34%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.11x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:45:00.134 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:45:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:45:00.142 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:45:00.270 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:45:00.283 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:45:05.500 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 301초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:45:06.343 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,000원 | 손절 -4.00%(ATR)
+    VWAP 219,889원 +0.96% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 53.2 (기준 30/74) ─홀드 (+0.000)
+    BB 218,849~225,751원 현재 222,000원 ─홀드 (+0.000)  ← 중간 [────●─────] 46%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.63x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:45:07.159 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,660원 | 손절 -1.69%(ATR)
+    VWAP 19,693원 -0.17% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 45.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,623~19,821원 현재 19,660원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 19%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.89x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:50:00.114 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:50:00.115 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:50:00.120 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:50:00.235 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:50:00.247 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:50:02.328 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 297초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:50:02.983 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,500원 | 손절 -4.00%(ATR)
+    VWAP 219,913원 +1.18% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.3 (기준 30/74) ─홀드 (+0.000)
+    BB 218,869~225,681원 현재 222,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 53%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.58x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:50:03.967 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,740원 | 손절 -1.80%(ATR)
+    VWAP 19,694원 +0.23% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,632~19,815원 현재 19,740원 ─홀드 (+0.000)  ← 중간 [─────●────] 59%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.78x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 14:55:00.115 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 14:55:00.116 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 14:55:00.121 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 14:55:00.260 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 14:55:00.273 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 14:55:01.522 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 14:55:02.208 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,500원 | 손절 -4.00%(ATR)
+    VWAP 219,945원 +1.16% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.4 (기준 30/74) ─홀드 (+0.000)
+    BB 218,958~225,367원 현재 222,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 55%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.57x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 14:55:03.142 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,750원 | 손절 -1.86%(ATR)
+    VWAP 19,695원 +0.28% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,636~19,807원 현재 19,750원 ─홀드 (+0.000)  ← 중간 [──────●───] 67%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.25x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:00:00.134 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:00:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:00:00.141 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:00:00.262 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:00:00.282 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:00:06.314 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 305초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:00:07.014 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 222,500원 | 손절 -4.00%(ATR)
+    VWAP 219,959원 +1.16% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 54.4 (기준 30/74) ─홀드 (+0.000)
+    BB 218,945~225,230원 현재 222,500원 ─홀드 (+0.000)  ← 중간 [─────●────] 57%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.42x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:00:07.961 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,680원 | 손절 -1.92%(ATR)
+    VWAP 19,695원 -0.08% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 46.6 (기준 30/74) ─홀드 (+0.000)
+    BB 19,626~19,804원 현재 19,680원 ─홀드 (+0.000)  ← 중간 [───●──────] 30%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.26x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:05:00.170 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:05:00.171 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:05:00.176 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:05:00.313 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:05:00.325 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:05:00.849 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 295초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:05:01.624 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 221,500원 | 손절 -4.00%(ATR)
+    VWAP 219,971원 +0.70% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 50.9 (기준 30/74) ─홀드 (+0.000)
+    BB 218,812~225,013원 현재 221,500원 ─홀드 (+0.000)  ← 중간 [────●─────] 43%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.47x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:05:02.472 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,740원 | 손절 -2.04%(ATR)
+    VWAP 19,695원 +0.23% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 50.9 (기준 30/74) ─홀드 (+0.000)
+    BB 19,630~19,806원 현재 19,740원 ─홀드 (+0.000)  ← 중간 [──────●───] 63%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.62x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:10:00.135 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:10:00.136 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:10:00.141 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:10:00.271 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:10:00.283 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:10:03.836 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 303초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:10:07.593 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 219,000원 | 손절 -4.00%(ATR)
+    VWAP 219,964원 -0.44% ─홀드 (+0.000)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 45.6 (기준 30/74) ─홀드 (+0.000)
+    BB 218,058~225,117원 현재 219,000원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 13%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.35x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:10:17.872 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,750원 | 손절 -1.93%(ATR)
+    VWAP 19,696원 +0.27% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 51.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,633~19,801원 현재 19,750원 ─홀드 (+0.000)  ← 중간 [──────●───] 70%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.79x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:15:00.128 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:15:00.129 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:15:00.134 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:15:00.282 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:15:00.295 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:15:10.625 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 307초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:15:11.335 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.39 B1/S0 | 현재가 218,250원 | 손절 -4.00%(ATR)
+    VWAP 219,942원 -0.77% ▲매수 (+0.294)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 43.6 (기준 30/74) ─홀드 (+0.000)
+    BB 217,479~225,221원 현재 218,250원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 10%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.30x  ▲(boost) (+0.1000)  ← 점수 조정 +0.1000
+2026-12-11 15:15:16.840 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,700원 | 손절 -1.99%(ATR)
+    VWAP 19,697원 +0.02% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 48.0 (기준 30/74) ─홀드 (+0.000)
+    BB 19,636~19,787원 현재 19,700원 ─홀드 (+0.000)  ← 중간 [────●─────] 42%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 1.18x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:20:00.144 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:20:00.145 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:20:00.150 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:20:00.277 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:20:00.289 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:20:01.900 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 291초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:20:02.591 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.29 B1/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 219,897원 -1.09% ▲매수 (+0.294)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 42.2 (기준 30/74) ─홀드 (+0.000)
+    BB 216,876~225,249원 현재 217,500원 ─홀드 (+0.000)  ← 하단근접 [●─────────] 7%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.92x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:20:04.365 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,690원 | 손절 -1.98%(ATR)
+    VWAP 19,697원 -0.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.4 (기준 30/74) ─홀드 (+0.000)
+    BB 19,635~19,787원 현재 19,690원 ─홀드 (+0.000)  ← 중간 [───●──────] 36%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.86x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:25:00.124 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:25:00.126 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:25:00.134 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:25:00.262 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:25:00.276 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:25:01.438 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 300초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:25:02.101 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.29 B1/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 219,897원 -1.09% ▲매수 (+0.294)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 41.8 (기준 30/74) ─홀드 (+0.000)
+    BB 216,537~225,338원 현재 217,500원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.92x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:25:03.133 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,690원 | 손절 -1.84%(ATR)
+    VWAP 19,697원 -0.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,641~19,786원 현재 19,690원 ─홀드 (+0.000)  ← 중간 [───●──────] 34%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.86x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:30:00.122 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 15:30:00.123 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 15:30:00.129 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 15:30:00.255 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 299초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-11 15:30:00.265 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 15:30:00.285 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 15:30:00.884 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 053800 안랩 [ensemble] HOLD score=+0.29 B1/S0 | 현재가 217,500원 | 손절 -4.00%(ATR)
+    VWAP 219,897원 -1.09% ▲매수 (+0.294)
+    ST 상승추세 ─홀드 (+0.000)
+    RSI 41.9 (기준 30/74) ─홀드 (+0.000)
+    BB 216,537~225,338원 현재 217,500원 ─홀드 (+0.000)  ← 하단근접 [─●────────] 11%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.92x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+2026-12-11 15:30:01.624 | INFO     | stock_bot.live.runner:_tick_impl:1676 - 030520 한컴 [ensemble] HOLD score=+0.00 B0/S0 | 현재가 19,690원 | 손절 -1.72%(ATR)
+    VWAP 19,697원 -0.03% ─홀드 (+0.000)
+    ST 하락추세 ─홀드 (+0.000)
+    RSI 47.2 (기준 30/74) ─홀드 (+0.000)
+    BB 19,648~19,784원 현재 19,690원 ─홀드 (+0.000)  ← 중간 [───●──────] 31%
+    DC  ─홀드  ← 미보유 또는 청산 조건 미해당 (+0.000)
+    거래량  MA25대비 0.86x  〰(neutral) (+0.0000)  ← 임계 미달 (기준 ≥1.2/≤0.7x) → 중립
+    뉴스  bias=+0.000 (1건)
+2026-12-11 15:35:00.130 | INFO     | stock_bot.live.review:run_daily_review:557 - daily review 2026-12-11 — 0건
+2026-12-11 15:35:00.133 | INFO     | stock_bot.live.review:run_daily_review:563 - daily review skip — 스톡봇 매매 꺼짐(STOCK_TRADE_ENABLED=false)·체결 0건
+2026-12-11 16:00:19.239 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 3 → 1 (제외 2건) [053800]
+2026-12-11 16:00:19.254 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 16:00:19.274 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 16:00:19.463 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 16:00:19.511 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 17:00:00.407 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 17:00:00.418 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 17:00:00.428 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 17:00:00.578 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 17:00:00.600 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 18:00:00.159 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 18:00:00.161 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 18:00:00.168 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 18:00:00.289 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 18:00:00.314 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 19:00:00.187 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 19:00:00.188 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 19:00:00.193 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 19:00:00.443 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 19:00:00.466 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 19:24:43.297 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 19:24:43.309 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 19:24:44.681 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 19:24:44.689 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 19:24:44.692 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 19:24:44.694 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 19:24:44.696 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 19:25:23.984 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 19:25:24.239 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 19:25:24.241 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 19:25:24.263 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 19:25:24.448 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 19:25:24.557 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 19:37:12.453 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 19:37:12.462 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 19:37:13.866 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 19:37:13.872 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 19:37:13.875 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 19:37:13.877 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 19:37:13.879 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 19:37:53.318 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 19:37:53.512 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 19:37:53.514 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 19:37:53.528 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 19:37:53.669 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 19:37:53.742 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 20:00:00.397 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 20:00:00.413 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 20:00:00.424 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 20:00:00.549 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 20:00:00.579 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/2 (모두 중복)
+2026-12-11 20:06:55.303 | INFO     | stock_bot.notify.metrics:start_metrics_server:30 - metrics server on :9100
+2026-12-11 20:06:55.320 | INFO     | stock_bot.live.runner:_start_env_watcher:1969 - env watcher started (1s poll, scope=스톡봇)
+2026-12-11 20:06:57.042 | INFO     | stock_bot.live.runner:run_live:1990 - live runner started, mode=모의투자 interval=5min
+2026-12-11 20:06:57.051 | INFO     | stock_bot.live.runner:run_live:2073 - news crawl: 5min intraday (critical→instant tick), 60min off-hours (llm=True)
+2026-12-11 20:06:57.054 | INFO     | stock_bot.live.runner:run_live:2090 - daily review scheduled: mon-fri 15:35 KST
+2026-12-11 20:06:57.056 | INFO     | stock_bot.live.runner:run_live:2100 - cost report scheduled: daily 00:00 KST
+2026-12-11 20:06:57.059 | INFO     | stock_bot.live.runner:run_live:2110 - daily backup scheduled: daily 00:05 KST
+2026-12-11 20:07:37.895 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-11 → 거래일 (출처: exchange_calendars)
+2026-12-11 20:07:38.077 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 20:07:38.078 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 20:07:38.096 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 20:07:38.254 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 030520
+2026-12-11 20:08:06.078 | INFO     | stock_bot.live.runner:_news_tick:891 - news 030520 new=1/2 critical=0 llm_batch=1
+2026-12-11 21:00:00.242 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 21:00:00.245 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 21:00:00.252 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 21:00:00.397 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 21:00:00.403 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 22:00:00.157 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 22:00:00.158 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 22:00:00.163 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 22:00:00.297 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 22:00:00.304 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)
+2026-12-11 23:00:00.139 | INFO     | stock_bot.news.crawler:fetch_naver_news:207 - news relevance filter: 4 → 1 (제외 3건) [053800]
+2026-12-11 23:00:00.141 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 053800
+2026-12-11 23:00:00.146 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 053800 new=0/1 (모두 중복)
+2026-12-11 23:00:00.283 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 030520
+2026-12-11 23:00:00.288 | DEBUG    | stock_bot.live.runner:_news_tick:852 - news 030520 new=0/1 (모두 중복)

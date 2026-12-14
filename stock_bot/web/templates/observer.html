@@ -17,6 +17,19 @@
   table.t td { text-align:right; padding:5px 8px; border-bottom:1px solid #f1f5f9; white-space:nowrap; }
   table.t th:first-child, table.t td:first-child, table.t td.l, table.t th.l { text-align:left; }
   .chip { display:inline-block; padding:1px 8px; border-radius:9999px; font-size:11px; background:#eef2ff; color:#4338ca; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  /* 넓은 표: 종목 칸을 왼쪽에 고정해서 옆으로 밀어도 무슨 종목인지 보이게 */
+  table.t.sticky1 td:nth-child(2), table.t.sticky1 th:nth-child(2) { position:sticky; left:0; background:#fff; z-index:1; box-shadow:1px 0 0 #e2e8f0; }
+  /* 펼친 기사 목록은 표 폭이 아니라 화면 폭에 맞춘다 */
+  .newsbox { position:sticky; left:8px; max-width:100%; white-space:normal; }
+  .newsbox li { line-height:1.45; }
+  .pick { border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; background:#fff; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600; }
+  .newsbtn { text-align:left; }
+  @media (max-width: 640px) {
+    table.t { font-size:12px; }
+    table.t th, table.t td { padding:5px 6px; }
+  }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -37,18 +50,18 @@
   </header>
 
   <section class="card">
-    <h2 class="px-5 py-4 font-semibold border-b border-slate-100">누적 성적 — 그림자 규칙 (09:05 매수 가정, 비용 0.23% 차감, 슬리피지 미반영)</h2>
-    <div class="px-5 py-3 text-xs text-slate-500" id="sumHead">불러오는 중…</div>
-    <div class="overflow-x-auto px-2 pb-4"><table class="t" id="sumTbl"></table></div>
+    <h2 class="px-4 sm:px-5 py-3 sm:py-4 font-semibold border-b border-slate-100">누적 성적 — 그림자 규칙 <span class="block sm:inline text-xs font-normal text-slate-500">09:05 매수 가정 · 비용 0.23% 차감 · 슬리피지 미반영</span></h2>
+    <div class="px-4 sm:px-5 py-3 text-xs text-slate-500" id="sumHead">불러오는 중…</div>
+    <div class="scroll px-2 pb-4"><table class="t" id="sumTbl"></table></div>
   </section>
 
   <section class="card">
-    <div class="px-5 py-4 border-b border-slate-100 flex items-center gap-3 flex-wrap">
+    <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-100 flex items-center gap-3 flex-wrap">
       <h2 class="font-semibold">일별 기록</h2>
       <select id="daySel" class="border border-slate-300 rounded-lg px-2 py-1 text-sm"></select>
-      <span id="dayMeta" class="text-xs text-slate-500"></span>
+      <span id="dayMeta" class="text-xs text-slate-500 w-full sm:w-auto"></span>
     </div>
-    <div id="dayBody" class="p-4 space-y-5"></div>
+    <div id="dayBody" class="p-3 sm:p-4 space-y-5"></div>
   </section>
 </div>
 <script>
@@ -86,7 +99,7 @@ function aiHead(n) {
 }
 function newsList(n) {
   const it = (n && n.items) || [];
-  if (!it.length) return '<div class="zero text-xs py-1">이 기간 기사 없음</div>';
+  if (!it.length) return '<div class="zero text-xs py-1">장 전(전일 15:30~09:05) 기사 없음</div>';
   return aiHead(n) + '<ul class="text-xs space-y-1 py-1">' + it.slice().reverse().map(x => {
     const t = esc(x[2]);
     const title = x[5] ? `<a href="${esc(x[5])}" target="_blank" rel="noopener" class="text-indigo-700 hover:underline">${t}</a>` : t;
@@ -112,23 +125,26 @@ function newsCell(n) {
 }
 function toggleNews(btn) {
   const tr = btn.closest('tr');
-  if (!tr) {   // 09:30 선별 칩 — 칩 묶음 아래 공용 칸에 펼침
-    const box = document.getElementById('pickNews');
-    const same = box.dataset.i === btn.dataset.i && !box.classList.contains('hidden');
-    box.innerHTML = same ? '' : newsList(NEWS[+btn.dataset.i]);
-    box.dataset.i = btn.dataset.i; box.classList.toggle('hidden', same);
+  if (!tr) {   // 09:30 선별 카드 — 그 카드 안에서 펼침
+    const box = btn.closest('.pick').querySelector('.picknews');
+    const open = !box.classList.contains('hidden');
+    box.innerHTML = open ? '' : newsList(NEWS[+btn.dataset.i]);
+    box.classList.toggle('hidden', open);
+    btn.querySelector('.arr').textContent = open ? '▾ 기사 보기' : '▴ 닫기';
     return;
   }
   const nx = tr.nextElementSibling;
   if (nx && nx.classList.contains('newsrow')) { nx.remove(); return; }
   const row = document.createElement('tr'); row.className = 'newsrow';
-  row.innerHTML = `<td colspan="${tr.children.length}" style="text-align:left;white-space:normal;background:#f8fafc">${newsList(NEWS[+btn.dataset.i])}</td>`;
+  row.innerHTML = `<td colspan="${tr.children.length}" style="text-align:left;white-space:normal;background:#f8fafc;padding:4px 8px"><div class="newsbox">${newsList(NEWS[+btn.dataset.i])}</div></td>`;
   tr.after(row);
+  const sc = tr.closest('.scroll');   // 화면에 보이는 표 폭에 맞춘다(표 전체 폭 X)
+  if (sc) row.querySelector('.newsbox').style.width = (sc.clientWidth - 18) + 'px';
 }
 document.addEventListener('click', e => { const b = e.target.closest('.newsbtn'); if (b) toggleNews(b); });
 
 function stockTable(rows) {
-  let h = '<table class="t"><tr><th class="l">순위</th><th class="l">종목</th><th>09:05 등락</th><th>5분 대금(억)</th>'
+  let h = '<table class="t sticky1"><tr><th class="l">순위</th><th class="l">종목</th><th>09:05 등락</th><th>5분 대금(억)</th>'
         + '<th>시총(억)</th><th>평소대비</th><th>회전율%</th><th>현행점수</th><th>대금제외</th>'
         + '<th title="09:05 체결강도 (장 마감 후 붙음)">체결강도</th>'
         + '<th title="프로그램 순매수 억 — 09:06 / 09:15">프로그램 06→15</th>'
@@ -140,7 +156,7 @@ function stockTable(rows) {
         + '<th>09:30</th><th>11:00</th><th>종가</th></tr>';
   for (const r of rows) {
     const prog = (r.prog06 == null && r.prog15 == null) ? '<span class="zero">–</span>' : `${f(r.prog06,1)}→${f(r.prog15,1)}`;
-    h += `<tr><td class="l">${r.rank}</td><td class="l">${esc(r.name)} <span class="mono text-slate-400">${r.code}</span></td>`
+    h += `<tr><td class="l">${r.rank}</td><td class="l"><b>${esc(r.name)}</b> <span class="mono text-slate-400 hidden sm:inline">${r.code}</span></td>`
        + `<td>${f(r.chg)}%</td><td>${n0(r.val_eok)}</td><td>${n0(r.cap_eok)}</td><td>${n0(r.vr5,1)}배</td><td>${n0(r.to,2)}</td>`
        + `<td>${n0(r.sc_cur,3)}</td><td>${n0(r.sc_noval,3)}</td>`
        + `<td>${n0(r.cttr,1)}</td><td>${prog}</td><td>${f(r.glob06,0)}</td><td>${n0(r.book06,2)}</td>`
@@ -149,6 +165,28 @@ function stockTable(rows) {
        + `<td>${f(r.r0930)}</td><td>${f(r.r1100)}</td><td>${f(r.rclose)}</td></tr>`;
   }
   return h + '</table>';
+}
+
+// 09:30 선별 종목 카드: 이름·등락·섹터 + 뉴스 요약을 크게, 누르면 그 카드 안에 기사 목록
+function pickCard(l) {
+  const n = l.news, L = n && n.llm;
+  let badge, line;
+  if (!n) { badge = '<span class="badge" style="background:#f1f5f9;color:#64748b">뉴스 기록 대기</span>'; line = '장 마감 후 기록'; }
+  else if (!(n.items || []).length) { badge = '<span class="badge" style="background:#f1f5f9;color:#64748b">장 전 기사 없음</span>'; line = ''; }
+  else if (L && L.material) {
+    const neg = L.mat_tone < 0;
+    badge = `<span class="badge" style="background:${neg?'#fee2e2;color:#991b1b':'#dcfce7;color:#166534'}">${neg?'악재':'재료'} ${L.mat_tone>0?'+':''}${L.mat_tone}</span>`;
+    line = esc(L.why || '');
+  } else if (L) { badge = '<span class="badge" style="background:#f1f5f9;color:#475569">자체 재료 없음</span>'; line = esc(L.why || ''); }
+  else { badge = `<span class="badge" style="background:#f1f5f9;color:#475569">직접 기사 ${n.n_pre_direct||0}</span>`; line = ''; }
+  const cnt = n ? `직접 ${n.n_pre_direct||0} · 전체 ${n.n_pre||0}${n.n_pre_feat ? ' · 특징주 ' + n.n_pre_feat : ''}` : '';
+  let btn = '';
+  if (n && (n.items || []).length) { const i = NEWS.push(n) - 1;
+    btn = `<button type="button" class="newsbtn w-full mt-2 text-sm text-indigo-700 bg-indigo-50 rounded-lg py-1.5 px-3" data-i="${i}"><span class="arr">▾ 기사 보기</span> <span class="text-xs text-slate-500">${cnt}</span></button>`; }
+  return `<div class="pick"><div class="flex items-baseline justify-between gap-2"><b class="text-base">${esc(l.name)}</b><span class="text-sm">${f(l.change_pct,1)}%</span></div>`
+       + `<div class="text-xs text-slate-500 truncate">${esc(l.sector)}</div>`
+       + `<div class="mt-2 flex items-center gap-2 flex-wrap">${badge}<span class="text-sm text-slate-700">${line}</span></div>`
+       + btn + '<div class="picknews hidden mt-2"></div></div>';
 }
 
 function gateText(g) {
@@ -168,33 +206,31 @@ async function loadDay(day) {
   const p = v.pick0930 || {};
   h += '<div><h3 class="font-semibold text-sm mb-2">09:30 실제 선별 (참고)</h3>';
   if (p.leaders && p.leaders.length) {
-    h += '<div class="flex flex-wrap gap-2 text-sm">' + p.leaders.map(l =>
-      `<span class="chip">${esc(l.name)} ${f(l.change_pct,1)}% · ${esc(l.sector)} · 뉴스 ${newsCell(l.news)}</span>`).join('') + '</div>'
-       + '<div id="pickNews" class="hidden mt-2 card px-3"></div>';
+    h += '<div class="grid gap-2 sm:grid-cols-2">' + p.leaders.map(pickCard).join('') + '</div>';
   } else h += '<div class="zero text-sm">미선별 또는 기록 없음</div>';
   h += '</div>';
   // 섹터 판별 5종
-  h += '<div><h3 class="font-semibold text-sm mb-2">섹터 판별 규칙 5종 (09:05)</h3><table class="t"><tr><th class="l">규칙</th><th class="l">선택 테마</th><th>구성</th><th>평균등락</th><th>대금합(억)</th><th>관문80</th><th>관문20</th></tr>';
+  h += '<div><h3 class="font-semibold text-sm mb-2">섹터 판별 규칙 5종 (09:05)</h3><div class="scroll"><table class="t"><tr><th class="l">규칙</th><th class="l">선택 테마</th><th>구성</th><th>평균등락</th><th>대금합(억)</th><th>관문80</th><th>관문20</th></tr>';
   for (const [k, s] of Object.entries(v.selections || {})) {
     h += s ? `<tr><td class="l">${SELNAME[k]||k}</td><td class="l">${esc(s.name)}</td><td>${s.n}</td><td>${f(s.avg_chg)}%</td><td>${n0(s.val_eok)}</td><td>${s.q80}</td><td>${s.q20}</td></tr>`
            : `<tr><td class="l">${SELNAME[k]||k}</td><td class="l zero" colspan="6">해당 테마 없음</td></tr>`;
   }
-  h += '</table></div>';
+  h += '</table></div></div>';
   // 그림자 G1·G2
   for (const [g, r] of Object.entries(v.shadow || {})) {
-    h += `<div class="border-t border-slate-100 pt-4"><h3 class="font-semibold text-sm">그림자 ${g} <span class="text-xs font-normal text-slate-500">${gateText(r.gate)}</span></h3>`;
+    h += `<div class="border-t border-slate-100 pt-4"><h3 class="font-semibold text-sm">그림자 ${g} <span class="block sm:inline text-xs font-normal text-slate-500">${gateText(r.gate)}</span></h3>`;
     if (!r.sectors || !r.sectors.length) {
       const d = r.diag || {};
       h += '<div class="text-sm mt-1"><b>섹터 없음</b> — 이날은 규칙상 안 사는 날</div>';
       if (d.fail_first) h += `<div class="text-xs text-slate-500 mt-1">관문 첫 탈락: ${Object.entries(d.fail_first).map(([k,x])=>`${k} ${x}`).join(' · ')}</div>`;
       if (d.near && d.near.length) {
-        h += '<table class="t mt-2"><tr><th class="l">근접 테마</th><th>구성</th><th>자격</th><th class="l">사유</th><th class="l">자격 종목</th><th class="l">등락 상위</th></tr>';
+        h += '<div class="scroll mt-2"><table class="t"><tr><th class="l">근접 테마</th><th>구성</th><th>자격</th><th class="l">사유</th><th class="l">자격 종목</th><th class="l">등락 상위</th></tr>';
         for (const n of d.near) {
           h += `<tr><td class="l">${esc(n.name)}</td><td>${n.members}</td><td>${n.qual}</td><td class="l">${esc(n.why)}</td>`
              + `<td class="l">${(n.qual_stocks||[]).map(x=>`${esc(x.name)} ${x.chg.toFixed(1)}%`).join(', ') || '–'}</td>`
              + `<td class="l">${(n.top_chg||[]).map(x=>`${esc(x.name)} ${x.chg.toFixed(1)}%`).join(', ')}</td></tr>`;
         }
-        h += '</table>';
+        h += '</table></div>';
       } else if (!d.fail_first) h += '<div class="text-xs text-slate-400 mt-1">(12/11 이전 기록은 탈락 사유가 없습니다)</div>';
     } else {
       if (r.cap5000_skip) h += '<div class="text-xs text-amber-600 mt-1">1등 섹터 현행 1등 시총 5000억 미만 → 규칙상 건너뜀 표시</div>';
@@ -202,7 +238,7 @@ async function loadDay(day) {
         h += `<div class="mt-3"><div class="text-sm mb-1"><span class="chip">섹터 ${sec.rank}등</span> <b>${esc(sec.name)}</b> <span class="text-xs text-slate-500">섹터점수 ${n0(sec.score,3)} · 자격 ${sec.qual}종목</span></div>`;
         for (const kind of ['cur', 'noval']) {
           if (!sec[kind] || !sec[kind].length) continue;
-          h += `<div class="text-xs text-slate-500 mt-2 mb-1">섹터 안 순위: ${KIND[kind]}</div><div class="overflow-x-auto">${stockTable(sec[kind])}</div>`;
+          h += `<div class="text-xs text-slate-500 mt-2 mb-1">섹터 안 순위: ${KIND[kind]}</div><div class="scroll">${stockTable(sec[kind])}</div>`;
         }
         h += '</div>';
       }

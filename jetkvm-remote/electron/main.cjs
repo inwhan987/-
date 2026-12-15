@@ -277,7 +277,7 @@ ipcMain.handle('jetkvm-request', async (_event, { url, method, headers, body }) 
       // confirmed by logging in from a separate browser tab disconnecting
       // the app. Reusing the existing token avoids minting a new one, so
       // nothing gets invalidated.
-      void session.defaultSession.cookies.set({
+      await session.defaultSession.cookies.set({
         url: `http://127.0.0.1:${PROXY_PORT}/`,
         name: 'authToken',
         value: match[1],
@@ -568,7 +568,10 @@ proxyServer.on('upgrade', async (req, clientSocket, head) => {
     port,
     path: target.pathname + target.search,
     method: req.method,
-    headers: { ...req.headers, host: target.host },
+    // The renderer's Origin is this proxy (127.0.0.1:PROXY_PORT); the device
+    // rejects a WebSocket whose Origin doesn't match the host it is reached
+    // at (seen as a 403 on LAN addresses), so present the device's own.
+    headers: { ...req.headers, host: target.host, ...(req.headers.origin ? { origin: target.origin } : {}) },
     lookup: ingressLookup,
     agent: mod === https ? deviceAgent : undefined,
   });

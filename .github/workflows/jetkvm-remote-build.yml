@@ -54,6 +54,10 @@ jobs:
       # rate-limited (HTTP 429). The cache wipes it replaced were a
       # workaround for Gradle 8.2.1's multi-release-JAR bug, fixed by 8.7.
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          # Builds run on a feature branch, where the action defaults to
+          # read-only and never saves the cache.
+          cache-read-only: false
       - name: Install deps
         run: npm ci
       - name: Bump version

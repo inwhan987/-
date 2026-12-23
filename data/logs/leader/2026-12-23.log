@@ -1,0 +1,621 @@
+2026-12-23 02:00:00.441 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-23 → 거래일 (출처: exchange_calendars)
+2026-12-23 02:03:50.035 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:181 - leader avgval prefetch [02:00] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1263종목 (전체 시총 캐시 2565) — 전수 프리페치 대상
+  [prefetch_avgval] 완료: 유니버스 1263 · 오늘자캐시 0 제외 · 대상 1263 · 성공 1248 · 실패 15 · 소요 218초
+  [prefetch_sectors] 대상 1263종목 · 기존캐시 hit 1261 · 조회 2
+  [prefetch_sectors] 완료: 유니버스 1263 · 기존캐시 1261 제외 · 조회 2 · 성공 2 · 실패 0 · 업종그룹 79 · 소요 0초
+2026-12-23 08:01:16.698 | INFO     | stock_bot.live.runner:_reload_env_if_changed:597 - .env 변경 감지, 핫리로드[대장주봇]: trade_symbols: 053580,030520 → 053580,053800
+2026-12-23 08:30:28.480 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 15일 · 확보 20/20일 / 캐시 총 61일 · KRX-only (요청 20일 · top 100)
+    · 20261222 덮어씀: 코스피 6.39→10.95조 · 코스닥 3.93→5.78조
+    · 20261222: 코스피 10.95조 · 코스닥 5.78조
+    · 20261221: 코스피 14.47조 · 코스닥 7.05조
+    · 20261218: 코스피 16.17조 · 코스닥 6.45조
+    · 20261217: 코스피 12.55조 · 코스닥 5.78조
+  · … 이전 57일 생략
+2026-12-23 09:02:04.911 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:02] → 2026-12-23_public.jsonl
+2026-12-23 09:05:18.504 | INFO     | stock_bot.live.leader_0905:record_snapshot:310 - 0905 snapshot 15.5초: 테마 256 · c2_20=희귀금속(희토류 등) c2_50=희귀금속(희토류 등) c1_80=None · 강한종목 6 · 추적 17
+2026-12-23 09:05:18.512 | INFO     | stock_bot.live.leader_0905:record_snapshot:316 - 0905 shadow G1: None · 현행1등 None · 대금제외1등 None · 5000억건너뜀 None
+2026-12-23 09:05:18.513 | INFO     | stock_bot.live.leader_0905:record_snapshot:320 - 0905 shadow G1 섹터 없음 — 관문 첫탈락 {'시총': 1054, '대금': 1209, '등락': 53, '배수': 1, '통과': 5} · 근접 ['희귀금속(희토류 등)(3·자격 3 < 4)', '유전자 치료제/분석(1·자격 1 < 4)', '의료AI(1·자격 1 < 4)']
+2026-12-23 09:05:18.514 | INFO     | stock_bot.live.leader_0905:record_snapshot:316 - 0905 shadow G2: 희귀금속(희토류 등) · 현행1등 010130 · 대금제외1등 010130 · 5000억건너뜀 False
+2026-12-23 09:06:05.280 | INFO     | stock_bot.broker.kis:_ensure_token:192 - KIS 실전 시세 전용 토큰 발급 (주문 불가 채널)
+2026-12-23 09:06:05.338 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62165초: 성공 0.0건/s · 초과 14건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 09:06:06.880 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:236 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 242 · 성공 240 · 실패 0 · 기존히트 0 · 소요 53초
+2026-12-23 09:07:06.167 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 1.1건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.1건/s
+2026-12-23 09:08:07.681 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 1.1건/s · 초과 7건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 1.2건/s
+2026-12-23 09:09:07.709 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.2건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 2) · 합계 1.3건/s
+2026-12-23 09:10:07.766 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 1.2건/s
+2026-12-23 09:11:07.929 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 1.1건/s
+2026-12-23 09:13:05.148 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 117초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 0.4건/s
+2026-12-23 09:14:05.185 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.0건/s · 초과 8건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 1.1건/s
+2026-12-23 09:15:05.248 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 7건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 2) · 합계 1.1건/s
+2026-12-23 09:16:05.296 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 2) · 합계 1.2건/s
+2026-12-23 09:17:09.054 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 1.0건/s · 초과 8건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 1.1건/s
+2026-12-23 09:18:13.792 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 1.5건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 3) · 합계 1.8건/s
+2026-12-23 09:19:15.812 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.6건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 2) · 합계 0.7건/s
+2026-12-23 09:20:18.261 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.9건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 2) · 합계 1.2건/s
+2026-12-23 09:22:05.202 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 107초: 성공 0.9건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 2) · 합계 1.0건/s
+2026-12-23 09:23:05.415 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 1.2건/s
+2026-12-23 09:24:05.464 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 1.2건/s
+2026-12-23 09:25:05.504 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.0건/s · 초과 11건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 1.1건/s
+2026-12-23 09:26:07.049 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.7건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 2) · 합계 1.0건/s
+2026-12-23 09:27:09.405 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.1건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 09:28:12.676 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 3) · 합계 0.7건/s
+2026-12-23 09:29:15.379 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.4건/s
+2026-12-23 09:30:17.232 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:474 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 8.2s · 디스크캐시 로드 0.0s (avgval 1401 · trend 212 · theme 240 · sector 1419)
+[09:29:49] 09:30 선별까지 0분 대기…
+  [시총 주입] 캐시 2565종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [034020 두산에너빌리티] 종합점수 63.8점 (raw 0.415)  (상대순위)
+     거래대금 0.51×50%  |  등락률 0.12×11%  |  회전율 0.01×17%  |  급증배수 0.65×22%
+  [229640 LS에코에너지] 종합점수 62.2점 (raw 0.404)  (상대순위)
+     거래대금 0.19×50%  |  등락률 0.71×11%  |  회전율 0.06×17%  |  급증배수 1.00×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 11
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.250 (pick 0.125/0.500) → raw 50억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 24,159억 / 완결20일avg154,943억×frac0.08=11,919억 = raw2.027→1.500 | KOSDAQ kosdaq 오늘 14,538억 / 완결20일avg55,831억×frac0.08=4,295억 = raw3.385→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총9 → 거래대금109 → 등락70 → 평소대비1
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **두산에너빌리티** (034020)  +8.1%  거래대금 733억  평소대비 9.2x
+　　　섹터: 원자력발전 · 섹터점수 70.7점 · 종목점수 63.8점 (상승 5종목)
+`2위` **LS에코에너지** (229640)  +22.9%  거래대금 207억  평소대비 61.6x
+　　　섹터: 희귀금속(희토류 등) · 섹터점수 58.0점 · 종목점수 62.2점 (상승 3종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 원자력발전**
+　　✅ 두산에너빌리티(034020) +8.1% · 거래대금733억 · 평소×9.2 [점수:63.8점]
+　　✅ 지투파워(388050) +10.7% · 거래대금130억 · 평소×36.5 [점수:50.6점]
+　　✅ 비에이치아이(083650) +8.6% · 거래대금166억 · 평소×17.6 [점수:42.3점]
+
+**🔥 핫섹터**
+• 원자력발전  상승 5종목  Top3평균 +9.1%  Top3거래대금 1030억
+　　지투파워(+10.7%), 비에이치아이(+8.6%), 두산에너빌리티(+8.1%), 삼미금속(+6.2%), 현대건설(+5.7%)
+• 희귀금속(희토류 등)  상승 3종목  Top3평균 +15.6%  Top3거래대금 421억
+　　LS에코에너지(+22.9%), 제이에스링크(+14.7%), 고려아연(+9.3%)
+  [단계별 소요] 합계 15.6s = 랭킹수집 0.8s · 시총주입 0.0s · 테마목록 0.3s · 자격판정 0.1s · 업종라벨 3.3s · 테마집계 5.0s · 선정 0.0s · 출력·저장 6.0s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 37.2s (정시 전 기동 포함) · 정시~완료 17.2s
+2026-12-23 09:30:17.247 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-23 바스켓 두산에너빌리티(034020), 지투파워(388050), 비에이치아이(083650) [섹터 원자력발전] (선별 09:30, 60%룰 종목점수 기준 38.3점 / raw 0.249)
+2026-12-23 09:30:17.465 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.7건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 1) · 합계 1.0건/s
+2026-12-23 09:30:19.332 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 034020 두산에너빌리티 선별 전 5분봉 최대 몸통 +3.4%
+2026-12-23 09:30:19.584 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 388050 지투파워 선별 전 5분봉 최대 몸통 +4.6%
+2026-12-23 09:30:20.117 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 083650 비에이치아이 선별 전 5분봉 최대 몸통 +5.9%
+2026-12-23 09:31:01.027 | INFO     | stock_bot.live.leader_flow_probe:snapshot:141 - flow_probe: 2026-12-23 1등 섹터 원자력발전 3종목 기록 (36초) — 두산에너빌리티 체결강도 229.87 잔량비 0.477 프로그램 15058544450.0 외국계 61439.0 · 지투파워 체결강도 111.93 잔량비 0.255 프로그램 -444296270.0 외국계 -258.0 · 비에이치아이 체결강도 140.06 잔량비 0.295 프로그램 -413414350.0 외국계 -2390.0
+2026-12-23 09:31:21.550 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.6건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 2) · 합계 0.6건/s
+2026-12-23 09:32:05.254 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:32] → 2026-12-23_public.jsonl
+2026-12-23 09:32:21.864 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.4건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 3) · 합계 1.6건/s
+2026-12-23 09:33:00.179 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0930 · VWAP 54,563 · 저가 55,900 — 아직 VWAP 미터치
+2026-12-23 09:33:00.372 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0930 · VWAP 9,094 · 저가 9,190 — 아직 VWAP 미터치
+2026-12-23 09:33:00.511 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0930 · VWAP 47,331 · 저가 48,350 — 아직 VWAP 미터치
+2026-12-23 09:34:05.126 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 103초: 성공 0.8건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 2) · 합계 1.0건/s
+2026-12-23 09:35:05.222 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.8건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 4) · 합계 1.1건/s
+2026-12-23 09:36:00.166 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0933 · VWAP 55,122 · 저가 56,500 — 아직 VWAP 미터치
+2026-12-23 09:36:04.228 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0933 · VWAP 9,136 · 저가 9,360 — 아직 VWAP 미터치
+2026-12-23 09:36:05.252 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.1건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.3건/s
+2026-12-23 09:36:08.454 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0933 · VWAP 47,637 · 저가 48,900 — 아직 VWAP 미터치
+2026-12-23 09:37:05.271 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.9건/s · 초과 7건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 1) · 합계 1.1건/s
+2026-12-23 09:38:09.584 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.9건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 5) · 합계 1.1건/s
+2026-12-23 09:39:00.209 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0936 · VWAP 55,461 · 저가 56,900 — 아직 VWAP 미터치
+2026-12-23 09:39:02.890 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0936 · VWAP 9,272 · 저가 9,390 — 아직 VWAP 미터치
+2026-12-23 09:39:03.058 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0936 · VWAP 47,804 · 저가 48,950 — 아직 VWAP 미터치
+2026-12-23 09:39:22.115 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 73초: 성공 1.4건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 2) · 합계 1.5건/s
+2026-12-23 09:40:13.778 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:40] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 비에이치아이 — 기록 전용(전환 매수 OFF)
+2026-12-23 09:40:22.430 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.4건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 1.4건/s
+2026-12-23 09:42:00.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 98초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 09:42:00.175 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0939 · VWAP 55,570 · 저가 56,900 — 아직 VWAP 미터치
+2026-12-23 09:42:04.080 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0939 · VWAP 9,308 · 저가 9,440 — 아직 VWAP 미터치
+2026-12-23 09:42:08.845 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0939 · VWAP 48,053 · 저가 48,900 — 아직 VWAP 미터치
+2026-12-23 09:45:00.160 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 09:45:00.331 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0942 · VWAP 55,627 · 저가 56,650 — 아직 VWAP 미터치
+2026-12-23 09:45:00.607 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0942 · VWAP 9,318 · 저가 9,430 — 아직 VWAP 미터치
+2026-12-23 09:45:00.877 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0942 · VWAP 48,128 · 저가 48,550 — 아직 VWAP 미터치
+2026-12-23 09:45:13.853 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 오르비텍(신규) · 2등 두산에너빌리티(1등→2등) · 3등 지투파워(2등→3등) | 빠짐: 비에이치아이 — 기록 전용(전환 매수 OFF)
+2026-12-23 09:48:00.314 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 09:48:00.417 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0945 · VWAP 55,695 · 저가 56,800 — 아직 VWAP 미터치
+2026-12-23 09:48:02.350 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1330 - leader_trader: 388050 지투파워 vwap_probe — 확정봉 0945 · VWAP 9,323 · 기울기(5봉) +2.52% · 전고점대비 -5.8% · 종가 9,360
+2026-12-23 09:48:02.351 | INFO     | stock_bot.live.leader_trader:_scan_entries:932 - leader_trader: 388050 지투파워 미진입 — VWAP 되받음 확정, 장대양봉컷 (봉폭 3.1% > 1.5%) — 다음 봉 재평가
+2026-12-23 09:48:05.589 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0945 · VWAP 48,166 · 저가 48,750 — 아직 VWAP 미터치
+2026-12-23 09:50:16.168 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:50] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워(3등→1등) · 2등 오르비텍(1등→2등) · 3등 두산에너빌리티(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 09:51:00.091 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 09:51:00.186 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0948 · VWAP 55,724 · 저가 56,500 — 아직 VWAP 미터치
+2026-12-23 09:51:03.346 | INFO     | stock_bot.live.leader_trader:_scan_entries:932 - leader_trader: 388050 지투파워 미진입 — VWAP 터치 9,260≤9,323 확정, 되받음 미충족 (종가 9,290 < VWAP 9,323) — 다음 봉 재평가
+2026-12-23 09:51:05.939 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 083650 비에이치아이 관망(vwap) — 확정봉 0948 · VWAP 48,190 · 저가 48,500 — 아직 VWAP 미터치
+2026-12-23 09:54:00.098 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 09:54:00.177 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0951 · VWAP 55,758 · 저가 56,400 — 아직 VWAP 미터치
+2026-12-23 09:54:00.322 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0951 · 직전봉 종가 9,320 ≤ 직전봉 VWAP 9,323 — 상승추세 아님(VWAP 아래)
+2026-12-23 09:54:00.438 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1330 - leader_trader: 083650 비에이치아이 vwap_probe — 확정봉 0951 · VWAP 48,201 · 기울기(5봉) +0.83% · 전고점대비 -4.1% · 종가 48,450
+2026-12-23 09:54:01.127 | INFO     | stock_bot.live.leader_trader:_enter:1455 - leader_trader: [관전] 가상 진입 083650 비에이치아이 x206 @ 48,500 (확정봉 0951 / stop 47,576 / tp 49,470)
+2026-12-23 09:55:00.114 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 09:55:21.218 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:55] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 오르비텍 · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 09:56:00.340 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 09:57:00.404 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 09:57:06.824 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0954 · VWAP 55,772 · 저가 56,300 — 아직 VWAP 미터치
+2026-12-23 09:57:06.830 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0954 · 직전봉 종가 9,250 ≤ 직전봉 VWAP 9,322 — 상승추세 아님(VWAP 아래)
+2026-12-23 09:58:05.024 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 09:59:10.687 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:00:01.062 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 0957 · VWAP 55,811 · 저가 56,100 — 아직 VWAP 미터치
+2026-12-23 10:00:01.068 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 0957 · 직전봉 종가 9,310 ≤ 직전봉 VWAP 9,321 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:00:10.743 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:00:12.579 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:00] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 오르비텍(2등→1등) · 2등 지투파워(1등→2등) · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:01:15.075 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:02:04.373 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:02] → 2026-12-23_public.jsonl
+2026-12-23 10:02:20.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:03:04.364 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1000 · VWAP 55,827 · 저가 56,200 — 아직 VWAP 미터치
+2026-12-23 10:03:04.370 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1000 · 직전봉 종가 9,180 ≤ 직전봉 VWAP 9,318 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:03:20.037 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:04:25.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:05:10.289 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:05] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워(2등→1등) · 2등 오르비텍(1등→2등) · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:05:25.037 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.1건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-23 10:06:02.354 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1003 · VWAP 55,853 · 저가 56,700 — 아직 VWAP 미터치
+2026-12-23 10:06:02.360 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1003 · 직전봉 종가 9,240 ≤ 직전봉 VWAP 9,317 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:06:25.044 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:07:30.050 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:08:35.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:09:02.556 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1006 · VWAP 55,879 · 저가 56,100 — 아직 VWAP 미터치
+2026-12-23 10:09:02.565 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1006 · 직전봉 종가 9,200 ≤ 직전봉 VWAP 9,316 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:09:40.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:10:10.229 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:10] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 오르비텍(2등→1등) · 2등 지투파워(1등→2등) · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:10:40.061 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:11:40.092 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:12:02.991 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1009 · VWAP 55,888 · 저가 56,200 — 아직 VWAP 미터치
+2026-12-23 10:12:03.001 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1009 · 직전봉 종가 9,150 ≤ 직전봉 VWAP 9,315 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:12:45.057 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:13:50.037 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:15:00.116 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:15:00.560 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1012 · VWAP 55,897 · 저가 56,200 — 아직 VWAP 미터치
+2026-12-23 10:15:00.566 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1012 · 직전봉 종가 9,220 ≤ 직전봉 VWAP 9,314 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:15:10.478 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:15] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워(2등→1등) · 2등 오르비텍(1등→2등) · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:16:01.403 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:17:05.071 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:18:07.383 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:18:07.389 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1015 · VWAP 55,904 · 저가 56,300 — 아직 VWAP 미터치
+2026-12-23 10:18:07.395 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1015 · 직전봉 종가 9,250 ≤ 직전봉 VWAP 9,313 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:19:10.691 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:20:10.879 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:20] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티(3등→2등) · 3등 오르비텍(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 10:20:15.026 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:21:04.752 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1018 · VWAP 55,919 · 저가 56,300 — 아직 VWAP 미터치
+2026-12-23 10:21:04.759 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1018 · 직전봉 종가 9,200 ≤ 직전봉 VWAP 9,313 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:21:15.029 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:22:15.058 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:23:15.666 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:24:03.493 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1297 - leader_trader: 034020 두산에너빌리티 관망(vwap) — 확정봉 1021 · VWAP 55,921 · 저가 56,300 — 아직 VWAP 미터치
+2026-12-23 10:24:03.499 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1284 - leader_trader: 388050 지투파워 관망(vwap) — 확정봉 1021 · 직전봉 종가 9,120 ≤ 직전봉 VWAP 9,311 — 상승추세 아님(VWAP 아래)
+2026-12-23 10:24:20.050 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:25:11.391 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:25] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:25:20.058 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:26:25.040 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:27:03.132 | INFO     | stock_bot.live.leader_trader:_signal_vwap_touch:1330 - leader_trader: 034020 두산에너빌리티 vwap_probe — 확정봉 1024 · VWAP 55,926 · 기울기(5봉) +0.07% · 전고점대비 -2.8% · 종가 56,100
+2026-12-23 10:27:03.993 | INFO     | stock_bot.live.leader_trader:_enter:1455 - leader_trader: [관전] 가상 진입 034020 두산에너빌리티 x178 @ 56,100 (확정봉 1024 / stop 55,062 / tp 57,222)
+2026-12-23 10:27:27.625 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:28:30.070 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:29:30.107 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:30:10.792 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:30] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:30:30.117 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.5건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.5건/s
+2026-12-23 10:31:30.130 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:32:05.250 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:32] → 2026-12-23_public.jsonl
+2026-12-23 10:32:35.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:33:35.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:34:35.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:35:10.535 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:35] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 오르비텍(3등→2등) · 3등 두산에너빌리티(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 10:35:35.140 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:36:40.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:37:40.055 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:38:40.064 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:39:40.121 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:40:13.340 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:40] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 오르비텍 · 3등 두산에너빌리티 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:40:45.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:41:45.093 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:42:50.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:43:50.046 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:44:50.089 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:45:10.671 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티(3등→2등) · 3등 오르비텍(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 10:46:00.183 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:47:00.376 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.4건/s
+2026-12-23 10:47:11.053 | INFO     | stock_bot.live.leader_trader:_manage_position:2357 - leader_trader: [관전] 가상 청산 083650 비에이치아이 [손절] @ 47,550 net -2.16% · MFE +0.62% / MAE -1.96%
+2026-12-23 10:48:00.556 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:49:05.025 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:50:05.061 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:50:10.174 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:51:05.063 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:52:10.690 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:53:15.046 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:54:20.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:55:11.162 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 10:55:20.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:56:25.693 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:57:30.044 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 10:58:35.766 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 10:59:40.135 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:00:11.987 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:00:45.105 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:01:50.044 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:02:04.299 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:02] → 2026-12-23_public.jsonl
+2026-12-23 11:03:00.111 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:04:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:05:00.152 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:05:10.225 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 오르비텍(3등→2등) · 3등 두산에너빌리티(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 11:06:00.177 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:07:05.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:08:10.027 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:09:10.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:10:11.432 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티(3등→2등) · 3등 오르비텍(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 11:10:15.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:11:15.058 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:12:20.025 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:13:20.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:14:25.694 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:15:10.596 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:15:30.029 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:16:30.043 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:17:30.049 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:18:30.085 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:19:35.042 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:20:10.177 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:20:41.159 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:21:45.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:22:45.043 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:23:50.698 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:25:00.458 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:25:10.465 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:26:05.025 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:27:06.579 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:28:10.664 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:29:15.075 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:30:10.590 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:30:34.627 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 80초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:31:35.043 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:32:04.435 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:32] → 2026-12-23_public.jsonl
+2026-12-23 11:32:35.062 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:33:40.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:34:40.074 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:35:10.208 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:35:45.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:36:45.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:37:50.077 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:39:00.117 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:40:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 0.3건/s
+2026-12-23 11:40:10.209 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:41:05.026 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:42:05.031 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:43:05.045 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:44:05.062 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:45:10.031 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:45:10.234 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:46:10.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:47:15.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:48:15.051 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:49:20.688 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:50:10.277 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:50:25.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:51:25.040 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:52:30.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:53:35.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:54:36.604 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:55:11.409 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워 · 2등 두산에너빌리티 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 11:55:40.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:56:45.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:57:45.047 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 11:58:50.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 11:59:50.067 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:00:11.471 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티(2등→1등) · 2등 지투파워(1등→2등) · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:01:02.803 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 73초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:02:04.216 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:02] → 2026-12-23_public.jsonl
+2026-12-23 12:02:05.029 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:03:05.063 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:04:10.685 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:05:11.608 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:05:18.502 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 68초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:06:20.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 1) · 합계 0.3건/s
+2026-12-23 12:07:25.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:08:30.041 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:09:30.676 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:10:11.638 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:10:30.697 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:11:35.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:12:40.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:13:40.686 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:14:45.030 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:15:10.198 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:15:45.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:16:45.047 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:17:50.044 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:19:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:20:00.176 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:20:10.196 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:20] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 지투파워(2등→1등) · 2등 두산에너빌리티(1등→2등) · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:21:00.366 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:22:01.441 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:23:05.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:24:10.402 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:25:10.615 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.1건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-23 12:25:12.436 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:25] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티(2등→1등) · 2등 지투파워(1등→2등) · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:26:10.696 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:27:10.700 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:28:15.047 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:29:20.041 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:30:10.875 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:30] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:30:25.102 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:31:30.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:32:04.259 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:32] → 2026-12-23_public.jsonl
+2026-12-23 12:32:35.042 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:33:40.039 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:34:45.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:35:10.212 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:35] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전소 해체(96.3 신규)
+    섹터 이탈: 원자력발전
+      원자력발전소 해체: 1등 두산에너빌리티 · 2등 오르비텍 · 3등 비에이치아이 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:35:45.041 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:36:50.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:38:01.314 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 71초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:39:02.669 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:40:05.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:40:10.701 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:40] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 신규)
+    섹터 이탈: 원자력발전소 해체
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:41:10.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:42:15.116 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:43:20.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:44:25.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:45:10.219 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:45] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:45:30.052 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:46:35.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:47:35.041 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:48:35.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:49:40.048 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:50:10.201 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:50] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 지투파워 · 3등 오르비텍 — 기록 전용(전환 매수 OFF)
+2026-12-23 12:50:45.039 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:51:45.042 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:52:50.045 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:53:50.691 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:55:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 69초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:55:10.212 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:55] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 오르비텍(3등→2등) · 3등 지투파워(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-23 12:56:00.144 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:57:00.334 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 12:58:05.026 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 12:59:10.030 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:00:10.242 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [13:00] 순위계산 완료(exit=0)
+    섹터: 1위 원자력발전(100.0 -)
+      원자력발전: 1등 두산에너빌리티 · 2등 오르비텍 · 3등 지투파워 — 기록 전용(전환 매수 OFF)
+2026-12-23 13:00:15.026 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:01:15.042 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:02:04.392 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:02] → 2026-12-23_public.jsonl
+2026-12-23 13:02:16.475 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:03:20.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:04:20.062 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:05:25.060 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:06:30.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:07:30.057 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:08:35.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:09:09.411 | INFO     | stock_bot.broker.kis:_ensure_token:511 - KIS access token issued (env=paper, cached)
+2026-12-23 13:09:35.053 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:10:40.060 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:11:45.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:12:50.033 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:14:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:15:00.321 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:16:02.453 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:17:05.028 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:18:05.874 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:19:10.031 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:20:10.068 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:21:15.056 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:22:15.084 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:23:15.677 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:24:20.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:25:25.039 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:26:30.030 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:27:30.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:28:30.054 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:29:35.030 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:30:35.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:31:35.050 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:32:04.252 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:32] → 2026-12-23_public.jsonl
+2026-12-23 13:32:35.267 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:33:40.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:34:40.043 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:35:40.176 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:36:45.043 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:37:45.047 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:38:45.051 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:39:51.185 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:41:00.116 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 69초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:42:00.145 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:43:00.843 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:44:05.022 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:45:05.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:46:05.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:47:10.029 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:48:15.032 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:49:15.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:50:20.674 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:51:25.165 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:52:31.097 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:53:35.031 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:54:35.045 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:55:35.052 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:56:40.037 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:57:40.040 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 13:58:45.056 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 13:59:45.079 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:00:45.109 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:01:50.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:02:04.307 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:02] → 2026-12-23_public.jsonl
+2026-12-23 14:03:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:04:00.138 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:05:00.176 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:06:00.210 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:07:05.028 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:08:10.729 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:09:15.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:10:20.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:11:20.160 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:12:25.334 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:13:30.039 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:14:35.029 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:15:35.039 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:16:35.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:17:40.056 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:18:45.054 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:19:50.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:20:50.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:21:50.040 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:23:00.097 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 70초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:24:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:25:00.151 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:26:05.064 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:27:11.498 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.1건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-23 14:28:15.061 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:29:15.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:30:20.040 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:31:20.109 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:32:04.189 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:32] → 2026-12-23_public.jsonl
+2026-12-23 14:32:20.230 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:33:25.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:34:25.047 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:35:30.046 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:36:30.257 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:37:35.042 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:38:40.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:39:40.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:40:40.187 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:41:45.035 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:42:45.055 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:43:50.675 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 66초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:45:00.112 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 69초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:46:00.136 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:47:00.152 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:48:00.213 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:49:05.027 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:50:05.036 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:51:10.053 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:52:15.056 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:53:20.044 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.2건/s
+2026-12-23 14:54:25.034 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 0.3건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.3건/s
+2026-12-23 14:55:00.686 | INFO     | stock_bot.live.leader_trader:_manage_position:2357 - leader_trader: [관전] 가상 청산 034020 두산에너빌리티 [마감청산] @ 56,100 net -0.21% · MFE +1.43% / MAE -1.60%
+2026-12-23 14:57:00.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 155초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:00:00.155 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:02:04.225 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:02] → 2026-12-23_public.jsonl
+2026-12-23 15:03:00.106 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:06:00.119 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:09:00.086 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:12:00.143 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:15:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:18:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:21:00.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:24:00.095 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:27:00.091 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:30:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:32:04.307 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:32] → 2026-12-23_public.jsonl
+2026-12-23 15:40:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 600초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-23 15:40:00.457 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:173 - flow_probe: 2026-12-23 추정가집계 3/3종목
+2026-12-23 15:40:05.397 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=161 왕복=0 llm=False (표본 부족 — 미리뷰 체결 0/1 · 당일 신호판정 2/8 — 팩트시트만)
+2026-12-23 15:50:15.438 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 615초: 성공 0.1건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-23 15:50:29.157 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 17 news items for 010130
+2026-12-23 15:50:29.392 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 3 news items for 004560
+2026-12-23 15:50:29.622 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 402490
+2026-12-23 15:50:29.873 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 285490
+2026-12-23 15:50:30.094 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 13 news items for 229640
+2026-12-23 15:50:30.326 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 12 news items for 127120
+2026-12-23 15:50:30.895 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 34 news items for 005490
+2026-12-23 15:50:31.129 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 6 news items for 000910
+2026-12-23 15:50:31.350 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 081150
+2026-12-23 15:50:31.598 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 10 news items for 047400
+2026-12-23 15:50:31.833 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 075970
+2026-12-23 15:50:32.066 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 3 news items for 011300
+2026-12-23 15:50:32.288 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 4 news items for 011230
+2026-12-23 15:50:32.517 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 037370
+2026-12-23 15:50:32.752 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 419080
+2026-12-23 15:50:33.007 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 222420
+2026-12-23 15:50:33.244 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 024890
+2026-12-23 15:50:33.465 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 19 news items for 034020
+2026-12-23 15:50:33.667 | INFO     | stock_bot.live.leader_0905:news_for:600 - 0905 뉴스 기록: 18종목 · 장전 직접 기사 있는 종목 2
+2026-12-23 15:52:53.377 | INFO     | stock_bot.live.leader_0905:news_llm_tag:513 - 0905 뉴스 AI 분류: 7/7종목
+2026-12-23 15:53:09.289 | INFO     | stock_bot.live.leader_0905:attach_post:648 - 0905 shadow 결과: {'G1': {'cap5000_skip': None, 'sectors': []}, 'G2': {'cap5000_skip': False, 'pick_cur': {'code': '010130', 'name': '고려아연', 'entry': 1059000.0, 'r0930': 0.525, 'r1100': -2.024, 'rclose': 0.809}, 'pick_noval': {'code': '010130', 'name': '고려아연', 'entry': 1059000.0, 'r0930': 0.525, 'r1100': -2.024, 'rclose': 0.809}, 'sectors': [{'rank': 1, 'name': '희귀금속(희토류 등)', 'cur': [{'code': '010130', 'name': '고려아연', 'entry': 1059000.0, 'r0930': 0.525, 'r1100': -2.024, 'rclose': 0.809}], 'noval': [{'code': '010130', 'name': '고려아연', 'entry': 1059000.0, 'r0930': 0.525, 'r1100': -2.024, 'rclose': 0.809}]}]}}
+2026-12-23 15:53:09.850 | INFO     | stock_bot.live.leader_runner:_leader_0905:318 - 0905 장 마감 후 체결강도·1분봉 첨부 17종목
+2026-12-23 16:02:06.456 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:02] → 2026-12-23_public.jsonl
+2026-12-23 16:32:06.687 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:32] → 2026-12-23_public.jsonl
+2026-12-23 17:02:04.334 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:02] → 2026-12-23_public.jsonl
+2026-12-23 17:32:04.738 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:32] → 2026-12-23_public.jsonl
+2026-12-23 18:02:05.564 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:02] → 2026-12-23_public.jsonl
+2026-12-23 18:32:04.456 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:32] → 2026-12-23_public.jsonl
+2026-12-23 19:02:04.528 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:02] → 2026-12-23_public.jsonl
+2026-12-23 19:32:04.417 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:32] → 2026-12-23_public.jsonl

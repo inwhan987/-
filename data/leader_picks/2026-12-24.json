@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-24",
+  "selected_at": "09:30:00",
+  "session_fraction": 0.0769,
+  "params": {
+    "rise_min": 5.0,
+    "hot_min": 3,
+    "vol_mult": 2.0,
+    "top": 100
+  },
+  "criteria": "유니버스 200 → 자격통과 9\n기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑\n거래대금 소스: anchor 200억@11:00 × time_scale 0.250 (pick 0.125/0.500) → raw 50억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 18,692억 / 완결20일avg152,188억×frac0.08=11,707억 = raw1.597→1.500 | KOSDAQ kosdaq 오늘 11,605억 / 완결20일avg56,712억×frac0.08=4,362억 = raw2.660→1.500)\nfunnel 탈락(첫 관문에서만 카운트): 시총7 → 거래대금126 → 등락57 → 평소대비1",
+  "flow_ok": false,
+  "flow_tier": "OFF",
+  "leaders": [
+    {
+      "code": "005380",
+      "name": "현대차",
+      "sector": "자율주행차",
+      "change_pct": 6.48,
+      "price": 337000.0,
+      "value_won": 119323605250.0,
+      "vol_ratio": 4.3,
+      "sector_risers": 4,
+      "sector_score": 0.2752,
+      "stock_score": 0.4198,
+      "sector_score_100": 61.2,
+      "stock_score_100": 64.6,
+      "netbuy": 0.0,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "005380",
+          "name": "현대차",
+          "change_pct": 6.48,
+          "price": 337000.0,
+          "value_won": 119323605250.0,
+          "vol_ratio": 4.3,
+          "stock_score": 0.4198,
+          "stock_score_100": 64.6,
+          "score_parts": {
+            "lv": 0.634,
+            "nb": 0.5,
+            "chg": 0.059,
+            "to": 0.006,
+            "vr": 0.429,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 2,
+          "code": "307950",
+          "name": "현대오토에버",
+          "change_pct": 7.75,
+          "price": 493500.0,
+          "value_won": 26555178000.0,
+          "vol_ratio": 5.36,
+          "stock_score": 0.2479,
+          "stock_score_100": 38.1,
+          "score_parts": {
+            "lv": 0.25,
+            "nb": 0.5,
+            "chg": 0.11,
+            "to": 0.007,
+            "vr": 0.494,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 3,
+          "code": "066570",
+          "name": "LG전자",
+          "change_pct": 5.52,
+          "price": 177800.0,
+          "value_won": 35863957600.0,
+          "vol_ratio": 3.37,
+          "stock_score": 0.2456,
+          "stock_score_100": 37.8,
+          "score_parts": {
+            "lv": 0.326,
+            "nb": 0.5,
+            "chg": 0.021,
+            "to": 0.004,
+            "vr": 0.357,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        }
+      ],
+      "daily_trend": {
+        "trend": "mixed",
+        "stacked": false,
+        "ma60_up": false,
+        "near_high60": true,
+        "close": 317000.0,
+        "ma20": 278475.0,
+        "ma60": 289491.7,
+        "ma120": 348041.7
+      }
+    }
+  ]
+}

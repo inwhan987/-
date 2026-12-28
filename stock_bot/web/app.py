@@ -1379,6 +1379,8 @@ def create_app() -> FastAPI:
     #   내용이 항상 이 접두사로 시작 → 파이가 content[_consumed:] 증분만 안전 소비.
     #   (gist 폴백·터널 push 양쪽 공통. push 는 CI가 이 헤더로 시작하는 누적 전체를 POST.)
     _CI_GIST_HEADER = "[CI 스코어링 로그]\n"
+    _SC_SLOW_CHECK_SEC = 300   # 스코어링 시작 후 이 시점에 진행량 확인
+    _SC_SLOW_MIN_DONE = 100    # 이보다 적으면 느린 러너로 보고 1회 재시도
 
     # cloudflared quick tunnel 이 기록한 현재 인바운드 URL(터널 실시간 push 용).
     #   파이 LAN-only라 CI→파이 인바운드는 이 터널로만 들어온다. 파일이 없으면(터널
@@ -2075,39 +2077,38 @@ def create_app() -> FastAPI:
                     raise RuntimeError(
                         f"콜백 URL 응답 없음({_cb_base}) — 터널/SCREENER_CI_CALLBACK_URL 확인 필요, CI 미실행")
                 _push_mode = bool(_cb_base)
-                _gid = None
-                _raw_url = None
-                _run_rec = {
-                    "consume": _consume, "done": _done, "returncode": None,
-                    "job_id": job_id, "cancelled": False,
-                }
-                if _push_mode:
-                    _run_rec["content"] = _CI_GIST_HEADER   # 헤더로 시작(증분 소비 접두사 불변)
-                    _run_rec["wake"] = threading.Event()    # ingest 가 도착 즉시 폴링 루프를 깸
-                    _SC_REMOTE_RUNS[_run_token] = _run_rec
-                    _SC_STREAM_BUF.append("[CI 디스패치(터널 실시간) → 러너 부팅·패키지 로딩 약 30~60초]")
+                def _start_ci(_tok: str):
+                    """실행 레코드 등록 + CI 디스패치. (gist_id, raw_url) 반환, 실패 시 레코드·gist 정리 후 RuntimeError."""
+                    _g = _raw = None
+                    _rec = {
+                        "done": _done, "returncode": None,
+                        "job_id": job_id, "cancelled": False,
+                    }
+                    if _push_mode:
+                        _rec["content"] = _CI_GIST_HEADER   # 헤더로 시작(증분 소비 접두사 불변)
+                        _rec["wake"] = threading.Event()    # ingest 가 도착 즉시 폴링 루프를 깸
+                    else:
+                        _g, _raw = _gist_create(_tok)   # 실패 시 RuntimeError
+                        _rec["gist_id"] = _g
+                    _SC_REMOTE_RUNS[_tok] = _rec
+                    _SC_STREAM_BUF.append(
+                        f"[CI 디스패치({'터널 실시간' if _push_mode else 'gist 폴백'}) → 러너 부팅·패키지 로딩 약 30~60초]")
                     _ok, _msg = _dispatch_ci(
                         sector, sc_market, effective_market_top, top_n,
-                        remote_workers, _run_token, "", _cb_base, _uni_url)
+                        remote_workers, _tok, _g or "", _cb_base or "", _uni_url)
                     if not _ok:
-                        _SC_REMOTE_RUNS.pop(_run_token, None)
-                        if _uni_gid:
-                            _gist_delete(_uni_gid)
+                        _SC_REMOTE_RUNS.pop(_tok, None)
+                        if _g:
+                            _gist_delete(_g)
                         raise RuntimeError(f"CI 디스패치 실패 — {_msg}")
-                else:
-                    _gid, _raw_url = _gist_create(_run_token)  # 실패 시 RuntimeError → 아래 except (job error)
-                    _run_rec["gist_id"] = _gid
-                    _SC_REMOTE_RUNS[_run_token] = _run_rec
-                    _SC_STREAM_BUF.append("[CI 디스패치(gist 폴백) → 러너 부팅·패키지 로딩 약 30~60초]")
-                    _ok, _msg = _dispatch_ci(
-                        sector, sc_market, effective_market_top, top_n,
-                        remote_workers, _run_token, _gid, "", _uni_url)
-                    if not _ok:
-                        _SC_REMOTE_RUNS.pop(_run_token, None)
-                        _gist_delete(_gid)
-                        if _uni_gid:
-                            _gist_delete(_uni_gid)
-                        raise RuntimeError(f"CI 디스패치 실패 — {_msg}")
+                    return _g, _raw
+
+                try:
+                    _gid, _raw_url = _start_ci(_run_token)
+                except Exception:
+                    if _uni_gid:
+                        _gist_delete(_uni_gid)
+                    raise   # → 아래 except (job error)
                 logger.info("스크리너 CI 디스패치 [{}]: token={} mode={} sector={} market={}",
                             job_id, _run_token, "push" if _push_mode else "gist", sector, sc_market)
                 # ── 누적 로그 소비 → _consume (120분 상한, 취소 시 _done 로 즉시 깸) ──
@@ -2123,9 +2124,46 @@ def create_app() -> FastAPI:
                 _consumed = 0
                 _buf = ""
                 _rc = None
+                # 느린 러너 감지(2026-12-28) — 재무 조회가 종목마다 타임아웃나면 9종목/분으로
+                #   120분을 넘긴다(정상 약 80종목/분). 스코어링 시작 5분 뒤에도 100종목 미만이면
+                #   새 러너로 1회만 다시 돌린다. 200종목 미만 소규모 실행은 제외.
+                _score_t0 = None
+                _score_done = _score_total = 0
+                _slow_checked = False
                 while _t2.time() < _deadline:
                     if _done.is_set() or _run_ref.get("cancelled"):
                         break
+                    if (not _slow_checked and _score_t0 is not None
+                            and _t2.time() - _score_t0 >= _SC_SLOW_CHECK_SEC):
+                        _slow_checked = True
+                        if _score_total >= 200 and _score_done < _SC_SLOW_MIN_DONE:
+                            _log_both(f"━━━ CI 가 너무 느림({_score_done}/{_score_total}, "
+                                      f"{_SC_SLOW_CHECK_SEC // 60}분) → 새 러너로 1회 재시도 ━━━")
+                            _new_tok = uuid.uuid4().hex
+                            try:
+                                _new_gid, _new_raw = _start_ci(_new_tok)
+                            except Exception as _re_err:   # noqa: BLE001 — 재시도 실패 시 기존 런 계속
+                                _log_both(f"[재시도 디스패치 실패 — 기존 실행 계속: {_re_err}]")
+                            else:
+                                _old_tok, _old_gid, _old_ref = _run_token, _gid, _run_ref
+                                _run_token, _gid, _raw_url = _new_tok, _new_gid, _new_raw
+                                _run_ref = _SC_REMOTE_RUNS[_run_token]
+                                _SC_REMOTE_RUNS.pop(_old_tok, None)   # 이후 옛 런 전송은 410
+                                _c_ok, _c_msg = _cancel_ci(_old_tok)
+                                logger.info("스크리너 CI 재시도 [{}]: {} → {} · 이전 런 취소 {} ({})",
+                                            job_id, _old_tok, _run_token, _c_ok, _c_msg)
+                                if _old_gid:
+                                    _gist_delete(_old_gid)
+                                if _old_ref.get("cancelled"):   # 교체 도중 사용자가 취소
+                                    _run_ref["cancelled"] = True
+                                    _cancel_ci(_run_token)
+                                # 이전 런의 부분 출력이 결과 파싱에 섞이지 않게 처음부터 다시 받는다
+                                _captured_lines.clear()
+                                _consume = _make_consumer(_captured_lines)
+                                _consumed, _buf = 0, ""
+                                _first_deadline = _t2.time() + 900
+                                notify(f"🔁 스크리너 CI 가 느려 새 러너로 재시도 ({_score_done}/{_score_total}) · ⏱ {_elapsed_str()}")
+                                continue
                     if _consumed <= len(_CI_GIST_HEADER) and _t2.time() > _first_deadline:
                         _no_data = True
                         break
@@ -2149,6 +2187,12 @@ def create_app() -> FastAPI:
                                 break
                             if _line == _CI_GIST_HEADER.rstrip("\n"):
                                 continue   # 헤더 라인은 표시 생략
+                            if not _slow_checked:
+                                _mpg = _re.search(r"분석 중\.\.\. (\d+)/(\d+)", _line)
+                                if _mpg:
+                                    _score_done, _score_total = int(_mpg.group(1)), int(_mpg.group(2))
+                                    if _score_t0 is None:
+                                        _score_t0 = _t2.time()
                             try:
                                 _consume(_line)
                             except Exception as _ce:
@@ -2184,6 +2228,8 @@ def create_app() -> FastAPI:
                     return
                 if _rc is None:
                     _SC_JOBS[job_id].update({"status": "error", "output": "CI 타임아웃 (7200초 초과)"})
+                    _c_ok, _c_msg = _cancel_ci(_run_token)   # 파이가 포기한 런이 계속 돌지 않게 정리
+                    _log_both(f"━━━ 스크리너 실패: CI 타임아웃(120분) · CI 취소: {_c_msg} · ⏱ {_elapsed_str()} ━━━")
                     notify("⚠️ 스크리너 CI 타임아웃(120분) — 러너/gist 상태 확인 필요")
                     return
                 _rc = int(_run_info.get("returncode") or _rc or 0)

@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-28",
+  "selected_at": "09:30:00",
+  "session_fraction": 0.0769,
+  "params": {
+    "rise_min": 5.0,
+    "hot_min": 3,
+    "vol_mult": 2.0,
+    "top": 100
+  },
+  "criteria": "유니버스 200 → 자격통과 13\n기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑\n거래대금 소스: anchor 200억@11:00 × time_scale 0.250 (pick 0.125/0.500) → raw 50억 · KOSPI×1.428→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 16,605억 / 완결20일avg151,198억×frac0.08=11,631억 = raw1.428→1.428 | KOSDAQ kosdaq 오늘 10,517억 / 완결20일avg57,915억×frac0.08=4,455억 = raw2.361→1.500)\nfunnel 탈락(첫 관문에서만 카운트): 시총7 → 거래대금125 → 등락54 → 평소대비1",
+  "flow_ok": false,
+  "flow_tier": "OFF",
+  "leaders": [
+    {
+      "code": "060720",
+      "name": "KH바텍",
+      "sector": "로봇(산업용/협동로봇 등)",
+      "change_pct": 14.38,
+      "price": 18610.0,
+      "value_won": 23290862800.0,
+      "vol_ratio": 18.18,
+      "sector_risers": 3,
+      "sector_score": 0.2647,
+      "stock_score": 0.3748,
+      "sector_score_100": 58.8,
+      "stock_score_100": 57.7,
+      "netbuy": 0.0,
+      "top3": [
+        {
+          "rank": 1,
+          "code": "060720",
+          "name": "KH바텍",
+          "change_pct": 14.38,
+          "price": 18610.0,
+          "value_won": 23290862800.0,
+          "vol_ratio": 18.18,
+          "stock_score": 0.3748,
+          "stock_score_100": 57.7,
+          "score_parts": {
+            "lv": 0.216,
+            "nb": 0.5,
+            "chg": 0.375,
+            "to": 0.214,
+            "vr": 0.853,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 2,
+          "code": "108490",
+          "name": "로보티즈",
+          "change_pct": 5.84,
+          "price": 281000.0,
+          "value_won": 26136530000.0,
+          "vol_ratio": 8.17,
+          "stock_score": 0.2676,
+          "stock_score_100": 41.2,
+          "score_parts": {
+            "lv": 0.246,
+            "nb": 0.5,
+            "chg": 0.034,
+            "to": 0.023,
+            "vr": 0.618,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        },
+        {
+          "rank": 3,
+          "code": "092200",
+          "name": "디아이씨",
+          "change_pct": 10.14,
+          "price": 7820.0,
+          "value_won": 10391012125.0,
+          "vol_ratio": 14.05,
+          "stock_score": 0.2216,
+          "stock_score_100": 34.1,
+          "score_parts": {
+            "lv": 0.01,
+            "nb": 0.5,
+            "chg": 0.206,
+            "to": 0.127,
+            "vr": 0.777,
+            "mode": "pctile"
+          },
+          "netbuy": 0.0
+        }
+      ],
+      "daily_trend": {
+        "trend": "mixed",
+        "stacked": false,
+        "ma60_up": true,
+        "near_high60": true,
+        "close": 16180.0,
+        "ma20": 16434.0,
+        "ma60": 12731.7,
+        "ma120": 11591.5
+      }
+    }
+  ]
+}

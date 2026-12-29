@@ -1,0 +1,379 @@
+2026-12-29 02:00:00.011 | INFO     | stock_bot.live.runner:_is_trading_day:673 - 거래일 판정 2026-12-29 → 거래일 (출처: exchange_calendars)
+2026-12-29 02:00:00.159 | INFO     | stock_bot.broker.kis:quote_channel:408 - KIS 시세 조회: 실전 키 전용 채널 (18.0/s) · 주문·계좌는 모의 키
+2026-12-29 02:04:01.151 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_avgval:181 - leader avgval prefetch [02:00] (exit=0)
+  [prefetch_avgval] 시총 ≥ 1000억 유니버스 1254종목 (전체 시총 캐시 2563) — 전수 프리페치 대상
+  [prefetch_avgval] 완료: 유니버스 1254 · 오늘자캐시 0 제외 · 대상 1254 · 성공 1239 · 실패 15 · 소요 230초
+  [prefetch_sectors] 대상 1254종목 · 기존캐시 hit 1252 · 조회 2
+  [prefetch_sectors] 완료: 유니버스 1254 · 기존캐시 1252 제외 · 조회 2 · 성공 2 · 실패 0 · 업종그룹 79 · 소요 0초
+2026-12-29 08:30:33.355 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_market_flow:126 - leader market_flow prefetch [08:30] (exit=0)
+  [prefetch_market_flow] 신규 0일 · 덮어씀 1일 · 기존유지 16일 · 확보 20/20일 / 캐시 총 64일 · KRX-only (요청 20일 · top 100)
+    · 20261228 덮어씀: 코스피 5.67→12.79조 · 코스닥 3.04→5.46조
+    · 20261228: 코스피 12.79조 · 코스닥 5.46조
+    · 20261224: 코스피 9.98조 · 코스닥 6.25조
+    · 20261223: 코스피 11.61조 · 코스닥 5.94조
+    · 20261222: 코스피 10.95조 · 코스닥 5.78조
+  · … 이전 60일 생략
+2026-12-29 09:02:04.565 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:02] → 2026-12-29_public.jsonl
+2026-12-29 09:05:18.327 | INFO     | stock_bot.live.leader_0905:record_snapshot:310 - 0905 snapshot 15.2초: 테마 254 · c2_20=요소수 c2_50=희귀금속(희토류 등) c1_80=None · 강한종목 5 · 추적 30
+2026-12-29 09:05:18.334 | INFO     | stock_bot.live.leader_0905:record_snapshot:316 - 0905 shadow G1: None · 현행1등 None · 대금제외1등 None · 5000억건너뜀 None
+2026-12-29 09:05:18.335 | INFO     | stock_bot.live.leader_0905:record_snapshot:320 - 0905 shadow G1 섹터 없음 — 관문 첫탈락 {'시총': 1052, '대금': 1184, '등락': 64, '배수': 3, '통과': 7} · 근접 ['보안주(정보)(2·자격 2 < 4)', '지능형로봇/인공지능(AI)(2·자격 2 < 4)', '유전자 치료제/분석(2·자격 2 < 4)']
+2026-12-29 09:05:18.336 | INFO     | stock_bot.live.leader_0905:record_snapshot:316 - 0905 shadow G2: None · 현행1등 None · 대금제외1등 None · 5000억건너뜀 None
+2026-12-29 09:05:18.337 | INFO     | stock_bot.live.leader_0905:record_snapshot:320 - 0905 shadow G2 섹터 없음 — 관문 첫탈락 {'시총': 1052, '대금': 1124, '등락': 116, '배수': 4, '통과': 14} · 근접 ['보안주(정보)(3·자격 3 < 5)', '유전자 치료제/분석(3·자격 3 < 5)', '코로나19(진단/치료제/백신 개발 등)(3·자격 3 < 5)']
+2026-12-29 09:06:05.238 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 25565초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 09:06:07.185 | INFO     | stock_bot.live.leader_runner:_leader_prefetch_themes:236 - leader theme prefetch [09:05] (exit=0) [prefetch_themes] 완료: 테마 249 · 성공 246 · 실패 0 · 기존히트 0 · 소요 54초
+2026-12-29 09:07:06.777 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.8건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.5건/s(실패 0) · 합계 1.3건/s
+2026-12-29 09:08:06.786 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.6건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.9건/s
+2026-12-29 09:09:06.815 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.6건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 1) · 합계 1.9건/s
+2026-12-29 09:10:06.961 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.6건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 1.9건/s
+2026-12-29 09:11:07.045 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.8건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 1.9건/s
+2026-12-29 09:12:07.051 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.7건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.4건/s(실패 2) · 합계 2.1건/s
+2026-12-29 09:13:08.702 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 1.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.4건/s(실패 0) · 합계 1.8건/s
+2026-12-29 09:14:09.762 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 1.7건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.5건/s(실패 1) · 합계 2.2건/s
+2026-12-29 09:15:09.829 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.9건/s · 초과 3건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 2.2건/s
+2026-12-29 09:16:09.901 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.8건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.8건/s
+2026-12-29 09:17:12.351 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.7건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.5건/s(실패 1) · 합계 1.2건/s
+2026-12-29 09:18:12.388 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.3건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 1.6건/s
+2026-12-29 09:19:12.609 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.8건/s · 초과 8건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.9건/s
+2026-12-29 09:20:12.782 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 1.4건/s · 초과 5건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.5건/s
+2026-12-29 09:22:05.135 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 112초: 성공 0.6건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.7건/s
+2026-12-29 09:23:07.574 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.5건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.4건/s(실패 0) · 합계 0.9건/s
+2026-12-29 09:24:11.038 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.7건/s
+2026-12-29 09:25:11.406 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.8건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 1.0건/s
+2026-12-29 09:26:22.072 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 71초: 성공 1.2건/s · 초과 8건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 1.4건/s
+2026-12-29 09:28:05.187 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 103초: 성공 0.9건/s · 초과 6건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 1.0건/s
+2026-12-29 09:29:07.691 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.6건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.8건/s
+2026-12-29 09:30:09.255 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 62초: 성공 0.5건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.8건/s
+2026-12-29 09:30:15.245 | INFO     | stock_bot.live.leader_runner:_leader_pick_tick:474 - leader pick [09:30] 선별 완료 — 오늘 스케줄 종료 (exit=0)
+[기동] 임포트·인자 7.2s · 디스크캐시 로드 0.0s (avgval 1404 · trend 215 · theme 246 · sector 1422)
+[09:29:48] 09:30 선별까지 0분 대기…
+  [시총 주입] 캐시 2563종목 · 필요 200건→채움 200 · 최종 매칭 200/200 (100.0%) · 시총0 잔여 0
+  [356680 엑스게이트] 종합점수 79.8점 (raw 0.519)  (상대순위)
+     거래대금 0.57×50%  |  등락률 0.08×11%  |  회전율 0.42×17%  |  급증배수 0.69×22%
+  [064550 바이오니아] 종합점수 53.1점 (raw 0.345)  (상대순위)
+     거래대금 0.07×50%  |  등락률 0.47×11%  |  회전율 0.20×17%  |  급증배수 1.00×22%
+**📊 대장주 선별 [09:30] [🗂️테마]** | 세션경과 8%
+
+```
+유니버스 200 → 자격통과 13
+기준: 등락≥5% · 거래대금≥(KOSPI 80억 · KOSDAQ 80억) · 시총≥1,000억 · 평소×2 · 과열컷 25%↑ 제외 · 핫섹터 상승 3종목↑
+거래대금 소스: anchor 200억@11:00 × time_scale 0.250 (pick 0.125/0.500) → raw 50억 · KOSPI×1.500→80억 · KOSDAQ×1.500→80억 [floor 80억 · cap 500억] ([유량 09:30] KOSPI kospi 오늘 26,145억 / 완결20일avg151,468억×frac0.08=11,651억 = raw2.244→1.500 | KOSDAQ kosdaq 오늘 15,460억 / 완결20일avg58,154억×frac0.08=4,473억 = raw3.456→1.500)
+funnel 탈락(첫 관문에서만 카운트): 시총5 → 거래대금103 → 등락78 → 평소대비1
+```
+
+**🏆 대장주 후보** (섹터점수 순)
+`1위` **엑스게이트** (356680)  +7.0%  거래대금 946억  평소대비 10.3x
+　　　섹터: 보안주(정보) · 섹터점수 77.5점 · 종목점수 79.8점 (상승 3종목)
+`2위` **바이오니아** (064550)  +16.7%  거래대금 134억  평소대비 37.8x
+　　　섹터: 유전자 치료제/분석 · 섹터점수 60.2점 · 종목점수 53.2점 (상승 3종목)
+
+**🧮 매매 바스켓** (섹터·종목 60% 룰 · 겹침=점유락(먼저 잡는 봇))
+　**1. 보안주(정보)**
+　　✅ 엑스게이트(356680) +7.0% · 거래대금946억 · 평소×10.3 [점수:79.8점]
+　　✅ 에스투더블유(488280) +19.1% · 거래대금209억 · 평소×28.0 [점수:69.0점]
+　　❌ 파수AI(150900) +6.8% · 거래대금108억 · 평소×6.9 — 60%룰 미달(점수 28.3점 (기준 47.9점))
+
+**🔥 핫섹터**
+• 보안주(정보)  상승 3종목  Top3평균 +11.0%  Top3거래대금 1263억
+　　에스투더블유(+19.1%), 엑스게이트(+7.0%), 파수AI(+6.8%)
+• 유전자 치료제/분석  상승 3종목  Top3평균 +13.6%  Top3거래대금 333억
+　　소마젠(+18.2%), 바이오니아(+16.7%), 앱클론(+5.8%)
+  [단계별 소요] 합계 14.2s = 랭킹수집 0.8s · 시총주입 0.0s · 테마목록 0.3s · 자격판정 0.1s · 업종라벨 3.2s · 테마집계 4.0s · 선정 0.0s · 출력·저장 5.5s
+  [벽시계] 발화지연 0.0s · 준비 0.0s · 서브프로세스 35.2s (정시 전 기동 포함) · 정시~완료 15.2s
+2026-12-29 09:30:15.260 | INFO     | stock_bot.live.leader_trader:_load_day:388 - leader_trader: 2026-12-29 바스켓 엑스게이트(356680), 에스투더블유(488280) [섹터 보안주(정보)] (선별 09:30, 60%룰 종목점수 기준 47.9점 / raw 0.311)
+2026-12-29 09:30:15.664 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 356680 엑스게이트 선별 전 5분봉 최대 몸통 +6.5%
+2026-12-29 09:30:15.667 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 356680 엑스게이트 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +6.5% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-29 09:30:19.558 | INFO     | stock_bot.live.leader_trader:_pre_body_cut:1222 - leader_trader: 488280 에스투더블유 선별 전 5분봉 최대 몸통 +10.0%
+2026-12-29 09:30:19.560 | INFO     | stock_bot.live.leader_trader:_scan_entries:921 - leader_trader: 488280 에스투더블유 보류 — 한방급등컷 — 선별 전 5분봉 몸통 +10.0% ≥ 6% (VWAP 눌림 대기는 꺼지는 구간)
+2026-12-29 09:30:39.697 | INFO     | stock_bot.live.leader_flow_probe:snapshot:141 - flow_probe: 2026-12-29 1등 섹터 보안주(정보) 3종목 기록 (15초) — 엑스게이트 체결강도 138.62 잔량비 1.476 프로그램 9824231175.0 외국계 -5030.0 · 에스투더블유 체결강도 121.06 잔량비 0.464 프로그램 204348415.0 외국계 -88.0 · 파수AI 체결강도 114.32 잔량비 2.51 프로그램 452305090.0 외국계 27084.0
+2026-12-29 09:31:09.772 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.7건/s · 초과 2건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.7건/s
+2026-12-29 09:32:04.249 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [09:32] → 2026-12-29_public.jsonl
+2026-12-29 09:32:12.784 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.4건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.7건/s
+2026-12-29 09:33:16.078 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 63초: 성공 0.4건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.7건/s
+2026-12-29 09:35:05.283 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 109초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 0) · 합계 0.3건/s
+2026-12-29 09:36:06.416 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 1.6건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.4건/s(실패 0) · 합계 1.9건/s
+2026-12-29 09:37:10.393 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 64초: 성공 0.2건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 0) · 합계 0.3건/s
+2026-12-29 09:38:11.667 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 0.5건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 0) · 합계 0.8건/s
+2026-12-29 09:39:11.695 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 60초: 성공 0.6건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.3건/s(실패 1) · 합계 0.9건/s
+2026-12-29 09:40:12.551 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 61초: 성공 1.0건/s · 초과 1건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 1.0건/s
+2026-12-29 09:40:13.826 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:40] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 09:42:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 108초: 성공 0.6건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.1건/s(실패 1) · 합계 0.6건/s
+2026-12-29 09:45:00.126 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 09:45:10.507 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:45] 순위계산 완료(exit=0)
+    섹터: 1위 보안주(정보)(79.7)
+      보안주(정보): 1등 엑스게이트 · 2등 에스투더블유 · 3등 파수AI — 기록 전용(전환 매수 OFF)
+2026-12-29 09:48:00.181 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 09:50:11.264 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:50] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 09:51:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 09:54:00.123 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 09:55:10.172 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [09:55] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 09:57:00.094 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:00:00.141 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:00:10.346 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:00] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:02:04.320 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:02] → 2026-12-29_public.jsonl
+2026-12-29 10:03:00.088 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:05:10.884 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:05] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:06:00.122 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:09:00.089 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:10:10.375 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:10] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:12:00.120 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:15:00.139 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:15:10.218 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:15] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:18:00.096 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:20:11.061 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:20] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:21:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:24:00.108 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:25:10.596 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:25] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:27:00.126 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:30:00.156 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:30:20.771 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:30] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:32:04.230 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [10:32] → 2026-12-29_public.jsonl
+2026-12-29 10:33:00.111 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:35:11.071 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:35] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:36:00.111 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:39:00.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:40:17.695 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:40] 순위계산 완료(exit=0) | 재선별 결과 없음(핫섹터 미형성) — 기록 전용(전환 매수 OFF)
+2026-12-29 10:42:00.185 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:45:00.117 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:45:20.448 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:45] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 신규)
+    섹터 이탈: 보안주(정보)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 10:48:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:50:11.461 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:50] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 10:51:00.345 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:54:00.116 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 10:55:11.256 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [10:55] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 10:57:00.092 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:00:00.147 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:00:10.351 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:00] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:02:04.321 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:02] → 2026-12-29_public.jsonl
+2026-12-29 11:03:00.364 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:05:11.417 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:05] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:06:00.143 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:09:00.100 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:10:11.572 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:10] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:12:00.174 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:15:00.184 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:15:12.660 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:15] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:18:00.122 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:20:11.372 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:20] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:21:00.165 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:24:00.132 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:25:13.982 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:25] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:27:00.100 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:30:00.176 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:30:11.849 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:30] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:32:04.458 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [11:32] → 2026-12-29_public.jsonl
+2026-12-29 11:33:00.148 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:35:12.028 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:35] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:36:00.179 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:39:00.087 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:40:11.404 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:40] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:42:10.880 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 191초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:45:00.170 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 169초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:45:20.409 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:45] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -) · 2위 로봇(산업용/협동로봇 등)(93.2 신규)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI
+      로봇(산업용/협동로봇 등): 1등 에이엘로봇 · 2등 한국피아이엠 — 기록 전용(전환 매수 OFF)
+2026-12-29 11:48:00.098 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:50:12.050 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:50] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+    섹터 이탈: 로봇(산업용/협동로봇 등)
+      스마트폰: 1등 KH바텍 · 2등 서진시스템 · 3등 삼성SDI — 기록 전용(전환 매수 OFF)
+2026-12-29 11:51:00.273 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:54:00.100 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 11:55:10.297 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [11:55] 순위계산 완료(exit=0)
+    섹터: 1위 스마트폰(100.0 -)
+      스마트폰: 1등 KH바텍 · 2등 삼성SDI(3등→2등) | 빠짐: 서진시스템 — 기록 전용(전환 매수 OFF)
+2026-12-29 11:57:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:00:00.191 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:00:15.090 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:00] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(99.0 신규)
+    섹터 이탈: 스마트폰
+      전력저장장치(ESS): 1등 삼성SDI · 2등 HD현대에너지솔루션 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:02:04.277 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:02] → 2026-12-29_public.jsonl
+2026-12-29 12:03:00.137 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:05:10.439 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:05] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 HD현대에너지솔루션 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:06:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:09:00.107 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:10:10.666 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:10] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 HD현대에너지솔루션 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:12:00.101 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:15:00.163 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:15:11.027 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:15] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 HD현대에너지솔루션 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:18:00.130 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:20:14.190 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:20] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -) · 2위 태양광에너지(92.4 신규)
+      전력저장장치(ESS): 1등 삼성SDI | 빠짐: HD현대에너지솔루션
+      태양광에너지: 1등 한화솔루션 · 2등 OCI홀딩스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:21:00.106 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:24:00.133 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:25:10.315 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:25] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+    섹터 이탈: 태양광에너지
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스(신규) — 기록 전용(전환 매수 OFF)
+2026-12-29 12:27:00.286 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:30:00.130 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:30:10.963 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:30] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:32:04.255 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [12:32] → 2026-12-29_public.jsonl
+2026-12-29 12:33:00.095 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:35:10.193 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:35] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:36:00.372 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:39:00.118 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:40:10.725 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:40] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:42:00.167 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:45:00.113 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:45:10.428 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:45] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:48:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:50:11.270 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:50] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 삼성SDI · 2등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 12:51:00.135 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:54:00.129 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 12:55:14.368 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [12:55] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 HD현대에너지솔루션(신규) · 2등 삼성SDI(1등→2등) · 3등 SK이터닉스(2등→3등) — 기록 전용(전환 매수 OFF)
+2026-12-29 12:57:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:00:00.157 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:00:10.584 | INFO     | stock_bot.live.leader_runner:_leader_reval_tick:696 - leader reval [13:00] 순위계산 완료(exit=0)
+    섹터: 1위 전력저장장치(ESS)(100.0 -)
+      전력저장장치(ESS): 1등 HD현대에너지솔루션 · 2등 삼성SDI · 3등 SK이터닉스 — 기록 전용(전환 매수 OFF)
+2026-12-29 13:02:04.299 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:02] → 2026-12-29_public.jsonl
+2026-12-29 13:03:00.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:06:00.097 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:09:00.209 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:12:00.124 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:15:00.157 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:18:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:21:00.090 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:24:00.136 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:27:00.161 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:30:00.111 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:32:04.148 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [13:32] → 2026-12-29_public.jsonl
+2026-12-29 13:33:00.136 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:36:00.750 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 181초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:39:00.194 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:42:00.103 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:45:00.128 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:48:00.121 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:51:00.096 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:54:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 13:57:00.202 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:00:00.243 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:02:04.554 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:02] → 2026-12-29_public.jsonl
+2026-12-29 14:03:00.105 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:06:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:09:00.106 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:12:00.098 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:15:00.121 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:18:00.434 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:21:00.847 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:24:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 179초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:27:00.207 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:30:00.131 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:32:04.253 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [14:32] → 2026-12-29_public.jsonl
+2026-12-29 14:33:00.199 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:36:00.320 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:39:00.134 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:42:00.099 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:45:00.119 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:48:00.112 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:51:00.105 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:54:00.125 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 14:57:00.124 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:00:00.133 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:02:04.212 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:02] → 2026-12-29_public.jsonl
+2026-12-29 15:03:00.146 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:06:00.257 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:09:00.133 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:12:00.215 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:15:00.104 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:18:00.101 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:21:00.110 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:24:00.084 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:27:00.128 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:30:00.114 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 180초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:32:04.446 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [15:32] → 2026-12-29_public.jsonl
+2026-12-29 15:40:00.142 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 600초: 성공 0.0건/s · 초과 0건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.0건/s
+2026-12-29 15:40:00.523 | INFO     | stock_bot.live.leader_flow_probe:attach_estimate:173 - flow_probe: 2026-12-29 추정가집계 3/3종목
+2026-12-29 15:40:07.431 | INFO     | stock_bot.live.leader_review:run_leader_review:1817 - leader review 저장 id=164 왕복=0 llm=False (표본 부족 — 미리뷰 체결 0/1 · 당일 신호판정 2/8 — 팩트시트만)
+2026-12-29 15:50:11.379 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 611초: 성공 0.1건/s · 초과 4건 · 설정 18.0/s · 모의 나눠쓰기 0.0건/s(실패 0) · 합계 0.1건/s
+2026-12-29 15:51:16.707 | INFO     | stock_bot.broker.kis:get:331 - 실전 시세 최근 65초: 성공 2.7건/s · 초과 17건 · 설정 18.0/s · 모의 나눠쓰기 0.2건/s(실패 1) · 합계 2.9건/s
+2026-12-29 15:51:19.743 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 3 news items for 488280
+2026-12-29 15:51:19.971 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 158430
+2026-12-29 15:51:20.204 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 042510
+2026-12-29 15:51:20.435 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 443670
+2026-12-29 15:51:21.009 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 32 news items for 053800
+2026-12-29 15:51:21.230 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 0091L0
+2026-12-29 15:51:21.467 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 356680
+2026-12-29 15:51:21.695 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 0015S0
+2026-12-29 15:51:21.927 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 3 news items for 203650
+2026-12-29 15:51:22.156 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 3 news items for 263860
+2026-12-29 15:51:22.376 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 456010
+2026-12-29 15:51:22.597 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 15 news items for 229640
+2026-12-29 15:51:22.826 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 004560
+2026-12-29 15:51:23.054 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 054920
+2026-12-29 15:51:23.304 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 053300
+2026-12-29 15:51:23.531 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 4 news items for 000910
+2026-12-29 15:51:23.750 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 150900
+2026-12-29 15:51:23.982 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 12 news items for 005490
+2026-12-29 15:51:24.211 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 067920
+2026-12-29 15:51:24.441 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 9 news items for 047400
+2026-12-29 15:51:24.699 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 032190
+2026-12-29 15:51:24.943 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 285490
+2026-12-29 15:51:25.172 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 081150
+2026-12-29 15:51:25.401 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 6 news items for 011230
+2026-12-29 15:51:25.629 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 290560
+2026-12-29 15:51:25.856 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 1 news items for 127120
+2026-12-29 15:51:26.461 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 20 news items for 010130
+2026-12-29 15:51:26.691 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 170790
+2026-12-29 15:51:26.922 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 136540
+2026-12-29 15:51:27.155 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 0 news items for 411080
+2026-12-29 15:51:27.373 | INFO     | stock_bot.news.crawler:fetch_naver_news:212 - fetched 2 news items for 064550
+2026-12-29 15:51:27.575 | INFO     | stock_bot.live.leader_0905:news_for:600 - 0905 뉴스 기록: 31종목 · 장전 직접 기사 있는 종목 7
+2026-12-29 15:57:18.040 | INFO     | stock_bot.live.leader_0905:news_llm_tag:513 - 0905 뉴스 AI 분류: 20/20종목
+2026-12-29 15:57:18.058 | INFO     | stock_bot.live.leader_0905:attach_post:648 - 0905 shadow 결과: {'G1': {'cap5000_skip': None, 'sectors': []}, 'G2': {'cap5000_skip': None, 'sectors': []}}
+2026-12-29 15:57:24.248 | INFO     | stock_bot.live.leader_runner:_leader_0905:318 - 0905 장 마감 후 체결강도·1분봉 첨부 72종목
+2026-12-29 16:02:36.760 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:02] → 2026-12-29_public.jsonl
+2026-12-29 16:32:04.947 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [16:32] → 2026-12-29_public.jsonl
+2026-12-29 17:02:05.409 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:02] → 2026-12-29_public.jsonl
+2026-12-29 17:32:04.281 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [17:32] → 2026-12-29_public.jsonl
+2026-12-29 18:02:04.469 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:02] → 2026-12-29_public.jsonl
+2026-12-29 18:32:04.459 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [18:32] → 2026-12-29_public.jsonl
+2026-12-29 19:02:04.318 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:02] → 2026-12-29_public.jsonl
+2026-12-29 19:32:04.196 | INFO     | stock_bot.live.leader_runner:_leader_public_theme_log:289 - public theme snapshot [19:32] → 2026-12-29_public.jsonl
